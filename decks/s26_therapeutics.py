@@ -208,8 +208,9 @@ def _retrieval(d):
     d.header(s, "open", "three things we already built")
     d.title(s, "Where we have done this before")
     d.rows(s, [
-        ("session 23", "A kill switch escapes often enough that one dose "
-                       "carries escapers — against a budget of ONE."),
+        ("session 23", "A requirement of 10⁻⁸ against a dose of 10⁸ cells "
+                       "is a budget of ONE escaper. They achieved a quarter "
+                       "of one — and held it for under two days."),
         ("session 13", "A continuous output with a threshold on it is a "
                        "digital decision. The threshold is where the noise "
                        "gets to matter."),
@@ -219,11 +220,15 @@ def _retrieval(d):
     d.foot(s, "Today is session 23's arithmetic with the sign flipped: a rate "
               "× a population, against a budget of one.")
     d.notes(s,
-           "I re-show session 23's shape rather than ask them to remember "
-           "it: an escape rate small per cell, a dose large enough that the "
-           "product is many escapers, against a budget of one. I say the "
-           "rate and the dose from session 23's own slide rather than from "
-           "here.\n "
+           "I re-show session 23's numbers rather than ask them to remember "
+           "them. The NIH figure is a killing efficiency of 10⁻⁸ and the "
+           "dose is 10⁸ colony-forming units, so the requirement in cells is "
+           "exactly one escaper. That is where today's budget of one comes "
+           "from.\n "
+           "They beat it — below 10⁻⁸·⁶, a quarter of a survivor per dose. "
+           "Then it grows: the standing escape fraction crosses back over "
+           "10⁻⁸ in between 0.02 and 18 generations, which is at most about "
+           "two days. Containment was a duration.\n "
            "Today has the same shape and the opposite sign. There it was a "
            "device that must not act and sometimes does. Here it is a device "
            "that must act, and must not act on the wrong cell.\n "
@@ -1464,8 +1469,8 @@ def _close(d):
                               "place. SIX LINES bound the rate, not the "
                               "circuit."),
     ], top=2.05, label_w=2.7)
-    d.foot(s, "Session 23: a kill switch whose escape rate beat its budget "
-              "by orders of magnitude. Same arithmetic, opposite sign.")
+    d.foot(s, "Session 23 met this budget and lost it in two days. This "
+              "circuit misses it by eight orders of magnitude on day one.")
     d.notes(s,
            "The list is marked up on the slide before this one.\n "
            "The substitution in the first row is the one everything rests on "
@@ -1483,9 +1488,12 @@ def _close(d):
            "more selective than our model said, and the budget still fails by "
            "eight orders of magnitude. The gap between a good circuit and a "
            "usable one is not a factor of three.\n "
-           "This is session 23 with the sign flipped. There a device that "
-           "must not act, acting anyway. Here a device that must act, acting "
-           "on the wrong cell hundreds of millions of times over.")
+           "Same arithmetic as session 23, different failure. There the "
+           "device met its budget — a quarter of a survivor against one — "
+           "and lost it to growth inside two days. Here the device must act "
+           "on HeLa and not on anything else, and it misses the same budget "
+           "of one by eight orders of magnitude before anything has had time "
+           "to evolve.")
 
 
 def _reading(d):

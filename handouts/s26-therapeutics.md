@@ -141,10 +141,11 @@ than a row with a small margin.
 miR-142(3p) and miR-146a. Give two reasons that conclusion is not supported by
 this table. One of them should be about what the seven lines are.
 
-**(d)** The margin is not the budget. Suppose you improved the margin from
-1.2× to 1.7× by dropping a marker. Say what that does and does not tell you
-about the number of wrong cells in a dose, and name the quantity you would
-have to know in addition.
+**(d)** A margin is a statement about two lines *in this panel*. Suppose you
+improved it from 1.2× to 1.7× by dropping a marker. Name two things that could
+be true of the tissue a patient actually has which would make that improvement
+worthless, and say which of the two this panel could in principle have caught
+and which it could not.
 
 ---
 
