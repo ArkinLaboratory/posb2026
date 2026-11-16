@@ -1581,3 +1581,155 @@ huangbaltimore1970_table1:
   used_in: ["s25"]
   provenance: "page 3 at 650 dpi, box (661, 1554)-(2443, 2164) of the 5247 x 7166 page"
   note: "The table proper only: title, both column headers and all five passage rows. The six-point footnote beginning A VSV (large plaque, Indiana serotype) preparation sits at y 2005-2560 on the same page and is excluded -- it is caption-like and would be illegible projected. The passage numbers in the left column are faint in the SOURCE scan, not clipped by the crop."
+
+# --- Xie, Wroblewska, Prochazka, Weiss & Benenson, Science 333:1307-1311 (2011)
+# "Multi-input RNAi-based logic circuit for identification of specific cancer
+# cells"  doi:10.1126/science.1205527
+#
+# Rendered from the PDF at 600 dpi (the panels are vector art, so this is a
+# re-render and not a resampled bitmap) and cropped in _scratch/s26/.
+# NUMBERS.md 1.1 records the method and 1.5 cross-checks it against ordinary
+# pixel digitization.
+#
+# The paper's printed Boolean expression (p.1308) is deliberately NOT here.
+# It is text, not a picture: cropped from the PDF it lands on the slide as an
+# image that cannot meet the 20 pt type floor, so session 26 typesets it and
+# cites the page.
+
+xie2011_fig2a:
+  figure: "Fig. 2A"
+  shows: "miR-21 against miR-17-30a for 50-odd cell types, with the classifier's contour and HeLa marked in red"
+  used_in: ["s26"]
+  note: "The caption carries the ONLY printed definition of a false positive in the paper. Show it when the cut is defined, and quote the caption verbatim."
+
+xie2011_fig2c:
+  figure: "Fig. 2C"
+  shows: "selectivity against number of markers -- Minimal ratio (blue) and Average ratio (red), one to six markers"
+  used_in: ["s26"]
+  note: "The Minimal series runs 1.02 to 6.61 monotonically; the Average series DIPS at three markers. NUMBERS.md 3.2 shows the dip is real and the caption explains it."
+
+xie2011_fig2d:
+  figure: "Fig. 2D"
+  shows: "the five sensor modules' outputs across the seven cell lines, rel. u., with n = 3 error bars"
+  used_in: ["s26"]
+  note: "The session's whole data source. These are SENSOR OUTPUTS, not marker levels -- the three NOT terms are already applied inside the sensors. Convert at the data boundary. All 35 values digitized in NUMBERS.md 2.2, which is normative."
+
+xie2011_fig3a:
+  figure: "Fig. 3A (bottom row, relative units)"
+  shows: "the COMPLETE circuit's measured output in all seven lines -- the quantity the session reconstructs from Fig. 2D"
+  used_in: ["s26"]
+  note: "The pivot of the session. Xie p.1309: 'the complete circuit performs as desired experimentally, resulting in an output that is substantially higher in HeLa cells both in absolute and relative units as compared with the other cell lines in the set (Fig. 3A, bottom row, and fig. S5E).' SOM p.16 gives the normalization. Digitized 15 Nov 2026: HeLa 1.000, DAOY 0.202, SH-SY5Y 0.088, T47D 0.088, HEK293 0.009, SKBR3 and MCF-7 below the panel's resolution. Measured margin 4.95x over DAOY against the model's 1.475x over T47D."
+
+xie2011_fig3c:
+  figure: "Fig. 3C"
+  shows: "per-cell-line killing, left the raw % AmCyan+ data and right the killing efficiency in rel. u."
+  used_in: ["s26"]
+  note: "The killing-efficiency formula is printed in the SOM, PDF p.19 = printed p.18. Right-hand panel is the one the session scores through it."
+
+xie2011_fig4a:
+  figure: "Fig. 4A"
+  shows: "the reporter version of the mixture experiment"
+  used_in: []        # CUT from s26 on 15 Nov -- see decks/s26_therapeutics.py
+                     # _cross_check. Restore both together, not one of them.
+  note: "Gives a second, independent estimate of the same off-target rate (NUMBERS.md 6.1). Its normalizer is an OUTPUT range and Fig. 4B's is a KILLING range, so the two are not directly commensurable -- that non-commensurability is the session's closing point."
+
+xie2011_fig4b:
+  figure: "Fig. 4B"
+  shows: "two cell lines in one dish, DsRed+ counts under three conditions"
+  used_in: ["s26"]
+  note: "The payoff: characterize each line on its own and you understate the off-target killing measured beside the target by about 2.5x."
+
+# Xie 2011 Fig. 1 -- the OVERVIEW and DESIGN panels. Added 15 November 2026
+# after Adam: "we are not using paper figures well -- especially overview and
+# design figures." The first build explained the construct in four rows of
+# text on one slide; the authors had already drawn all of it. The prior-years
+# "Logic Therapies" block used the same two kinds of picture (a logic
+# implementation with a truth table, and a whole-circuit overview), which is
+# what sent this session looking.
+# Rendered from PDF page 2 at 600 dpi and cropped in _scratch/s26_pages/.
+
+xie2011_fig1a:
+  figure: "Fig. 1A"
+  shows: "the whole idea -- one classifier delivered to a normal cell and a HeLa cell, profile matching, no effect against apoptosis"
+  used_in: ["s26"]
+  note: "THE overview figure. Use it on the slide that says what a cell classifier is, before any data. It carries the asymmetry of the error too: the no-match branch does nothing, the match branch kills."
+
+xie2011_fig1b:
+  figure: "Fig. 1B"
+  shows: "the double-inversion module that senses a HeLa-HIGH marker -- rtTA, LacI and the CAGop promoter"
+  used_in: ["s26"]
+  note: "Why a HIGH marker needs inverting twice to RAISE the output. This is the mechanism the deck used to describe in a text row."
+
+xie2011_fig1c:
+  figure: "Fig. 1C"
+  shows: "the HeLa-LOW sensor -- miRNA target sites in the output mRNA's 3' untranslated region"
+  used_in: ["s26"]
+  note: "The simpler of the two sensors, and the one to show first: marker present, transcript knocked down."
+
+xie2011_fig1d:
+  figure: "Fig. 1D"
+  shows: "the integrated five-input classifier -- two HeLa-high markers through repressors R1 and R2, three HeLa-low markers direct, all converging on hBax and apoptosis"
+  used_in: ["s26"]
+  note: "THE design figure, and the one that makes AND physical: every input acts on the SAME output transcript. Show it before the Boolean expression, not after."
+
+# No figures are cropped for the translation block that closes session 26.
+# Those three slides cite T-VEC's approval and trial result, the miRNA-regulated
+# oncolytic HSV-1 line of work, and ONCR-159's architecture -- in text, with
+# citations, and with no figure from any of them. That is deliberate: the deck
+# scope review found length tracks the number of papers a session SETS UP and
+# works figures from, so a paper that is cited for a fact costs one line and a
+# paper that is taught costs five slides. Session 26 teaches one paper.
+
+# --- Lee, Rennie & Jia, Clin. Cancer Res. 15:5126-5135 (2009) ---------------
+# "MicroRNA Regulation of Oncolytic Herpes Simplex Virus-1 for Selective
+# Killing of Prostate Cancer Cells"  doi:10.1158/1078-0432.CCR-09-0051
+#
+# THE PNG IS NOT YET ON DISK and the deck draws a labelled slot until it is.
+# The paper is not in PMC and AACR refuses an automated download, so this one
+# needs a human with library access: save the article PDF to
+# private/readings/ and crop the xenograft panel to
+# private/paper-figures/lee2009_xenograft.png.
+#
+# Why this figure and not the prior-years mouse slides: the 2025 deck's in
+# vivo block (4T1 breast model, survival curve, metastasis analysis) carries
+# NO citation on any of its slides, its notes are empty, and the deck's own
+# text marks the result "Preliminary" and names Jin Huh. That is unpublished
+# third-party data, and session 26 is posted to bCourses.
+
+lee2009_xenograft:
+  figure: "Fig. 5A"
+  # NOT USED. Superseded on 15 Nov by the Weiss in vivo figures below, which
+  # carry the actual multi-input classifier in an immunocompetent host. Lee
+  # 2009 remains a citation on the architecture slide.
+  shows: "intratumoral injection of miRNA-regulated amplicon viruses suppressing LNCaP prostate tumor growth in a xenograft mouse model"
+  used_in: []
+  used_in_note: "retired -- see above"
+  note: "The in vivo result whose MECHANISM is the one the room just built -- miR-143/miR-145 target sites in the 3' UTR of a gene the virus needs. >80% reduction in tumor volume, with markedly lower virulence to normal tissue than control viruses lacking the target sites."
+
+# --- Weiss lab (MIT), genetic-circuit-guided oncolytic HSV-1 ---------------
+# UNPUBLISHED DATA, USED WITH PERMISSION. Adam, 15 November 2026: "Ron Weiss
+# has approved the release of this data multiple years in bcourses."
+# Searched for a publication on 15 Nov 2026 and found none: the Weiss lab's
+# own publication list carries no paper on circuit-guided oncolytic viruses,
+# and the nearest published relatives are Wu et al., Mol. Ther. 2020
+# (tumor-selective gene circuits) and SPECS, Nat. Commun. 2019. So this is
+# still preliminary data, and session 26 SAYS SO on the slide -- which is a
+# teaching point in its own right, since the hour is about what evidence can
+# establish.
+#
+# Source: 2025-10-16-Lecture 15 "Logic Therapies + Logic Synthesis", slides
+# 15 and 16, media/image39.png and image40.png. Those slides carry no
+# citation and their notes are empty, so the attribution line on our slides
+# is written from what the deck's own text says: Jin Huh, Weiss lab.
+
+weiss_invivo_design:
+  figure: "in vivo design and imaging"
+  shows: "five groups of five mice, 4T1 breast tumors in the mammary fat pad, engineered HSV-1 injected intratumorally, bioluminescence imaging days 1-15"
+  used_in: ["s26"]
+  note: "The classifier here is (hi) miR-21 AND (low) miR-122a, miR-138, miR-199a -- one HIGH and three NOT, the same shape as Xie's and sharing miR-21 -- with IL-12 as the payload rather than a killing protein. Unpublished; used with permission."
+
+weiss_invivo_survival:
+  figure: "survival, five groups"
+  shows: "percent survival to day 20 for no treatment, non-replicating virus, constitutive replication, conditional (classifier-controlled) replication, and conditional plus therapy"
+  used_in: ["s26"]
+  note: "The classifier-controlled groups are the only ones still near 100% at day 18. n = 5 per group, so one death moves a line 20 points -- the same resolution problem as six cell lines, which is where the session should land it. Unpublished; used with permission."

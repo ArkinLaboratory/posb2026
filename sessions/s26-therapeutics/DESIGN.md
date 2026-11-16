@@ -13,25 +13,69 @@ trade-off reasoning (hand-graded, on PS9).
 
 ---
 
-## 0 · The main point, the title, and the opening
+## 0 · The design problem, the title, and the opening
 
-**Main point, one claim:** you can characterize every sensor in isolation,
-compose them, predict selectivity from the composition, hit your output
-budget — and a third of the wrong cells still die.
+**The session is posed as a design problem the room is inside, not as a result
+handed to them.** Adam, 15 November 2026, on an earlier version of this section
+that opened by stating the hour's conclusion as an abstract. It is the same
+standing requirement he set on session 25, where three parasites were put side
+by side with no introduction: *"they need a more abstract introduction to what
+they are why they are different."* A cell classifier is a class of object this
+room has never seen, and the deck currently has no slide that says what one is.
 
-**Title: "A budget the circuit cannot keep."** Parallel in construction to
-session 22's *"A set point the circuit cannot move"* and session 23's *"Burden
-becomes selection"*, and chosen for the same reason: it names the result rather
-than the move. The condition travels with the claim everywhere it is said —
-**the circuit computes an output, the effector produces an outcome, and the
-budget was written on the first.**
+(The earlier version defended its opening with "per rule 15". **The repo has no
+numbered rule list** — s25's DESIGN caught the same phantom citations and
+replaced them with the rules' text. Three of them were still here on 15
+November and are gone.)
 
-**Subtitle, on the title surface:** *Every sensor is characterized, the
-composition predicts the selectivity, the output budget is met — and the
-therapy still kills a third of the cells it was built to spare.*
+### The five steps, and they are the spine
 
-The opening does not set a scene. Per rule 15 it states the claim the hour
-establishes, in the words the session will use for it.
+1. **What distinguishes the cell we want to act on from the ones we do not.**
+   One specific cancer against the others — not sick against healthy. Six of
+   the seven lines here are cancer and five of the six negatives are. A false
+   positive is the wrong cancer, in a patient.
+2. **A sensor for each feature, and a way to combine them into one decision.**
+   The goal as a student would write it: no errors.
+3. **Better and worse ways to combine them, and better and worse feature sets
+   — including smaller ones.**
+4. **Our markers and sensors compose predictably, but only within limits, and
+   the limits are structural.**
+5. **Then it is deployed into a population, where the error rate is a count of
+   cells and the budget is paid in a currency it was not written in.**
+
+Steps 1 and 2 are the design as a student would write it; 3 and 4 are what the
+panel and the literature say about it; 5 is what survives contact with a dish.
+
+**Step 2's "no errors" is the premise the hour destroys, and it is destroyed in
+two stages that must not be run together.** The error is not zero — and,
+harder, six negative lines cannot measure it below about 0.39 whatever the
+circuit does. Unachievable and unverifiable are different failures, and only
+the second is interesting.
+
+**Nothing is optimized here, and "optimal" is not used before it is defined.**
+Xie chose markers from prior biology, not from a search. Step 3 therefore
+delivers a criterion — the margin over the best negative line, and the
+false-positive count at a cut — then a search over subsets and cuts, and then
+the finding that the published five are **not** optimal on their own panel: two
+markers separate HeLa better than five, 1.888x against 1.475x. That finding is
+the answer to the standing claim that specificity can always be bought with
+another biomarker, and it arrives as the result of step 3 rather than as an
+aside in move 4.
+
+**Title: "A budget the circuit cannot keep."** Parallel to session 22's *"A set
+point the circuit cannot move"* and session 23's *"Burden becomes selection"*:
+it names the result rather than the move. It is the destination of step 5, not
+the opening. The condition travels with it — the circuit computes an output,
+the effector produces an outcome, and the budget was written on the first.
+
+**Subtitle:** *A circuit that tells one cancer from six others — and still
+kills a third of the cells it was built to spare.*
+
+The earlier subtitle — *"Every sensor is characterized, the composition
+predicts the selectivity, the output budget is met — and the therapy still
+kills a third of the cells it was built to spare"* — is three clauses and a
+turn, which is the triadic-list-for-rhythm shape the voice rules refuse, and it
+stated the conclusion before the problem existed.
 
 ---
 
@@ -355,6 +399,86 @@ the evolution of the logic, including the wrong turn.
 **Do not put the saturation claim on a slide** unless someone reads Gam 2018
 and settles the direction. The bracket does the teaching without it.
 
+### SUPERSEDED 15 November 2026 — the bracket is wrong, and so was the direction
+
+Everything above this heading is the 14 November reasoning and is kept because
+the wrong turn is part of the argument. Two things in it are false.
+
+**1. `min()` over all five terms is not the pessimistic model. It is a
+different wrong model.** It applies antagonism across the two HeLa-high
+sensors, which do not share a UTR with anything. Xie's architecture is
+asymmetric, in the paper's own words:
+
+- *"Multiple HeLa-high sensors are integrated by regulating the same output in
+  parallel"* — separate regulatory steps, so those two contributions multiply.
+- *"Multiple HeLa-low sensors are combined by fusing their corresponding miRNA
+  targets in the output's 3′-UTR"*, each *"four repeats of fully complementary
+  target sites"* — three target sets, twelve sites, one 3′ UTR.
+
+**2. Gam is now in the repo and settles the direction, which is the opposite of
+both the saturation inference and the bracket.** Gam measured the three-set
+arrangement directly: *"the 3-input sensor exhibits activity reflective of only
+the highest activity target set"*; it held *"for all tested combinations of
+low/high/very high (\*) activity miRNAs"*, which licenses applying it to HeLa's
+three **moderate** terms; and spacers *"up to 600 bp"* did not break it. Across
+UTRs the interaction is synergistic, but Gam's synergy case is 5′ UTR against
+3′ UTR on one transcript, which is **not** Xie's parallel-module geometry — so
+multiplying the two HeLa-high contributions remains an independence assumption,
+not a Gam measurement. Say so when it is taught.
+
+**The configuration-matched model** — product across the two parallel
+HeLa-high modules, strongest-set over the three sharing the 3′ UTR:
+
+| rule | HeLa | runner-up | margin |
+|---|---|---|---|
+| product over all five | 0.444059189 | T47D 0.301030 | **1.4751×** |
+| **configuration-matched** | 0.659363592 | T47D 0.391319 | **1.6850×** |
+| `min()` over all five | 0.694308943 | T47D 0.600214 | 1.1568× |
+
+**1.6850× is outside the claimed bracket.** Correcting the rule *raised* the
+margin by 14%; the product **understated** selectivity. The earlier inference —
+multiplying overstates repression, so it overstates selectivity — is wrong
+because a bias in the terms is not a bias in a ratio built from them. The
+margin is HeLa over the closest negative line and the multiplicative penalty
+falls on both.
+
+**The mechanism, off the terms.** HeLa's three HeLa-low terms are 0.808, 0.833,
+0.694 — no dominant one, because a usable HeLa-low marker is one HeLa is
+*relatively* low in rather than absent in. The product compounds them into
+0.468 where the strongest-set rule keeps 0.694: a correction of 1.48×. T47D has
+one clearly weakest term and two near 1, so its correction is 1.30×. The
+product penalizes a line carrying many moderate terms harder than a line
+carrying one dominant term, and the positive line is the one with many moderate
+terms. **The error was structurally against the design.**
+
+**What this does and does not change.**
+
+- `s26_min_vs_product` now plots the matched rule against the product; the
+  legend is a bare key and the two margins are rows on the slide (the longer
+  labels collided with the top rows' markers — figure_fit, 2 problems).
+- The composition slide states the asymmetry, the measured rule, and the
+  direction. Title: *"Fixing the composition rule raised the margin"*.
+- **The subset search is unaffected.** The best subset — miR-21, miR-17-30a,
+  miR-141 — scores **1.9617× under both rules**, because only one of its three
+  markers sits in the shared 3′ UTR. Recomputed over all 31 subsets, the
+  ranking's top entry does not move. What changes is that a *fourth* marker in
+  that UTR is free under the matched rule (1.9617× at k=4 as well) and costly
+  under the product (1.6755×) — which is the design consequence Gam's own
+  classifier work exploits.
+- **1.475× stays the taught product value**, and `tools/checks/ps09_constants.py`
+  `MARGIN = 1.475` is untouched. PS9 asks students to compute the product and
+  makes no claim about the composition rule's direction — checked by grep, 15
+  November. **Nothing released changes.**
+
+**How this was missed.** Five blind critics, 0 figure_fit problems, "Everything
+fits", and a rendered PDF. None of them opened the paper, because nothing in
+`deck-bar.md` or `deck-gauntlet.md` asked anyone to. Both of this session's
+source errors were found by Adam reading Xie. That gap is now closed as
+`deck-bar.md` §I7–I10 and `deck-gauntlet.md` §4a — a source-fidelity pass that
+runs **before** the pedagogical critics, because a critic that has not been
+told a claim is false spends its findings improving the phrasing of the false
+claim.
+
 ### Fight 2 — a standing claim this session contradicts
 
 **Slide 39 of the same block, stated flat: "In principle, can always increase
@@ -429,13 +553,14 @@ substitution is itself worth teaching.
 **No furniture rule is applied, and none should be.** An earlier version of this
 section cited a one-frame-per-move rule from the deck scope review; that rule was
 **retracted** on 14 November after a blind critic showed it cuts exactly the
-frames where the biological object gets drawn, which is rule 1 in reverse and the
-most cohort-damaging cut available. Frames here are sized by what the room needs
+frames where the biological object gets drawn, which inverts the standing
+requirement to teach the biological object before the model, and is the most
+cohort-damaging cut available. Frames here are sized by what the room needs
 to see, and release/debrief pairs are kept.
 
 **This session does not need a cap, because it teaches one paper.** The review's
-§2 finding is that length tracks the number of assigned papers, since rule 11
-prices each at a setup plus its figures worked on a surface: sessions 20–23 teach
+§2 finding is that length tracks the number of assigned papers, since each assigned
+paper costs a setup plus its figures worked on a slide: sessions 20–23 teach
 one paper each and run 42–50 slides, session 24 teaches six and runs 101. **s26
 teaches one — Xie 2011 — and carries two techniques and one phenomenon**, so it
 should land near the s20–s23 shape on its own, with every item on the protected
@@ -452,25 +577,37 @@ panel, move 5's three guards, move 6's output-against-outcome comparison, or any
 release/debrief pair — the first three are what the hour proves and the last is
 deck-bar C2.
 
+**Five surfaces below were added on 15 November from `PILOT-SPEC.md` §4, which
+is a day newer than the rest of this section.** That table lists every formula
+PS9's T69/T70 items are graded on and checks each against this one; items 5, 7,
+8 and 11 were live gaps, and the margin-as-a-ratio was a fifth. PS9 is already
+released, so **2.75 of its 5 hand-graded Q10 marks rest on surfaces this deck
+has not carried.** Build against `PILOT-SPEC.md` §4 as the checklist; this
+table alone is not sufficient.
+
 | segment | kind | what is on the surface | paper figure |
 |---|---|---|---|
-| deck | OPENING | the title claim and its condition, per §0 | — |
-| deck | RETRIEVAL | session 23's escape fraction × 10⁸ against a budget of one; session 13's threshold on a continuous output; session 17's sensor characterization | — |
-| deck | GOALS | the six moves' teaching points, in the words §4 gives them | — |
+| deck | OPENING | title and subtitle, per §0 | — |
+| deck | PROBLEM | §0's five steps, in student language, as what the hour does. **Replaces the old GOALS slide**, which listed the six moves' teaching points — "move N" is repo vocabulary and does not reach a student | — |
+| deck | DEFINE | **what a cell classifier is**, before any data: a set of measured features, a rule that combines them into one number, a cut on that number, and an action taken when the cut is cleared. New slide, and the reason §0 was rewritten — the room has never seen this class of object and the deck had no slide saying what one is | — |
+| deck | RETRIEVAL | session 23's escape fraction × 10⁸ against a budget of one, **re-shown with its arithmetic on the slide** rather than referred to; session 13's threshold on a continuous output; session 17's sensor characterization | — |
 | 1 | FRAME | the seven lines and what they are; six of seven cancer; a false positive is the wrong cancer in a patient | SOM list |
 | 1 | BOARD → LEDGER | *what can you choose, and what would you have to do to change it?* — the room's list, kept until §7 | — |
 | 2 | BUILD | the printed expression, six markers and five modules; AND and NOT in RNAi; the sensor's leak, ceiling and slope, and the compositor-view bracket closed | `xie2011_expression` |
 | 2 | BUILD | the `1 − r` conversion with its idealization stated; the normalization recipe; the exact-zero warning | — |
-| 2 | BUILD | HeLa's five levels as a row; MCF-7's 0.998 on miR-21 against HeLa's 1.000; miR-141 at 0.904 doing the rejecting | `xie2011_fig2d` |
+| 2 | BUILD | HeLa's five levels as a row; MCF-7's 0.998 on miR-21 against HeLa's 1.000; miR-141 at 0.904 doing the rejecting; **the margin printed as a ratio, 1.475× (HeLa 0.444059 against T47D 0.301030)** | `xie2011_fig2d` |
 | 3 | FRAME | Fig. 2A's contour and its caption, verbatim — the only printed definition of a false positive in the paper | `xie2011_fig2a` |
 | 3 | BUILD | the threshold staircase; 2 of 6 across 0.116–0.381; one step per negative line | own figure |
+| 3 | BUILD | **sensitivity = TP/(TP+FN) and specificity = TN/N₋ as counts of LINES**, the four counts named, both ratios in body type, and the fact that one positive line lets sensitivity take only two values | — |
 | 4 | BUILD | Fig. 2C's two series; the Minimal monotone run 1.02 → 6.61; the Average dip at three markers and why it is not a contradiction | `xie2011_fig2c` |
 | 4 | BUILD | §2.3: HeLa is not the highest line on four of five sensors; the miR-21 gap of 0.0019 against MCF-7, 0.029 of HeLa's own SD | own figure |
 | 4 | BUILD | **the Fight 1 panel** — `min()` against the product on the real matrix, both margins annotated, the ranking swap marked | own figure |
-| 4 | QUESTION → ANSWER | Fight 2: his own *"can always increase specificity with additional biomarkers"* on the surface, then the two refutations, each walked | — |
+| 4 | QUESTION → ANSWER | the standing claim that specificity can always be bought with another biomarker, on the slide, then the refutations walked: two of five markers reduce the margin, two markers beat five (1.888x against 1.475x), and under min() the fifth marker does nothing. **This is the result of §0 step 3, not an aside** | — |
+| 4 | BUILD | **the designed answer depends on the threshold grid and the subset searched** — the same panel giving FP = 0, 1 or 2 and `found` True or False, at least two of the three on one surface. Third refutation of Fight 2 | own figure |
 | 5 | FRAME | Fig. 4B's design: two lines in one dish, DsRed⁺ counts, three conditions | `xie2011_fig4b` |
 | 5 | BUILD | the SOM formula applied to both panels; 0.145 alone against 0.360 in the mixture; the control column; on-target unchanged 0.915 → 0.930 | `xie2011_fig3c` |
 | 5 | BUILD | the three guards of §4 — the paper cannot resolve its own effect, the two confounds, and the 33.3/33.1 coincidence | — |
+| 5 | BUILD | **the resolution floor 1/N₋ = 1/6 = 0.167** as a number beside a confusion matrix, and that a reported 0 means *below resolution*, not *zero*; then **the derivation of φ₉₅ = 1 − α^(1/N₋) = 0.393 at N₋ = 6, α = 0.05, in one line**, and that it bounds the rate **from above** | — |
 | 5 | RELEASE → DEBRIEF | the §6.2 cross-readout check that passes, and the factor of two manufactured inside Fig. 4A alone | `xie2011_fig4a` |
 | 6 | BUILD | 0.125 of output range against 0.360 of killing range; 2.88×; the different-normalizers caveat; INFERRED BY US | own figure |
 | 6 | CLOSE → LEDGER | §7's ledger checked against the room's board list; then 3.3 × 10⁸ and 7.3 × 10⁸ against a budget of one | — |
@@ -527,3 +664,75 @@ Fight 1 panel's two margins are not yet in it** — they are in
    direction stays off the slides and the bracket carries the lesson. With it
    the session could say which end of the bracket the truth is nearer, which is
    a stronger close to move 4. Not required.
+
+
+## 15 November 2026 (late) — the spine moves onto Xie's measurement
+
+The source-fidelity pass (`private/review/s26-source-fidelity-2026-11-15.md`)
+found that **Fig. 3A's bottom row is the complete circuit's measured output in
+all seven lines** — the same quantity this session reconstructs from Fig. 2D —
+and that it appeared on no slide and in no note. Xie, p. 1309: *"the complete
+circuit performs as desired experimentally, resulting in an output that is
+substantially higher in HeLa cells both in absolute and relative units as
+compared with the other cell lines in the set (Fig. 3A, bottom row, and
+fig. S5E)."* SOM p. 16 gives the normalization: *"average output signals in
+different cell lines were normalized to the average output upper bound in that
+cell line."*
+
+**Fig. 3A bottom row, digitized 15 November 2026** from page 4 at 300 dpi. Bar
+fills detected by colour against the common baseline; heights are reported as
+fractions of HeLa, a ratio of pixel heights, so no axis calibration is needed.
+
+| line | fraction of HeLa | our model (product / HeLa) |
+|---|---|---|
+| **HeLa** | **1.000** | **1.000** |
+| DAOY | **0.202** | 0.138 |
+| SH-SY5Y | 0.088 | 0.113 |
+| T47D | 0.088 | **0.678** |
+| HEK293 | 0.009 | 0.002 |
+| SKBR3 | below panel resolution | **0.381** |
+| MCF-7 | below panel resolution | 0.181 |
+
+- **Measured margin 4.95× over DAOY.** Our model: 1.4751× over T47D.
+- **The model names the wrong lines.** Its nearest negative is T47D, measured
+  at 0.088; the measured nearest is DAOY, which the model ranks fourth. The
+  model puts T47D and SKBR3 above the 20% cut and measured those two are the
+  furthest below it, SKBR3 at the panel floor.
+- **At Xie's 20% cut, DAOY lands on 0.202.** One false positive or none, and
+  the printed panel cannot resolve which — so φ₉₅ is 0.393 or 0.582 and the
+  dose arithmetic gives 3.9 to 5.8 × 10⁸ against a budget of one. This also
+  retires the orphaned 0.582 that pass E flagged.
+
+**Why the two disagree, in Xie's own words, and it is not Gam.** The
+composition slide of 14–15 November imported Gam's antagonism into a
+composition Xie had measured himself and reported in the opposite direction:
+*"the combined effect of all three HeLa-low sensors is generally **stronger**
+than a simple prediction according to individually measured miRNA activities
+(fig. S5B)"* — and fig. S5B's prediction is exactly our product rule. The other
+half of that slide failed too: *"In all-high circuits, the performance seems to
+reflect an **additive** function of the individual sensor responses
+(fig. S5D)."* Independence is wrong in both directions, and the 1.685×
+"corrected" margin is retired entirely.
+
+Gam stays as the contrasting general result, with its regime named: Gam's
+antagonism was measured across low/high/very-high **activity** combinations in
+a different system, and Gam itself warns that *"predictions can diverge
+drastically when several miRNA inputs are combined and when input activities
+are very similar"* — which is HeLa's case (0.81, 0.83, 0.69). A composition
+rule is a measurement in a system, not a law.
+
+**What changed in the deck.** `_composition` is replaced by two slides:
+`_fig3a` (Xie's panel, "Xie built it and measured the same number") and
+`_measured` ("Our model names the wrong lines", carrying the new
+`fig_model_vs_measured`). The close re-anchors on the measured panel. The
+build, the search and PS9 are untouched — `ps09_constants.MARGIN = 1.475` is
+the product, which is what PS9 asks students to compute, and
+`PHI95_ZERO = 0.3930` is now the live bound rather than an unused one.
+
+**The session is stronger for it.** The payoff was never in the output
+reconstruction — it is in the killing panels, which are measured. What the
+reconstruction now buys is the better lesson: build the model, discover it is
+out by threefold and ranks the lines wrongly, and find the authors' own
+measurements explaining why. The budget still fails by eight orders of
+magnitude with the measured circuit, which is the point: the gap between a good
+circuit and a usable one is not a factor of three.

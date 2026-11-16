@@ -1,0 +1,616 @@
+"""Session 26 figures -- therapeutic circuits, Xie 2011's HeLa classifier.
+
+EVERY FIGURE IS AUTHORED AT THE EXACT HEIGHT OF THE DECK BAND THAT HOLDS IT.
+`theme.image_centered(band=b)` fits the PNG inside (10.2, b) preserving aspect,
+so a figure taller than its band is scaled DOWN and every label inside it goes
+down with it. On 15 November all five of these were over-tall and
+`tools/figure_fit.py` found 20 pt type landing between 12.0 and 18.5 pt --
+below the floor Adam raised by hand in Dwinelle 219. Height here must equal
+band there; changing one without the other silently breaks the floor.
+
+ONE MODEL PER FIGURE AND THE MODEL IS NAMED ON THE FIGURE (session 21's rule,
+kept by 22-25). This session has two composition models that act on the same
+matrix and disagree -- the PRODUCT over five modules and MIN() over them -- so
+every figure says which one drew it.
+
+EVERY NUMBER HERE COMES OUT OF `posb.classifiers`, the same functions PS9
+imports, with two declared exceptions that the library cannot supply because
+it holds no data (its own module docstring says so): the Fig. 3C / 4A / 4B
+digitized counts in `DIGITIZED_COUNTS`, which are quoted from
+`sessions/s26-therapeutics/NUMBERS.md` with their section numbers, and the
+plotted SDs. Nothing on these figures is measured by us.
+
+THE CONVENTION IS MARKER LEVELS, settled by Adam on 9 November 2026: start
+from what we would measure in the cell to drive design and operation. Fig. 2D
+plots SENSOR OUTPUTS with the three NOT terms already applied inside the
+sensors, so the matrix is converted at the data boundary -- normalize per
+column, then `marker_levels_from_sensor_outputs` -- before anything reasons
+about it. `NUMBERS.md` 2.2's three-decimal sensor outputs are NORMATIVE: they
+are the only version of the matrix a student can see and reproduce.
+
+WHAT FIGHT 1 NOW SAYS, AND IT CHANGED ON 15 NOVEMBER 2026. The prior-years
+"Logic Therapies" block teaches, from Gam 2018, that multiplying fold changes
+does not predict a multi-input sensor -- which reads as a refutation of this
+session's arithmetic. It is not, and the reason is structural. Gam, Babb &
+Weiss, Nat Commun 9:2430 (2018), read in full: target-site sets WITHIN one UTR
+interact ANTAGONISTICALLY, so knockdown is set by the single highest-activity
+set (operationally, the minimum reporter expression of any single-input sensor
+in that UTR), while sets ACROSS the 5' and 3' UTRs interact SYNERGISTICALLY
+and multiply. min() and the product are therefore not rival models to choose
+between: they are the composition rules at two different structural levels.
+Gam's experiments are all target sites on ONE reporter mRNA; the paper does
+not address composition across separate transcripts or constructs, and it
+cites Xie 2011 once, in its introduction, without analyzing it. Xie composes
+five SEPARATE sensor modules, so Gam does not refute Xie's product -- it
+refutes multiplying sites inside one UTR, which is what happens INSIDE each of
+Xie's modules, each carrying four repeats.
+
+THE DIRECTION IS VERIFIED AND IT IS THE ONE THAT MATTERS HERE. Gam: additive
+and synergistic predictions consistently overestimated miRNA activity, and
+three high-activity target sets (12 sites) barely increased repression beyond
+the single strongest set. Over-predicted repression is over-predicted
+selectivity, so Xie's margin is an UPPER BOUND and the true false-positive
+rate is worse than this matrix says. `fig_model_vs_measured` carries that as the
+bracket's direction, not as a shrug. An earlier draft of the session planned
+to leave the direction open because it rested on one sentence of a speaker
+note; it no longer does.
+
+Run:  python tools/build_figures.py s26
+"""
+import itertools
+import textwrap
+
+import matplotlib.pyplot as plt
+import numpy as np
+
+from figures.style import (use, TEAL, CYAN, AMBER, GREEN, RED, MUTED, INK,
+                           RULE, TYPE)
+from figures import _canvas
+from posb import classifiers as C
+
+LBL = TYPE["body"]
+CAP = TYPE["caption"]      # literature citations only, never a label
+PAGE = "#F8FAF9"
+OUT = "figures/build"
+
+MARKERS = ["miR-21", "miR-17-30a", "miR-141", "miR-142(3p)", "miR-146a"]
+SHORT = {"miR-21": "21", "miR-17-30a": "17-30a", "miR-141": "141",
+         "miR-142(3p)": "142(3p)", "miR-146a": "146a"}
+LINES = ["DAOY", "HEK293", "HeLa", "MCF-7", "SH-SY5Y", "SKBR3", "T47D"]
+POS = "HeLa"
+
+# NUMBERS.md 2.2 -- Fig. 2D SENSOR OUTPUTS, rel. u., DIGITIZED 8 Nov 2026.
+# Three decimals, and 2.2 is normative for everything downstream.
+MATRIX = [
+    [0.420, 0.429, 0.961, 0.697, 0.417],
+    [0.010, 0.078, 1.106, 0.993, 1.230],
+    [0.933, 0.717, 0.894, 0.849, 0.854],
+    [0.931, 0.405, 0.106, 1.019, 1.033],
+    [0.090, 0.242, 1.072, 0.963, 1.063],
+    [0.525, 0.755, 0.544, 0.817, 0.938],
+    [0.560, 0.690, 0.789, 0.994, 0.970],
+]
+SENSE = {"miR-21": "high", "miR-17-30a": "high", "miR-141": "absent",
+         "miR-142(3p)": "absent", "miR-146a": "absent"}
+
+# NUMBERS.md 3.5 / 4.3 / 5.1 / 6.1 -- DIGITIZED, and the library holds no
+# data, so these are quoted rather than computed. Each is (value, where).
+DIGITIZED_COUNTS = {
+    "ke_hek_mixture": (0.3604, "NUMBERS 5.1, (1906-1276)/(1906-158)"),
+    "ke_hek_alone": (0.145, "NUMBERS 4.3, Fig. 3C(right) digitized"),
+    "out_hek_fig4a": (0.1251, "NUMBERS 6.1, (605-353)/(2368-353)"),
+}
+
+
+def _levels():
+    """The four-line recipe, which is also the one students type.
+
+    `normalize_responses` takes a dict and `marker_levels_from_sensor_outputs`
+    takes a matrix, so they do not compose. DESIGN.md 9 calls this the one
+    library gap students will hit. It is NOT closed by adding a helper before
+    3 December: `posb/` is frozen while PS9 is out, and PS9 hands students
+    this recipe directly.
+    """
+    raw = {ln: dict(zip(MARKERS, row)) for ln, row in zip(LINES, MATRIX)}
+    norm = C.normalize_responses(raw, MARKERS)
+    nmat = [[norm[ln][m] for m in MARKERS] for ln in LINES]
+    return C.marker_levels_from_sensor_outputs(nmat, LINES, MARKERS, SENSE)
+
+
+LEVELS = _levels()
+PRODUCT = C.classifier_output(LEVELS, MARKERS, SENSE)
+TERMS = {ln: [C.sensor_response(LEVELS[ln][m], SENSE[m]) for m in MARKERS]
+         for ln in LINES}
+MINMODEL = {ln: min(TERMS[ln]) for ln in LINES}
+
+# XIE'S OWN MEASUREMENT OF THE COMPLETE CIRCUIT -- Fig. 3A, bottom row,
+# "Relative units", digitized 15 November 2026 from page 4 of the paper
+# rendered at 300 dpi. Bar fills detected by colour and measured against the
+# common baseline; heights are reported as FRACTIONS OF HeLa, which is a ratio
+# of pixel heights and so needs no axis calibration.
+#
+# This is the quantity the deck reconstructs from Fig. 2D and the product
+# rule, measured instead. Xie, p. 1309: "the complete circuit performs as
+# desired experimentally, resulting in an output that is substantially higher
+# in HeLa cells both in absolute and relative units as compared with the other
+# cell lines in the set (Fig. 3A, bottom row, and fig. S5E)." The SOM (p. 16)
+# gives the normalization: "average output signals in different cell lines
+# were normalized to the average output upper bound in that cell line."
+#
+# MCF-7 and SKBR3 have no fill above the baseline at this resolution; they are
+# recorded as 0.000 and described as at or below the panel's resolution rather
+# than as measured zeros.
+MEASURED = {"HeLa": 1.000, "DAOY": 0.202, "SH-SY5Y": 0.088, "T47D": 0.088,
+            "HEK293": 0.009, "SKBR3": 0.000, "MCF-7": 0.000}
+MEASURED_FLOOR = 0.01          # what the printed panel can resolve
+NEG = [ln for ln in LINES if ln != POS]
+
+def _margin(out):
+    hi = out[POS]
+    runner = max(NEG, key=lambda k: out[k])
+    return hi, runner, out[runner], hi / out[runner]
+
+
+def _save(fig, name, floor):
+    """Every figure in this module pins its canvas. See `_canvas.save`."""
+    return _canvas.save(fig, name, floor, tight=False)
+
+
+def _plate(pad=0.3):
+    """Page-colored backing for a label that sits over plotted data."""
+    return dict(facecolor=PAGE, edgecolor="none", pad=pad)
+
+
+# NO SOURCE LINE GOES INSIDE A FIGURE IN THIS MODULE. It used to, at caption
+# size, and `tools/figure_fit.py` was right to refuse it: every piece of text
+# inside a figure is content the room reads off a wall, so it sits at the body
+# floor, and TYPE["caption"] inside a figure is for a literature citation and
+# nothing else (s25's own rule, which scores 0 problems over 31 figures).
+# A 20 pt source line would eat the panel, so the source moved OUT -- each of
+# these five figures is cited by `d.sources()` on the slide that places it.
+
+
+# =====================================================================
+# Move 3 -- the false positive is defined, and the definition is a CHOICE.
+# =====================================================================
+
+def fig_threshold_staircase(name="s26_threshold_staircase"):
+    """How many lines the circuit calls positive, as the cut moves.
+
+    The count can only change where a negative line's own output sits, so the
+    curve is a STAIRCASE with one step per negative line and nowhere else --
+    six steps, six negatives. That is the figure's teaching point: the false
+    positive count is not a continuous dial, and "tighten the threshold a
+    little" buys nothing at all until the cut crosses a line.
+
+    Xie's printed 20% cut lands inside the WIDEST tread, which runs from
+    0.116 to 0.381 of HeLa's output -- a 3.3x span over which the answer is
+    2 of 6 and does not move. A student who reads the cut as finely tuned is
+    reading precision the data cannot carry.
+
+    SENSITIVITY IS THE SECOND TRACE AND IT TAKES TWO VALUES. With exactly one
+    positive line, TP is 1 or 0, so sensitivity = TP/(TP+FN) is 1 or 0 with
+    nothing in between, and it falls only when the cut passes HeLa itself.
+    Specificity = TN/N- is the staircase read upside down. PILOT-SPEC 4 item
+    5 requires both ratios as counts of LINES on a surface; the deck prints
+    the two formulas in body type beside this picture.
+
+    MODEL: the product over five markers, marker-level convention, cuts
+    relative to HeLa's output.
+    """
+    use()
+    hi = PRODUCT[POS]
+    # The library refuses a relative cut outside (0, 1]: above 1 the positive
+    # line does not clear its own cut, which it says is a statement to make
+    # rather than a classifier to score. So the sweep IS the legal range.
+    cuts = np.linspace(1e-4, 1.0, 2000)
+    fp = np.array([C.confusion(LEVELS, MARKERS, SENSE, POS, t,
+                               relative=True).fp for t in cuts])
+    sens = np.array([C.confusion(LEVELS, MARKERS, SENSE, POS, t,
+                                 relative=True).sensitivity for t in cuts])
+    breaks = sorted(PRODUCT[ln] / hi for ln in NEG)
+
+    fig, ax = plt.subplots(figsize=(10.2, 4.25))
+    fig.subplots_adjust(left=0.09, right=0.91, top=0.97, bottom=0.20)
+    ax.step(cuts, fp, where="post", color=TEAL, lw=3.0,
+            label="false positives (of 6)")
+    ax2 = ax.twinx()
+    # THE LABEL NAMES THE RELATIVE CONVENTION, NOT THE SINGLE POSITIVE LINE,
+    # and the two are different claims. One positive line is why sensitivity
+    # takes only TWO values; the cut being a fraction of y+ ITSELF is why the
+    # reachable one is always 1. PS9's reader brief pays half a mark for
+    # exactly that distinction (Q10a item 2) and refuses the answer that
+    # treats it as a fact about the markers -- so a deck surface that
+    # conflates them teaches the answer the brief will not accept.
+    ax2.plot(cuts, sens, color=AMBER, lw=2.6, ls="--",
+             label="sensitivity")
+    ax2.set_ylim(-0.10, 1.28)
+    ax2.set_yticks([0, 1])
+    ax2.set_ylabel("sensitivity", color=AMBER, fontsize=LBL)
+    ax2.tick_params(axis="y", labelcolor=AMBER, labelsize=LBL)
+
+    for b in breaks:
+        ax.axvline(b, color=RULE, lw=1.0, zorder=0)
+    # The FP = 2 tread: above DAOY (breaks[3]) and up to and including
+    # SKBR3 (breaks[4]). An earlier draft took breaks[4:6] and reported the
+    # FP = 1 tread at 1.78x, which contradicts DESIGN's 3.3x span. The
+    # printed diagnostic below is what caught it; keep it printing.
+    lo, widest = breaks[3], breaks[4]
+    ax.axvspan(lo, widest, color=CYAN, alpha=0.16, zorder=0)
+    ax.axvline(0.20, color=RED, lw=2.0, ls=":")
+    ax.annotate("Xie's cut, 20%", xy=(0.205, 4.15), xytext=(0.40, 4.05),
+                fontsize=LBL, color=RED,
+                arrowprops=dict(arrowstyle="->", color=RED, lw=1.6))
+    ax.annotate(f"2 of 6 over a {widest / lo:.1f}x span",
+                xy=((lo + widest) / 2, 2.08), xytext=(0.42, 3.05),
+                fontsize=LBL, color=INK,
+                arrowprops=dict(arrowstyle="->", color=INK, lw=1.6))
+    ax.annotate(f"FP = 0 above {breaks[5]:.3f}",
+                xy=(breaks[5], 0.10), xytext=(0.46, 1.45),
+                fontsize=LBL, color=TEAL, bbox=_plate(),
+                arrowprops=dict(arrowstyle="->", color=TEAL, lw=1.6))
+    ax.set_xlabel("cut, as a fraction of HeLa's output  $y_c / y_+$   "
+                  "(RELATIVE convention)", fontsize=LBL)
+    ax.set_ylabel("false positives (of 6)", color=TEAL, fontsize=LBL)
+    ax.set_xlim(0, 1.02)
+    ax.set_ylim(-0.25, 7.6)
+    ax.set_yticks(range(7))
+    ax.tick_params(labelsize=LBL)
+    # NO LEGEND. It carried two entries, "false positives (of 6)" and
+    # "sensitivity", and both duplicate an axis that is already coloured to
+    # match its curve. Anchored at the top it sat on the sensitivity line
+    # itself, which runs flat at y = 6, so the dashes struck the word
+    # through; moved down it hit "Xie's cut, 20%", and moved right it hit
+    # both annotations -- the box is about 4 in wide and this panel has no
+    # 4 in of clear space. figure_fit never flagged the first of those,
+    # because a legend label crossed by the line it is the key FOR is not a
+    # collision it looks for. The axis labels carry the key instead.
+    print(f"  .. {name}: steps at " +
+          ", ".join(f"{b:.6f}" for b in breaks) +
+          f"; widest tread {lo:.6f}-{widest:.6f} = {widest / lo:.3f}x")
+    return _save(fig, name, LBL)
+
+
+# =====================================================================
+# Move 4 -- no single marker does the work.
+# =====================================================================
+
+def fig_marker_margins(name="s26_marker_margins"):
+    """HeLa is the top line on ONE of the five markers, and wins on all five.
+
+    Each column is one marker's term as the classifier sees it -- the level
+    for a HIGH marker, 1 - level for a NOT marker -- so a term near 1 is a
+    line the marker does not reject. HeLa tops only miR-21, and there by
+    0.002 over MCF-7, which is 0.029 of HeLa's own plotted SD on that sensor:
+    it is not a separation at all. On the other four markers some other line
+    sits above HeLa.
+
+    The product column on the right is the whole argument. No marker
+    identifies HeLa; the product does, by 1.48x. What rejects MCF-7 is not
+    the marker a student reaches for first -- miR-21 cannot tell them apart
+    -- it is miR-141, where MCF-7 pays a factor of ten.
+
+    MODEL: the product over five markers, marker-level convention.
+    """
+    use()
+    fig, ax = plt.subplots(figsize=(10.2, 4.30))
+    fig.subplots_adjust(left=0.145, right=0.97, top=0.97, bottom=0.16)
+    xs = np.arange(len(MARKERS) + 1, dtype=float)
+    xs[-1] += 0.40                       # the product sits apart, it is not a marker
+
+    for j, m in enumerate(MARKERS):
+        col = [TERMS[ln][j] for ln in LINES]
+        for ln, v in zip(LINES, col):
+            if ln == POS:
+                continue
+            ax.plot(j, v, "o", ms=9, mfc="white", mec=MUTED, mew=1.8, zorder=2)
+        ax.plot(j, TERMS[POS][j], "o", ms=14, color=TEAL, zorder=4)
+        top = max(col)
+        if top > TERMS[POS][j] + 1e-9:
+            who = LINES[int(np.argmax(col))]
+            ax.plot(j, top, "_", ms=26, color=RED, mew=3.0, zorder=3)
+            ax.text(j, top + 0.045, who, ha="center", fontsize=LBL,
+                    color=RED, va="bottom")
+
+    px = xs[-1]
+    for ln in NEG:
+        ax.plot(px, PRODUCT[ln], "o", ms=9, mfc="white", mec=MUTED, mew=1.8)
+    ax.plot(px, PRODUCT[POS], "o", ms=14, color=TEAL)
+    hi, runner, rv, mar = _margin(PRODUCT)
+    ax.annotate("", xy=(px + 0.22, hi), xytext=(px + 0.22, rv),
+                arrowprops=dict(arrowstyle="<->", color=TEAL, lw=2.0))
+    ax.text(px + 0.34, (hi + rv) / 2, f"{mar:.2f}x", fontsize=LBL,
+            color=TEAL, va="center")
+
+    gap = TERMS[POS][0] - max(TERMS[ln][0] for ln in NEG)
+    ax.annotate(f"+{gap:.3f}", xy=(0, TERMS[POS][0]), xytext=(13, -30),
+                textcoords="offset points", ha="left", va="center",
+                fontsize=LBL, color=INK, bbox=_plate())
+    ax.set_xticks(list(range(len(MARKERS))) + [px])
+    ax.set_xticklabels([SHORT[m] for m in MARKERS] + ["PRODUCT\nof all five"],
+                       fontsize=LBL)
+    ax.set_ylabel("term", fontsize=LBL)
+    ax.set_xlim(-0.55, xs[-1] + 0.95)
+    ax.set_ylim(-0.04, 1.52)
+    ax.tick_params(axis="y", labelsize=LBL)
+    ax.text(0.01, 0.99, "miRNA sensors.  teal = HeLa;  red bar = the line "
+            "above it",
+            transform=ax.transAxes, fontsize=LBL, color=MUTED, va="top")
+    print(f"  .. {name}: HeLa tops {sum(1 for j in range(5) if TERMS[POS][j] >= max(TERMS[ln][j] for ln in LINES) - 1e-12)} of 5 markers; "
+          f"miR-21 gap {gap:.4f}; product margin {mar:.6f}x")
+    return _save(fig, name, LBL)
+
+
+# =====================================================================
+# Move 4 -- FIGHT 1. The two composition rules, and which level each governs.
+# =====================================================================
+
+def fig_model_vs_measured(name="s26_model_vs_measured"):
+    """Our product model against Xie's measurement of the same circuit.
+
+    REPLACES fig_min_vs_product, 15 November 2026. That figure put the
+    product against a strongest-set rule imported from Gam, and both the rule
+    and its direction were wrong for this system -- Xie measured the same
+    composite himself (fig. S5B) and reports the combined effect of the three
+    HeLa-low sensors as STRONGER than the product prediction, not weaker.
+
+    What this figure says, and it is the session's pivot. The deck spends ten
+    slides building the classifier output from Fig. 2D's single-sensor
+    responses under an independence assumption. Xie built the circuit and
+    measured that same output in the same seven lines. The two disagree:
+
+      - the model's margin is 1.475x; the measurement's is 4.96x;
+      - the model's nearest negative line is T47D; the measurement's is DAOY,
+        which the model ranks FOURTH;
+      - the model puts T47D and SKBR3 above Xie's 20% cut, and measured, those
+        two are the furthest BELOW it -- SKBR3 sits at the panel's floor.
+
+    So the model is not merely pessimistic by a factor. It names the wrong
+    lines. That is the strongest available argument for the session's own
+    standard: an independence model over single-sensor data cannot tell you
+    which line is dangerous, and only the built circuit can.
+
+    LINEAR AXIS, AS A FRACTION OF HeLa. Both quantities are outputs relative
+    to the positive line, so the ratio is the comparison and no calibration is
+    needed. A log axis would bury the cut, which is the one place the room has
+    to look.
+
+    MODEL: ours (product over five terms, Fig. 2D) against Xie Fig. 3A bottom
+    row (measurement).
+    """
+    use()
+    model = {ln: PRODUCT[ln] / PRODUCT[POS] for ln in LINES}
+    order = sorted(LINES, key=lambda l: -MEASURED[l])
+    fig, ax = plt.subplots(figsize=(10.2, 3.60))
+    fig.subplots_adjust(left=0.17, right=0.97, top=0.97, bottom=0.21)
+    y = np.arange(len(order))[::-1]
+    for yi, ln in zip(y, order):
+        ax.plot([model[ln], MEASURED[ln]], [yi, yi], color=RULE, lw=2.4,
+                zorder=1, solid_capstyle="round")
+    ax.axvline(0.20, color=RED, ls=":", lw=2.4, zorder=0)
+    ax.plot([model[ln] for ln in order], y, "o", ms=13, color=TEAL,
+            label="our model", zorder=3)
+    ax.plot([MEASURED[ln] for ln in order], y, "s", ms=11, color=AMBER,
+            label="Xie, measured", zorder=3)
+    ax.text(0.205, -1.5, "Xie's 20% cut", fontsize=LBL, color=RED,
+            ha="left", va="center")
+    ax.set_yticks(y)
+    ax.set_yticklabels(order, fontsize=LBL)
+    ax.get_yticklabels()[0].set_color(TEAL)
+    ax.set_xlim(-0.04, 1.08)
+    ax.set_xticks([0, 0.2, 0.5, 1.0])
+    ax.set_ylim(-2.1, len(order) - 0.2)
+    ax.set_xlabel("output, as a fraction of HeLa", fontsize=LBL)
+    ax.tick_params(axis="x", labelsize=LBL)
+    ax.legend(loc="lower right", frameon=False, fontsize=LBL, ncol=1,
+              handletextpad=0.6, borderaxespad=0.6)
+    mh, mr, mrv, mm = _margin(PRODUCT)
+    neg = [l for l in LINES if l != POS]
+    wmeas = max(neg, key=lambda k: MEASURED[k])
+    print(f"  .. {name}: model margin {mm:.4f}x over {mr}; "
+          f"measured {1.0 / MEASURED[wmeas]:.4f}x over {wmeas}; "
+          f"model FP at 0.20 = "
+          f"{sum(1 for l in neg if model[l] > 0.20)}, "
+          f"measured FP = {sum(1 for l in neg if MEASURED[l] > 0.20)}")
+    return _save(fig, name, LBL)
+
+
+GRIDS = [
+    ("the library default\n(0.1, 0.2, 0.3, 0.5)", (0.1, 0.2, 0.3, 0.5)),
+    ("Xie's cut alone\n(0.2,)", (0.2,)),
+    ("one coarser step\n(0.1, 0.2, 0.3, 0.5, 0.7)", (0.1, 0.2, 0.3, 0.5, 0.7)),
+]
+
+
+# THE EXHAUSTIVE SEARCH, not three chosen subsets. Until 15 November 2026 the
+# left panel plotted three hand-picked subsets -- 2, 4 and 5 markers -- whose
+# margins fall monotonically, while the docstring called the result the
+# library's own exhaustive search. Over all 31 subsets the best-per-count
+# curve RISES to a peak at three markers (1.9617x) and falls after it, so the
+# three plotted points were a monotone slice of a curve that is not monotone.
+# The spread at each count says plainly that WHICH markers dominates HOW MANY.
+def _search_by_count():
+    """Best and worst margin over every subset of each size."""
+    out = {}
+    for k in range(1, len(MARKERS) + 1):
+        vals = []
+        for sub in itertools.combinations(MARKERS, k):
+            o = C.classifier_output(LEVELS, list(sub), SENSE)
+            vals.append((o[POS] / max(o[ln] for ln in NEG), list(sub)))
+        vals.sort(key=lambda t: -t[0])
+        out[k] = (vals[0], vals[-1])
+    return out
+
+
+BY_COUNT = _search_by_count()
+
+
+def fig_grid_and_subset(name="s26_grid_and_subset"):
+    """The same panel answers 'can you meet the budget?' three different ways.
+
+    LEFT: the exhaustive search over all 31 subsets -- the best margin at each
+    marker count, with the band running down to the worst subset of that size.
+    The curve PEAKS at three markers (1.9617x) and falls to 1.4751x at five,
+    so adding markers past the optimum costs margin. The band is the sharper
+    half: at three markers the margin runs 0.4798 to 1.9617 depending only on
+    WHICH three, a spread far wider than anything the count explains. Together
+    they refute the standing claim that specificity is bought with another
+    biomarker, and they do it against Xie's own monotone Fig. 2C on the slide
+    before.
+
+    RIGHT: the same `design_to_budget` call under three threshold grids. The
+    default grid returns FOUND = False with one false positive; Xie's cut
+    alone returns False with two; adding a single coarser step at 0.7 returns
+    FOUND = True with none. Nothing about the biology changed between those
+    three rows. A designed answer is a statement about the search, and a
+    design report that does not print its grid is not reproducible.
+
+    AND THE LAST COLUMN IS WHY THIS IS A THERAPEUTICS SESSION. The row that
+    meets a budget of one wrong cell still sits under a 95% upper bound of
+    0.393 on the false-positive rate, because six clean negative lines cannot
+    establish anything finer -- 3.9e8 wrong cells in a dose of 1e9. Meeting
+    the budget and bounding the risk are different claims.
+
+    MODEL: the product over five markers; posb.classifiers.design_to_budget
+    and fp_rate_upper_bound.
+    """
+    use()
+    fig, (axL, axR) = plt.subplots(1, 2, figsize=(10.2, 4.15),
+                                   gridspec_kw={"width_ratios": [0.85, 1.9]})
+    fig.subplots_adjust(left=0.10, right=0.98, top=0.95, bottom=0.16,
+                        wspace=0.35)
+
+    xs = sorted(BY_COUNT)
+    best = [BY_COUNT[k][0][0] for k in xs]
+    worst = [BY_COUNT[k][1][0] for k in xs]
+    # The band is the whole point: at three markers the margin runs 0.48 to
+    # 1.96 depending only on WHICH three.
+    axL.fill_between(xs, worst, best, color=TEAL, alpha=0.13, lw=0)
+    axL.plot(xs, best, "o-", color=TEAL, lw=2.6, ms=13)
+    # Label the peak and the five-marker design; labelling all five points
+    # put 1.89 and 1.96 on top of each other.
+    # k=5 goes BELOW: above it the label lay on the band's upper edge.
+    for k, dy in ((3, 18), (5, -34)):
+        axL.annotate(f"{BY_COUNT[k][0][0]:.2f}x", xy=(k, BY_COUNT[k][0][0]),
+                     xytext=(0, dy), textcoords="offset points", ha="center",
+                     fontsize=LBL, color=TEAL, bbox=_plate(0.2))
+    axL.set_xlim(min(xs) - 0.9, max(xs) + 0.6)
+    axL.set_xticks(xs)
+    axL.set_xticklabels([f"{x}" for x in xs], fontsize=LBL)
+    axL.set_xlabel("markers used", fontsize=LBL)
+    axL.set_ylabel("margin", fontsize=LBL)
+    axL.set_ylim(0.40, 2.38)
+    axL.tick_params(axis="y", labelsize=LBL)
+
+    axR.axis("off")
+    axR.set_xlim(0, 1); axR.set_ylim(0, 1)
+
+    rows = []
+    for lab, grid in GRIDS:
+        d = C.design_to_budget(LEVELS, SENSE, POS, population=1e9,
+                               budget=1.0, markers=MARKERS, thresholds=grid)
+        r = d.as_dict()
+        # THE KEY IS fp_lines. An earlier draft read r["fp"], got None for
+        # every row, and silently printed phi95 = 0.393 three times -- the
+        # bound for ZERO false positives -- on two rows that have one and
+        # two. The library already carries both bounds; use them rather than
+        # recomputing, so the figure and the library cannot disagree.
+        rows.append((lab, r["found"], r["threshold"], r["fp_lines"],
+                     r["fp_rate_bound"], r["wrong_cells_bound"]))
+
+    # ONE LINE PER ROW, three short columns, nothing wrapped. At the 20 pt
+    # floor this panel holds about four words per line, so a wrapped cell
+    # collides with the row under it: five columns collided, three collided,
+    # two-with-wrapping collided. The grid tuple moved into the row label and
+    # the closing sentence moved to the SLIDE's foot, which is where a
+    # sentence belongs anyway.
+    short = ["default grid", "Xie's cut only", "+ step at 0.7"]
+    xcol = [0.0, 0.62]
+    ytop = 0.90
+    dy = 0.26
+    for x, h in zip(xcol, ["grid searched", "returns"]):
+        axR.text(x, ytop, h, transform=axR.transAxes, fontsize=LBL,
+                 color=MUTED, va="bottom",
+                 ha="right" if x == 1.0 else "left")
+    axR.plot([0, 1], [ytop - 0.035] * 2, transform=axR.transAxes,
+             color=RULE, lw=1.4, clip_on=False)
+    for i, (lab, found, cut, fp, phi, cells) in enumerate(rows):
+        yy = ytop - 0.12 - i * dy
+        col = TEAL if found else RED
+        axR.text(xcol[0], yy, short[i], transform=axR.transAxes,
+                 fontsize=LBL, color=INK, va="top")
+        axR.text(xcol[1], yy, f"{fp} FP", transform=axR.transAxes,
+                 fontsize=LBL, color=col, va="top")
+
+
+    for lab, found, cut, fp, phi, cells in rows:
+        print(f"  .. {name}: {lab.splitlines()[0]:28} found={found} "
+              f"cut={cut} fp={fp} phi95={phi:.4f} cells@phi95={cells:.4g}")
+    return _save(fig, name, LBL)
+
+
+# =====================================================================
+# Move 6 -- the budget was written in the wrong units.
+# =====================================================================
+
+def fig_output_vs_outcome(name="s26_output_vs_outcome"):
+    """Meeting the output budget is not meeting the killing budget.
+
+    The circuit's REPORTER says the off-target line is held to 0.125 of the
+    panel's output range. The circuit's KILLER says that same line still
+    takes 0.360 of the achievable killing. The engineering budget was written
+    against the first number and paid against the second, a factor of 2.88.
+
+    THE CAVEAT IS ON THE FIGURE AND MUST STAY THERE. These two fractions have
+    DIFFERENT NORMALIZERS -- one is an output range defined by its own two
+    controls, the other a killing range defined by two different ones -- so
+    2.88x is a comparison of two normalized quantities, not a ratio of one
+    quantity to itself. It is INFERRED BY US and is labeled so. The session's
+    claim is about which readout a budget is written in, not about a measured
+    discrepancy in the paper.
+
+    MODEL: none. Both bars are digitized counts scored through the paper's
+    own printed formulas (NUMBERS 3.5).
+    """
+    use()
+    out_v, out_src = DIGITIZED_COUNTS["out_hek_fig4a"]
+    ke_v, ke_src = DIGITIZED_COUNTS["ke_hek_mixture"]
+    fig, ax = plt.subplots(figsize=(10.2, 3.90))
+    fig.subplots_adjust(left=0.405, right=0.97, top=0.90, bottom=0.26)
+    bars = ax.barh([1, 0], [out_v, ke_v], height=0.46,
+                   color=[CYAN, RED], zorder=2)
+    ax.set_yticks([1, 0])
+    ax.set_yticklabels(["what the REPORTER says\n(Fig. 4A output)",
+                        "what the KILLER does\n(Fig. 4B killing)"],
+                       fontsize=LBL)
+    for b, v in zip(bars, [out_v, ke_v]):
+        ax.text(v + 0.012, b.get_y() + b.get_height() / 2, f"{v:.3f}",
+                va="center", fontsize=LBL, color=INK)
+    # The comparison lives in the empty band BETWEEN the two bars. Drawn
+    # below the axes it collided with the x label, which is what the pinned
+    # canvas turns into visible clipping rather than a silent resize.
+    ax.annotate("", xy=(ke_v, 0.5), xytext=(out_v, 0.5),
+                arrowprops=dict(arrowstyle="<->", color=INK, lw=2.4))
+    ax.text((out_v + ke_v) / 2, 0.57, f"{ke_v / out_v:.2f}x",
+            ha="center", va="bottom", fontsize=TYPE["emphasis"], color=INK)
+    ax.set_xlim(0, 0.46)
+    ax.set_ylim(-0.75, 1.45)
+    ax.set_yticks([1, 0])
+    ax.set_xlabel("fraction of the off-target line's own range\n"
+                  "(HEK293, two different normalizers)", fontsize=LBL)
+    ax.tick_params(axis="x", labelsize=LBL)
+    ax.text(0.0, 1.03, "INFERRED BY US", transform=ax.transAxes,
+            fontsize=LBL, color=RED, va="bottom")
+    print(f"  .. {name}: output {out_v:.4f} vs killing {ke_v:.4f} = "
+          f"{ke_v / out_v:.4f}x")
+    return _save(fig, name, LBL)
+
+
+FIGURES = [fig_threshold_staircase, fig_marker_margins,
+           fig_model_vs_measured,
+           fig_grid_and_subset, fig_output_vs_outcome]
+
+
+if __name__ == "__main__":
+    for f in FIGURES:
+        f(); print("drew", f.__name__)

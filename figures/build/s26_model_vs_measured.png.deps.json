@@ -1,0 +1,11 @@
+{
+  "artifact": "s26_model_vs_measured.png",
+  "artifact_sha256": "3ca1640370adfb332ee10a75fd74a414c7bbe91cec7bcccb92fe36d0f155e3ae",
+  "artifact_content": "ea8742abb4da1552056ca23b6cfd5ce0f9471d1c6076cda76846457164d82234",
+  "artifact_bytes": 71783,
+  "deps": {
+    "figures/s26_therapeutics.py": "40b25d073828c00bf2994f04626fcb35a2a4ce8f0245af96bfbcee3e45ecaab4",
+    "figures/style.py": "15402f3871795dbb67af1ef0d87e229426415a0bdf055aac99293d7a1c2ea651"
+  },
+  "generator": "figures.s26_therapeutics.fig_model_vs_measured"
+}
