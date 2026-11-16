@@ -52,7 +52,8 @@ DECKS = ["s01_specification", "s02_substrate", "s03_modeling_i",
          "s11_oscillators", "s12_noise", "s13_digital",
          "s14_review", "s16_logic", "s17_parts", "s18_protein", "s19_resources",
          "s20_metabolic", "s21_retroactivity", "s22_control",
-         "s23_evolution", "s24_communities", "s25_populations"]
+         "s23_evolution", "s24_communities", "s25_populations",
+         "s26_therapeutics"]
 OUT = ROOT / "private" / "build" / "decks"
 
 def unregistered():
