@@ -125,7 +125,7 @@ MINMODEL = {ln: min(TERMS[ln]) for ln in LINES}
 
 # XIE'S OWN MEASUREMENT OF THE COMPLETE CIRCUIT -- Fig. 3A, bottom row,
 # "Relative units", digitized 15 November 2026 from page 4 of the paper
-# rendered at 300 dpi. Bar fills detected by colour and measured against the
+# rendered at 300 dpi. Bar fills detected by color and measured against the
 # common baseline; heights are reported as FRACTIONS OF HeLa, which is a ratio
 # of pixel heights and so needs no axis calibration.
 #
@@ -173,6 +173,129 @@ def _plate(pad=0.3):
 # =====================================================================
 # Move 3 -- the false positive is defined, and the definition is a CHOICE.
 # =====================================================================
+
+def fig_marker_pattern(name="s26_marker_pattern"):
+    """The classification problem before any biology: five markers, four types.
+
+    Lifted from the prior years' own teaching device (a hypothetical A-E panel
+    across four cell types, with a poll asking the minimum number of markers)
+    and drawn rather than tabulated, so the room can look for the pattern.
+
+    THE ANSWER IS TWO, and it is A AND B: the target is the only column with
+    both high. No single marker separates it -- A is high in two columns, B in
+    three, and each of C, D, E is low in at least two. Verified by exhaustion
+    in the print line below, which also reports that no single marker works.
+
+    Deliberately an AND of two POSITIVE literals, because Xie's real answer
+    needs three NOTs as well. The toy is the easy case; the contrast is the
+    point.
+    """
+    use()
+    cols = ["tumor\nsubtype 1", "tumor\nsubtype 2", "healthy 1", "healthy 2"]
+    rows = ["A", "B", "C", "D", "E"]
+    HI = [[1, 0, 1, 0],
+          [1, 1, 0, 1],
+          [0, 0, 1, 1],
+          [0, 0, 0, 1],
+          [0, 1, 0, 0]]
+    fig, ax = plt.subplots(figsize=(10.2, 3.90))
+    fig.subplots_adjust(left=0.10, right=0.97, top=0.80, bottom=0.08)
+    for i, r in enumerate(rows):
+        for j in range(len(cols)):
+            y = len(rows) - 1 - i
+            ax.add_patch(plt.Rectangle((j, y), 1, 1, lw=2.0,
+                                       edgecolor="white",
+                                       facecolor=TEAL if HI[i][j] else "#e7eceb"))
+            ax.text(j + 0.5, y + 0.5, "HIGH" if HI[i][j] else "low",
+                    ha="center", va="center", fontsize=LBL,
+                    color="white" if HI[i][j] else MUTED)
+    ax.add_patch(plt.Rectangle((0, 0), 1, len(rows), lw=4.0,
+                               edgecolor=RED, facecolor="none", zorder=5))
+    ax.set_xlim(-0.04, len(cols) + 0.04)
+    ax.set_ylim(-0.04, len(rows) + 0.04)
+    ax.set_xticks([j + 0.5 for j in range(len(cols))])
+    ax.set_xticklabels(cols, fontsize=LBL)
+    ax.set_yticks([len(rows) - 0.5 - i for i in range(len(rows))])
+    ax.set_yticklabels(rows, fontsize=LBL)
+    ax.xaxis.tick_top()
+    for sp in ax.spines.values():
+        sp.set_visible(False)
+    ax.tick_params(length=0)
+    singles = [rows[i] for i in range(len(rows))
+               if all(HI[i][0] != HI[i][j] for j in (1, 2, 3))]
+    print(f"  .. {name}: markers separating the target alone: "
+          f"{singles or 'none'}; A AND B separates it: "
+          f"{all(not (HI[0][j] and HI[1][j]) for j in (1, 2, 3))}")
+    return _save(fig, name, LBL)
+
+
+def fig_cold_start(name="s26_cold_start"):
+    """Why one realization of the same literal glitches and the other cannot.
+
+    THE SESSION'S CENTRAL ENGINEERING POINT. Session 16 already gave the room
+    the rule in their own words -- "an absent activator holds a gene off, an
+    absent repressor lets it fire" -- and this is that rule costing a life.
+
+    The logic is identical in both curves: in a cell the circuit must SPARE,
+    the output literal evaluates to 0. What differs is which agent enforces
+    the 0. Xie's output sits under CAGop and is held down by LacI, so the 0
+    has to be MANUFACTURED out of a protein that does not exist when the
+    plasmid lands -- a static-0 hazard, and the one hazard class a two-level
+    circuit cannot be talked out of. Put the same literal under a promoter
+    that needs an activator and the 0 is free: nothing arrives, nothing
+    fires.
+
+    TWO EARLIER DRAFTS OF THIS FIGURE WERE WRONG, both in the same way --
+    they plotted promoter activity, which tracks its inputs instantly. Dying
+    needs protein, so the quantity that matters is the INTEGRAL: output
+    accumulates with a lifetime, and the hazard is the area under the spike,
+    not its height. Plotting activity also made the two curves end at the
+    same value, which is why the labels could not be placed.
+
+    THE FIGURE POSES THE QUESTION RATHER THAN ANSWERING IT. Where the lethal
+    dose sits against that peak is exactly what nobody has measured -- Xie
+    never looks at the transient, and ten prior-year decks never open this
+    circuit at all -- so the threshold is drawn dashed and labeled as the
+    open question. SKETCH, not data, said on the figure.
+    """
+    use()
+    t = np.linspace(0, 24, 1200)
+    dt = t[1] - t[0]
+    lac = 1 - np.exp(-t / 3.0)                      # LacI, hours to build
+    def accumulate(drive, tau=6.0):
+        o = np.zeros_like(t)
+        for i in range(1, len(t)):
+            o[i] = o[i - 1] + dt * (drive[i - 1] - o[i - 1] / tau)
+        return o
+    high_arm = accumulate(1.0 / (1.0 + (lac / 0.18) ** 3))
+    not_arm = accumulate(np.full_like(t, 0.010))
+    fig, ax = plt.subplots(figsize=(10.2, 3.70))
+    fig.subplots_adjust(left=0.11, right=0.97, top=0.88, bottom=0.20)
+    ax.axhline(0.45, lw=2.0, color=RED, ls=(0, (5, 4)))
+    ax.text(23.6, 0.49, "dose that kills \u2014 never measured", fontsize=LBL,
+            color=RED, ha="right")
+    ax.plot(t, high_arm, lw=3.4, color=TEAL)
+    ax.plot(t, not_arm, lw=3.4, color=AMBER)
+    ax.text(3.6, 0.67, "the HIGH arm",
+            fontsize=LBL, color=TEAL)
+    ax.text(23.6, 0.19, "the NOT arm",
+            fontsize=LBL, color=AMBER, ha="right")
+    ax.set_xlim(0, 24)
+    ax.set_ylim(-0.03, 0.80)
+    ax.set_xlabel("hours since the circuit arrived", fontsize=LBL)
+    ax.set_ylabel("killer protein", fontsize=LBL)
+    ax.set_xticks([0, 6, 12, 18, 24])
+    ax.set_yticks([])
+    ax.tick_params(labelsize=LBL)
+    ax.set_title("a cell the circuit must SPARE   \u2014   SKETCH, not data",
+                 fontsize=LBL, color=INK, loc="left", pad=8)
+    pk = high_arm.max()
+    over = t[high_arm > 0.45]
+    print(f"  .. {name}: HIGH arm peaks at {pk:.2f} ({t[high_arm.argmax()]:.1f} h), "
+          f"over the line for {over[-1] - over[0]:.1f} h; NOT arm tops out at "
+          f"{not_arm.max():.3f} ({pk / not_arm.max():.0f}x lower)")
+    return _save(fig, name, LBL)
+
 
 def fig_threshold_staircase(name="s26_threshold_staircase"):
     """How many lines the circuit calls positive, as the cut moves.
@@ -257,7 +380,7 @@ def fig_threshold_staircase(name="s26_threshold_staircase"):
     ax.set_yticks(range(7))
     ax.tick_params(labelsize=LBL)
     # NO LEGEND. It carried two entries, "false positives (of 6)" and
-    # "sensitivity", and both duplicate an axis that is already coloured to
+    # "sensitivity", and both duplicate an axis that is already colored to
     # match its curve. Anchored at the top it sat on the sensitivity line
     # itself, which runs flat at y = 6, so the dashes struck the word
     # through; moved down it hit "Xie's cut, 20%", and moved right it hit
@@ -606,7 +729,56 @@ def fig_output_vs_outcome(name="s26_output_vs_outcome"):
     return _save(fig, name, LBL)
 
 
-FIGURES = [fig_threshold_staircase, fig_marker_margins,
+def fig_error_costs(name="s26_error_costs"):
+    """The two error types and why their costs are not symmetric.
+
+    Adam, 22 November, on this slide: "without a conceptual diagram or
+    description we are introducing a key concept. It is fine but just a
+    little sparse." The concept being introduced is that specificity is a
+    statement about a PANEL, not a property of a device, and the slide was
+    asking the room to hold that in words alone.
+
+    Nothing is measured here. The grid is the definition, drawn, with the
+    asymmetry in the costs carried by color: the action is killing, so the
+    two mistakes are not interchangeable the way they are in a reporter
+    assay. The annotation under the bottom row is the load-bearing part --
+    six of the seven lines live there, which is the entire denominator every
+    specificity number in this session is computed against.
+    """
+    use()
+    fig, ax = plt.subplots(figsize=(10.2, 3.45))
+    fig.subplots_adjust(left=0.305, right=0.985, top=0.80, bottom=0.145)
+    cells = [
+        (0, 1, TEAL,  "treated"),
+        (1, 1, AMBER, "missed \u2014\na tumor cell\nleft alive"),
+        (0, 0, RED,   "KILLED \u2014\na cell we were\nnot treating"),
+        (1, 0, MUTED, "spared"),
+    ]
+    for cx, cy, color, label in cells:
+        ax.add_patch(plt.Rectangle((cx + 0.03, cy + 0.03), 0.94, 0.94,
+                                   facecolor=color, alpha=0.16, lw=2.2,
+                                   edgecolor=color))
+        ax.text(cx + 0.5, cy + 0.5, label, fontsize=LBL, color=color,
+                ha="center", va="center", linespacing=1.25)
+    ax.text(0.5, 2.06, "the circuit acts", fontsize=LBL, color=INK,
+            ha="center", va="bottom")
+    ax.text(1.5, 2.06, "the circuit does nothing", fontsize=LBL, color=INK,
+            ha="center", va="bottom")
+    ax.text(-0.04, 1.5, "the cell IS HeLa", fontsize=LBL, color=INK,
+            ha="right", va="center")
+    ax.text(-0.04, 0.5, "the cell is NOT HeLa", fontsize=LBL, color=INK,
+            ha="right", va="center")
+    ax.text(1.0, -0.10, "six of the seven lines live in this row",
+            fontsize=LBL, color=RED, ha="center", va="top")
+    ax.set_xlim(0, 2)
+    ax.set_ylim(0, 2)
+    ax.axis("off")
+    print(f"  .. {name}: definition only, nothing measured")
+    return _save(fig, name, LBL)
+
+
+FIGURES = [fig_marker_pattern, fig_error_costs, fig_cold_start,
+           fig_threshold_staircase, fig_marker_margins,
            fig_model_vs_measured,
            fig_grid_and_subset, fig_output_vs_outcome]
 

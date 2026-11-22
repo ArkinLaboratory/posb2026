@@ -69,18 +69,26 @@ def build():
     d.aside_standard = True
     _opening(d)
     _problem(d)
+    # step 1 -- the signal, where the markers come from, and the job
+    _mirna(d)
+    _compendium(d)
+    _screen(d)
+    _toy_panel(d)
     _define(d)
-    _retrieval(d)
-    # step 1 -- what distinguishes the cell we want to act on
     _panel(d)
     _false_positive(d)
-    _board(d)
-    # step 2 -- a sensor each, and a rule that combines them
+    # step 2 -- the spec, the gates, and the parts that realize them
     _goal(d)
+    _expression(d)
+    _contract(d)
+    _gates(d)
     _sensor_low(d)
     _sensor_high(d)
+    _ffl(d)
     _integrate(d)
-    _expression(d)
+    _cold_start(d)
+    _thirty_two(d)
+    _board(d)
     _product(d)
     _fig2d(d)
     _convert(d)
@@ -131,10 +139,10 @@ def _opening(d):
     s = d.dark()
     d.text(s, "Session 26  ·  Part II", M, 2.25, 8.6, 0.4, size=16,
            bold=True, color=CYAN)
-    d.text(s, "A budget the circuit cannot keep",
+    d.text(s, "Building a circuit that kills one kind of cell",
            M, 2.72, 8.3, 1.6, size=38, font="head", bold=True, color=WHITE)
-    d.text(s, "A circuit that tells one cancer from six others — and still "
-              "kills a third of the cells it was built to spare.",
+    d.text(s, "Five microRNA sensors, one AND, and why we cannot measure "
+              "how often it gets the answer wrong.",
            M, 4.42, 8.6, 1.70, size=18, color=MINT, spacing=1.2)
     d.notes(s,
            "Today is a therapy, and the object is a classifier: a circuit that "
@@ -171,6 +179,171 @@ def _problem(d):
            "Step 2 says we want no errors. We will not get it, and the "
            "interesting part is not that we fail — it is that with this panel "
            "we cannot even measure how badly.")
+
+
+def _mirna(d):
+    """What the signal IS, before anything is built with it.
+
+    Added 22 November 2026 on Adam's hand review: the deck used "microRNA"
+    from the object slide onward and did not say what one was until the
+    sensor slides. Checked against ten prior-year decks (2023-2025) and there
+    is no mechanistic microRNA slide in any of them, so this is written from
+    the paper rather than recovered.
+    """
+    s = d.light()
+    d.header(s, "open", "the signal")
+    d.title(s, "What a microRNA does, and what it cannot do")
+    d.rows(s, [
+        ("what it is", "A short RNA the cell makes itself, about 22 bases. "
+                       "Hundreds of different ones, and which are abundant "
+                       "depends on the cell type."),
+        ("what it does", "It loads into a protein complex that finds "
+                         "matching sequence in a messenger RNA and shuts "
+                         "that message down. Less protein from that gene."),
+        ("what it cannot do", "Subtract only. There is no microRNA that "
+                              "turns a gene ON. Every circuit today is built "
+                              "around that one limitation."),
+    ], top=2.15, label_w=2.8)
+    d.foot(s, "So it is two things at once: a readable signal that says "
+              "which cell you are in, and a repressor you can aim.")
+    d.notes(s,
+           "They have met microRNA in passing and never head on, so I spend "
+           "a minute here.\n "
+           "It is short, the cell makes it, and the set that is abundant "
+           "differs between cell types. That is what makes it readable.\n "
+           "Mechanically it is a guide: it loads into a complex, the complex "
+           "finds complementary sequence in a message, and that message gets "
+           "knocked down.\n "
+           "The last row is the one the whole hour turns on. A microRNA can "
+           "only take away. If I want a marker that is PRESENT to switch "
+           "something ON, I cannot do it directly, and the work-around is "
+           "what makes this circuit interesting and what makes it "
+           "dangerous.")
+
+
+def _compendium(d):
+    """Where the markers came from. Adam, 22 Nov: the compendium has to
+    precede the markers, and the abundance/activity gap belongs with it."""
+    s = d.light()
+    d.header(s, "open", "where the markers come from")
+    d.title(s, "Somebody has already measured which ones differ")
+    d.rows(s, [
+        ("the compendium", "Expression atlases report microRNA levels "
+                           "across many cell types. Xie picked from the top "
+                           "12 candidates found by analyzing MicroRNA Atlas "
+                           "data."),
+        ("what that buys", "A pattern for each cell type — which markers "
+                           "are high and which are low. That table is the "
+                           "raw material for a classifier."),
+        ("what it does not", "Whether a sensor for that marker will work. "
+                             "Of 620 sensors built against human "
+                             "microRNAs, 396 showed low or no activity \u2014 "
+                             "and activity correlated only weakly with "
+                             "abundance."),
+    ], top=2.15, label_w=2.8)
+    d.foot(s, "Abundance is what the atlas measures. Activity is what your "
+              "circuit reads. Gam, Babb & Weiss, Nat. Commun. 9:2430 (2018).")
+    d.notes(s,
+           "Nobody discovered these six markers by staring at HeLa. They "
+           "came out of a compendium.\n "
+           "The atlas gives a level for many microRNAs across many cell "
+           "types, so you can look down a column and read off a pattern. "
+           "Xie shortlisted twelve candidates that way and built from "
+           "those.\n "
+           "The third row is the catch and it comes back twice today. The "
+           "atlas measures how MUCH of a microRNA is there. Your circuit "
+           "responds to how much it DOES, and Gam's library of 620 sensors "
+           "found those two correlate badly. Most microRNAs, measured as "
+           "sensors, do almost nothing.\n "
+           "So the compendium narrows the field and then you have to "
+           "measure the sensors. That is the step Fig. 2D is.")
+
+
+def _toy_panel(d):
+    """The classification problem made concrete before any biology.
+
+    The A-E panel is the prior years' own device (2023 L16 / 2024 L15 /
+    2025 L13), lifted and drawn. Verified by exhaustion in the figure: no
+    single marker separates the target, and A AND B does.
+    """
+    s = d.light()
+    d.header(s, "open", "the job, in miniature")
+    d.title(s, "Find the pattern, not the marker")
+    d.image_centered(s, FIG + "s26_marker_pattern.png", top=1.72, band=3.90)
+    d.foot(s, "Two minutes. What is the smallest set of markers that picks "
+              "out the target column and no other — and is one enough?")
+    d.notes(s,
+           "Five markers, four cell types, and the target is boxed. I ask "
+           "for the smallest set that identifies it.\n "
+           "One is never enough here, and that is the point: A is high in "
+           "two columns, B in three, and each of C, D and E is low in at "
+           "least two. No single row separates the box from everything "
+           "else.\n "
+           "Two is enough. A AND B is high only in the target column. I take "
+           "that answer and name it as a Boolean expression, because that is "
+           "what the rest of the hour builds.\n "
+           "Then the honest part. This panel is made up and it is kind: "
+           "every entry is HIGH or low with nothing in between, and there "
+           "are four cell types. The real one has seven columns, numbers "
+           "instead of words, and needs five markers and three NOTs.")
+
+
+def _screen(d):
+    """Their actual HeLa-high screen. Adam, 22 Nov: "is there anywhere a
+    visual depiction of the full compendium ... we could use to demonstrate?"
+
+    There is, and it is better than a heatmap: SOM fig. S3, twelve histograms
+    of cloning frequency across the atlas's libraries with HeLa's own level
+    marked by a red arrow. A heatmap shows the data; this shows the DECISION.
+
+    Read it honestly. This is the HeLa-HIGH screen only -- the caption says
+    "top 12 HeLa microRNAs, ranked in descending order according to their
+    cloning frequency". The HeLa-low markers were found separately against
+    the misclassified lines (their Fig. 2B).
+
+    THE BEAT THAT MAKES THE SLIDE: miR-93 is arguably the cleanest separator
+    on the page -- a tight distribution with HeLa at the extreme right -- and
+    it is NOT in the final circuit. The paper does not say why on this
+    figure, so the slide poses it and does not answer it. The previous slide
+    has already given the room the only honest lead: abundance is not
+    activity, and the sensor has to be built and measured.
+    """
+    s = d.light()
+    d.header(s, "open", "the screen they actually ran")
+    d.title(s, "Twelve candidates, and where HeLa falls in each")
+    d.paper_figure(s, "xie2011_figS3", 2.67, 1.64, 8.00, 4.56,
+                   f"{XIE}, SOM fig. S3",
+                   "One microRNA per panel, across the atlas.",
+                   show_caption=False)
+    d.foot(s, "Red arrow is HeLa. Three of these became the circuit "
+              "\u2014 and miR-93, which separates as well as any, did not.")
+    d.notes(s,
+           "This is the screen, and it is in their supplement rather than the "
+           "paper, which is where screens usually end up.\n "
+           "Each little panel is ONE microRNA. The horizontal axis is how "
+           "abundant it is, and the histogram is over all the libraries in "
+           "the atlas \u2014 so the panel shows the whole population of cell "
+           "types. The red arrow is HeLa.\n "
+           "Now read them. A marker is useful when the arrow is far from the "
+           "bulk. miR-21: the mass is piled near zero and HeLa is out at "
+           "twelve. miR-17 and miR-30a, same shape. Those three became the "
+           "HeLa-high half of the circuit.\n "
+           "And the ones that did not. let-7a1, miR-27a, miR-15a, miR-24-1 "
+           "\u2014 the arrow sits inside the bulk. HeLa is unremarkable for "
+           "those, so they separate nothing. That is the screen doing its "
+           "job, and it is worth saying that twelve candidates yielded about "
+           "three.\n "
+           "Then the one I want them to notice. miR-93, bottom row. Tight "
+           "distribution, everything near zero, HeLa at the far right edge "
+           "\u2014 on this figure it looks like the best marker on the page. "
+           "It is not in the circuit. I ask why and I do not answer it: the "
+           "figure cannot tell us, and the only lead we have is the slide "
+           "before. This is abundance. The circuit reads activity. Somebody "
+           "has to build the sensor and measure it, and that is Fig. 2D, "
+           "which we get to shortly.\n "
+           "One caution so nobody over-reads it: this is the HeLa-HIGH "
+           "search. The three NOT markers were found a different way, "
+           "against the cell lines that were still being misclassified.")
 
 
 def _define(d):
@@ -238,49 +411,92 @@ def _retrieval(d):
 
 # ------------------------------------------------- step 1 · what separates ---
 def _panel(d):
-    s = d.light()
-    d.header(s, "segment 1", "frame  ·  the seven cell lines")
-    d.title(s, "Six of these seven are cancer")
-    d.rows(s, [
-        ("HeLa", "cervical carcinoma — the ONE line we want to act on"),
-        ("MCF-7, SKBR3, T47D", "breast cancer"),
-        ("DAOY, SH-SY5Y", "brain — medulloblastoma and neuroblastoma"),
-        ("HEK293", "embryonic kidney — the only line here that is not a tumor"),
-    ], top=2.15, label_w=3.3)
-    d.foot(s, "Xie's own list, from the supplement.")
-    d.notes(s,
-           "The panel is seven lines and six of them are cancer. Five of the "
-           "six we have to reject are tumors.\n "
-           "So the problem is not telling sick from healthy. It is telling ONE "
-           "cancer from five other cancers and one normal line.\n "
-           "That is the realistic version of the problem — a therapy is aimed "
-           "at a specific tumor type, and the cells it must not touch include "
-           "other tumors.")
+    """The seven lines, WITH the compendium as antecedent.
 
+    Adam, 22 November: "\"Six of THESE seven\" -- We haven't really introduced
+    THESE at all so there is no antecedent. WE have to be tutorial and plain
+    with the students. If we had introduced that there was a prexisting
+    expression compendium for many cell lines including cancer cell lines and
+    these include miRNAs we could then say- for this project they chose six
+    lines to classify among. WE could introduce the issue with this (they are
+    a small subset of ALL subtypes, the expression is from ONE condition,
+    etc.)"
+
+    `_compendium` now runs before this slide and supplies the antecedent, so
+    the title names the CHOICE rather than pointing at an undefined set. The
+    limitations row is on the slide and not in the notes, per deck-bar C5.
+    """
+    s = d.light()
+    d.header(s, "segment 1", "frame  \u00b7  the panel they chose")
+    d.title(s, "Out of the atlas they picked seven lines, six of them cancer")
+    d.rows(s, [
+        ("HeLa", "cervical carcinoma \u2014 the ONE line the circuit may act "
+                 "on."),
+        ("MCF-7, SKBR3, T47D", "breast cancer."),
+        ("DAOY, SH-SY5Y", "brain \u2014 medulloblastoma and neuroblastoma."),
+        ("HEK293", "embryonic kidney \u2014 the only line here that is not a "
+                   "tumor."),
+        ("what the panel is NOT", "Seven immortalized lines, each measured "
+                                  "growing in a dish in one condition. Not "
+                                  "the tissues a drug meets, and not the "
+                                  "subtypes within any of these cancers."),
+    ], top=2.05, label_w=3.3)
+    d.foot(s, "Xie's own list. Choosing the panel is a design decision, and "
+              "every number today is computed against it.")
+    d.notes(s,
+           "Back to the atlas for a second: they chose seven of its lines to "
+           "classify among, and I want the room to see that as a choice "
+           "somebody made.\n "
+           "Six of the seven are cancer. Five of the six they have to reject "
+           "are tumors. So the problem is not telling sick from healthy \u2014 "
+           "it is telling ONE cancer from five other cancers and one normal "
+           "line. That is the realistic version, because a therapy is aimed "
+           "at a specific tumor type and the cells it must not touch include "
+           "other tumors.\n "
+           "Then the limitation, and I say it here rather than at the end. "
+           "These are lines in a dish, in one growth condition. A real "
+           "patient has hundreds of cell types and every one of these cancers "
+           "has subtypes. Seven columns is what they could measure, not what "
+           "the therapy would face.\n "
+           "That is also the whole setup for the next slide: specificity is a "
+           "number about THIS panel.")
 
 def _false_positive(d):
-    s = d.light()
-    d.header(s, "segment 1", "frame  ·  what an error costs")
-    d.title(s, "A false positive is a cell we kill and were not treating")
-    d.rows(s, [
-        ("what it is", "A line that is not HeLa, whose output clears the cut, "
-                       "so the circuit acts on it."),
-        ("what it costs", "The action here is killing. A false positive is a "
-                          "cell we destroyed that we were not treating."),
-        ("where it is measured", "Across a panel of cell lines — so "
-                                 "specificity is a statement about a "
-                                 "POPULATION of cell types, not a property of "
-                                 "the device."),
-    ], top=2.20, label_w=3.0)
-    d.notes(s,
-           "This is the frame for the whole hour. Specificity is not something "
-           "the circuit has; it is something the circuit has WITH RESPECT TO a "
-           "set of other cell types.\n "
-           "Change the panel and the number changes. Add an eighth line and "
-           "every number we compute today moves.\n "
-           "And the cost is asymmetric. A missed HeLa cell is a cell we did "
-           "not treat. A false positive is a cell we killed.")
+    """The error grid, drawn. Added 22 November 2026.
 
+    Adam, 22 November: "Again without a conceptual diagram or description we
+    are introducing a key concept. It is fine but just a little sparse." The
+    key concept is that specificity is a statement about a panel, and the
+    slide was carrying it in prose alone.
+
+    `fig_error_costs` is a definition, not data. The asymmetry is the point:
+    the action is killing, so the two mistakes do not trade off the way they
+    do in a reporter assay.
+    """
+    s = d.light()
+    d.header(s, "segment 1", "frame  \u00b7  what each mistake costs")
+    d.title(s, "The two mistakes are not interchangeable")
+    d.image_centered(s, FIG + "s26_error_costs.png", top=1.70, band=3.45)
+    d.rows(s, [
+        ("a false positive", "A line that is not HeLa whose output clears the "
+                             "cut. We destroy a cell we were not treating."),
+        ("the denominator", "Specificity is measured ACROSS a panel, so it is "
+                            "a claim about a population of cell types, never "
+                            "a property of the device."),
+    ], top=5.30, label_w=3.0, bottom=6.45)
+    d.foot(s, "Add an eighth line and every number we compute today moves.")
+    d.notes(s,
+           "This grid is the frame for the whole hour.\n "
+           "Two ways to be wrong, and because the action is killing they are "
+           "not symmetric. A missed HeLa cell is a cell we did not treat. A "
+           "false positive is a cell we destroyed.\n "
+           "Now the part that costs us the last third of the hour. Point at "
+           "the bottom row. Every specificity number today is a count out of "
+           "SIX lines, because that is the whole bottom row. Specificity is "
+           "not something the circuit has; it is something the circuit has "
+           "with respect to a set of other cell types.\n "
+           "Change the panel and the number changes. That is not a criticism "
+           "of the paper \u2014 it is what the measurement can mean.")
 
 def _board(d):
     s = d.light()
@@ -305,26 +521,125 @@ def _board(d):
 
 # -------------------------------------------- step 2 · sensors and the rule ---
 def _goal(d):
+    """The goal, written plainly, with no number smuggled in.
+
+    Adam, 22 November: "We basically open with a negative AND an opaque
+    number. We below what and where does forty percent come from? How will
+    they understand AT ALL what this is about."
+
+    He is right. The 39.3% was the Clopper-Pearson upper bound for zero false
+    positives in six lines, and it is DERIVED on `_floor` from the panel size
+    an hour later. Quoting it here asserts the session's punchline before the
+    room can test it. The number is gone; the shape of the problem stays.
+    """
     s = d.light()
-    d.header(s, "segment 2", "build  ·  the design goal, as written")
+    d.header(s, "segment 2", "build  \u00b7  the design goal, as written")
     d.title(s, "Write the goal down before we build anything")
     d.rows(s, [
         ("the goal", "Act on every HeLa cell. Act on no other cell. No "
                      "errors."),
-        ("what we will find", "We cannot hit it — and, harder, with this "
-                              "panel we cannot measure how far off we are "
-                              "below about forty percent."),
-    ], top=2.30, label_w=2.6)
+        ("first question", "Can a circuit built out of microRNA sensors "
+                           "reach it? We build the circuit and find out."),
+        ("second question", "If it misses, by how much? That one turns out to "
+                            "be harder, and the obstacle is the panel rather "
+                            "than the circuit."),
+    ], top=2.20, label_w=2.9)
+    d.foot(s, "Two different failures, and we keep them apart all hour.")
     d.notes(s,
            "I write the goal the way anyone would write it, because that is "
            "the goal we would all write.\n "
-           "Two different failures are coming and I keep them apart all hour. "
-           "One: the error is not zero. Two: six negative cell lines cannot "
-           "resolve a rate finer than one in six, so below about forty percent "
-           "we cannot tell the difference between a good circuit and a "
-           "circuit we have not tested enough.\n "
-           "The second one is the real lesson and it is not about this "
+           "Then two questions, and they stay separate for the rest of the "
+           "hour. One: is the error zero? Two: how precisely can we even say?\n "
+           "I deliberately do not put a number on the second one yet. We "
+           "derive it from the size of the panel later, and if I quote it now "
+           "it is just a number they have to take from me.\n "
+           "The second question is the real lesson and it is not about this "
            "circuit.")
+
+def _contract(d):
+    """Session 16's framing, collected on. Added 22 November 2026.
+
+    s16 ("Combinational and sequential logic") taught a truth table as a
+    contract that says what the output must be ONCE EVERYTHING HAS SETTLED,
+    and its foot told the room to say that phrase out loud because the hour
+    collects on it later. It collects again here, twice: Xie's settled table
+    has three wrong rows, and nobody looked at the transient at all.
+    """
+    s = d.light()
+    d.header(s, "segment 2", "build  \u00b7  what the expression promises")
+    d.title(s, "A truth table is a contract, and it says nothing about time")
+    d.rows(s, [
+        ("what it fixes", "For every combination of the five markers, what "
+                          "the output must be. Thirty-two rows, one of them "
+                          "ON."),
+        ("when it applies", "Once everything has settled. That is the whole "
+                            "promise, and you made it in session 16."),
+        ("what it leaves out", "Everything before that. What the circuit "
+                               "does on the way to the answer is not in the "
+                               "table."),
+    ], top=2.15, label_w=2.9)
+    d.foot(s, "Session 16 built a two-marker version of this classifier and "
+              "found it killed the wrong cell while it was still settling.")
+    d.notes(s,
+           "They wrote this contract in session 16 and I hold them to it.\n "
+           "Five binary inputs is thirty-two rows and exactly one of them "
+           "says act. That is the specification.\n "
+           "And it is a statement about the settled state only. Session 16's "
+           "phrase was 'once everything has settled' — I use their words "
+           "because they did the work.\n "
+           "Two things can go wrong and they are different. The settled "
+           "state can be wrong, which is a broken contract. Or the settled "
+           "state can be right and the way there wrong, which is a hazard. "
+           "This circuit has both, and neither is in the paper's headline.")
+
+
+def _gates(d):
+    """Boolean -> gates, in a medium that can only subtract.
+
+    Adam, 22 November: "how to turn our logic into the gate solution and how
+    to turn gates into miRNA implementations and why one implementation leads
+    to a hazard and another does not. That seems like the biggest point of
+    the lesson."
+
+    Session 16 defines logic synthesis narrowly -- choosing between circuits
+    that compute the same table, then gate assignment -- and `docs/
+    coverage-2025.md` records Karnaugh maps and minimization as a DELIBERATE
+    cut ("this is EE 101, not synthetic biology"), with s16 telling the room
+    so directly. So this slide synthesizes without minimizing.
+    """
+    s = d.light()
+    d.header(s, "segment 2", "build  \u00b7  from the expression to parts")
+    d.title(s, "The medium only subtracts, so only half the literals are free")
+    d.rows(s, [
+        ("a NOT literal", "NOT miR-141 means: if the marker is here, no "
+                          "output. A microRNA already does exactly that. "
+                          "Free."),
+        ("a plain literal", "miR-21 means: if the marker is here, output. "
+                            "No microRNA does that. It has to be built from "
+                            "two NOTs."),
+        ("so the parts split", "Three markers get the cheap implementation "
+                               "and two get the expensive one — and the "
+                               "split was forced by the medium, not chosen."),
+    ], top=2.15, label_w=2.9)
+    d.foot(s, "Assignment is the step session 16 said you could not do from "
+              "the logic alone. Here the biology does most of it for you.")
+    d.notes(s,
+           "This is the synthesis step and I want it done explicitly rather "
+           "than implied by the next two slides.\n "
+           "Look at the expression one literal at a time and ask what part "
+           "implements it. The three negated literals are free, because a "
+           "microRNA knocking a message down IS a NOT.\n "
+           "The two plain literals are not available. There is no part that "
+           "reads 'marker present' and turns something on. So you build it "
+           "out of what you have: NOT of NOT.\n "
+           "Session 16 called the last box gate assignment and said you "
+           "could not do it from the truth table, because it depends on "
+           "measured properties of real parts. Here the medium decides it "
+           "almost by itself — and the next two slides are what the two "
+           "implementations actually look like.\n "
+           "I am not minimizing anything. We cut Karnaugh maps from this "
+           "course on purpose; this is the other half of synthesis, which is "
+           "choosing an implementation.")
 
 
 def _sensor_low(d):
@@ -355,54 +670,331 @@ def _sensor_low(d):
 
 
 def _sensor_high(d):
-    """Why a HIGH marker has to be inverted twice. Their Fig. 1B."""
+    """The double inversion AND the feed-forward loop, kept apart.
+
+    Adam, 22 November: "Why twice? In this case it is not REALLY inverted
+    twice is it? We knock down the activator or the inhibitor and we knock
+    down the inhibitor. So it just making it leakless isn't that correct?"
+
+    He has the mechanism exactly right and the slide earned the question by
+    merging two things Xie built separately. The paper, p. 1307: the original
+    design is "the small interfering RNA (siRNA)-targeted transcriptional Lac
+    repressor (LacI) and a LacI-controlled promoter CAGop" -- that is the
+    double inversion, and it is genuinely two inversions: marker inhibits
+    LacI, LacI inhibits output. Then, separately: "We improved the ON:OFF
+    ratio of our original design to approximately 8- to 10-fold by
+    introducing a reverse tetracycline-controlled transactivator (rtTA) to
+    control LacI and by targeting both the repressor and the activator using
+    miRNA in a feed-forward loop".
+
+    So the rtTA arm is a SECOND, PARALLEL route to the same inversion, not a
+    third inversion -- which is why Adam's "leakless" reading is close: it is
+    gain on an inversion that already computed the right thing. The two rows
+    are now separate, and the slide says which one is logic and which is
+    gain. "Double-inversion" is the authors' own term, in quotes in the text.
+    """
     s = d.light()
-    d.header(s, "segment 2", "build  ·  sensing a marker that should be PRESENT")
-    d.title(s, "A HIGH marker has to be inverted twice")
-    d.paper_figure(s, "xie2011_fig1b", 0.60, 1.90, 5.40, 3.90,
+    d.header(s, "segment 2", "build  \u00b7  sensing a marker that should be PRESENT")
+    d.title(s, "A HIGH marker is inverted twice, by two routes")
+    d.paper_figure(s, "xie2011_fig1b", 0.60, 1.95, 5.30, 3.70,
                    f"{XIE}, Fig. 1B",
-                   "Double inversion: the marker represses a repressor.",
+                   "Two routes, each inverting twice.",
                    show_caption=True)
     d.rows(s, [
-        ("the problem", "A microRNA can only knock things down. A present "
-                        "marker lowers what it targets."),
-        ("the fix", "Point it at a REPRESSOR. The marker knocks down LacI; "
-                    "LacI was blocking the output."),
-        ("so", "Marker present → less repressor → output ON."),
-    ], top=2.10, label_w=1.8, left=6.25, bottom=6.30)
+        ("the problem", "A microRNA only subtracts. A PRESENT marker can "
+                        "only lower something."),
+        ("route one", "Aim it at LacI, which sits on the output promoter. "
+                      "Marker up, LacI down, output up. Two inversions, and "
+                      "this alone was the original design."),
+        ("route two", "The marker ALSO knocks down rtTA, which MAKES LacI. "
+                      "Same destination, also two inversions."),
+        ("why both", "They agree, so it is a feed-forward loop, not new "
+                     "logic. Worth 8- to 10-fold on ON:OFF."),
+    ], top=1.95, label_w=1.8, left=6.15, bottom=6.45)
     d.notes(s,
-           "This is the piece that is not obvious, and their figure makes it "
-           "in one look.\n "
-           "A microRNA can only repress. So to make a PRESENT marker turn the "
-           "output on, they aim it at a repressor — LacI — which is itself "
-           "sitting on the output promoter. Marker up, LacI down, output up.\n "
-           "It costs two inversions and an extra transcription factor for "
-           "every HeLa-high marker, which is part of why there are only two "
-           "of them and three of the other kind.")
+           "This is the piece that is not obvious, and I expect the question "
+           "'why twice' every year, so I answer it on the slide.\n "
+           "Start from the constraint. A microRNA represses. There is no part "
+           "that reads 'marker present' and turns something on. So to make a "
+           "PRESENT marker switch the output ON, aim it at a repressor that "
+           "is itself holding the output down. Marker up, LacI down, output "
+           "up. Two inversions, and the authors call it a double-inversion "
+           "module in those words.\n "
+           "Now the second row, and this is the part worth pausing on. They "
+           "did not stop there. LacI is itself made by an activator, rtTA, "
+           "and the same microRNA knocks rtTA down too. So the marker pushes "
+           "LacI down by two routes at once.\n "
+           "If someone says 'that is just making it leakless' they are nearly "
+           "right, and I say so. It is not a third inversion and it does not "
+           "change what the circuit computes. It is gain. Their number is "
+           "eight- to tenfold on the ON:OFF ratio, and that is the whole "
+           "payoff for the extra transcription factor.\n "
+           "Keep the two apart. The double inversion is logic synthesis \u2014 "
+           "implementing a literal the medium does not offer. The "
+           "feed-forward loop is tuning. Conflating them is how you end up "
+           "thinking the logic needed fixing when it did not.\n "
+           "One thing to have ready, because somebody reads the inset. The "
+           "little boxed schematic on the left of their panel is labelled "
+           "double-inversion module and it draws the path through the "
+           "activator: marker inhibits Act, Act makes R, R inhibits Output. "
+           "That is the OTHER route, and it is also two inversions. Both "
+           "paths are even, which is exactly why they can be run in "
+           "parallel without fighting. If the question comes, that is the "
+           "answer.\n "
+           "Cost: two inversions and an extra transcription factor for every "
+           "HeLa-high marker, which is part of why there are only two of "
+           "them and three of the cheap kind.")
+
+def _ffl(d):
+    """Which feed-forward loop this is, in session 10's own map.
+
+    Adam, 22 Nov: "This is a coherent feedforward loop. We should harken back
+    to the Alon paper and the 'type' of feedforward and what conceptually
+    this does."
+
+    TYPE CHECKED AGAINST THE TABLE, not from memory -- the first answer I
+    reached for was type 3 and it is wrong. Reading Mangan & Alon 2003 Table
+    1, already an asset in this repo from session 10: type 2 is X -| Y,
+    Y -> Z, X -| Z. Xie's loop is marker -| rtTA, rtTA -> LacI, marker -|
+    LacI. That is COHERENT TYPE 2. (Type 3 is X -> Y, Y -| Z, X -| Z, which
+    is not this.) Their "inverted out" row says Yes for type 2, which is
+    right: the marker's net effect on LacI is repression.
+
+    THE PAYOFF, and it is why this slide earns its place rather than just
+    naming a motif. Table 1's response-delay row for coherent type 2 with AND
+    logic: the Sx ON step is NOT delayed; the Sx OFF step IS. Sx here is the
+    HeLa-high marker. A cell where that marker is ABSENT is precisely a cell
+    the circuit must spare -- so Alon's table predicts the delay lands on
+    exactly the transition where a bystander dies. `_cold_start`, two slides
+    on, is that prediction in protein.
+
+    Honest limit, in the notes: Mangan & Alon analyze a step in a cell at
+    steady state, and ours is a cold start from zero. Different regimes, same
+    direction, same reason -- the OFF state has to be manufactured.
+    """
+    s = d.light()
+    d.header(s, "segment 2", "build  \u00b7  naming the motif")
+    d.title(s, "You have met this loop before, and it has a number")
+    d.rows(s, [
+        ("the three signs", "marker \u22a3 rtTA.   rtTA \u2192 LacI.   "
+                            "marker \u22a3 LacI."),
+        ("so: coherent", "Both paths to LacI are negative, so they agree "
+                         "\u2014 session 10's test."),
+        ("which of the four", "X \u22a3 Y, Y \u2192 Z, X \u22a3 Z "
+                              "\u2014 type 2."),
+        ("what type 2 does", "Read their delay row. Marker-ON is not "
+                             "delayed. Marker-OFF is."),
+    ], top=1.95, label_w=2.6, right=8.70, bottom=6.10)
+    d.paper_figure(s, "mangan2003_coherent_type2", 9.15, 1.95, 2.95, 2.80,
+                   "Mangan & Alon 2003, Table 1",
+                   "Excerpt: the type-2 column.", show_caption=True)
+    d.foot(s, "A cell with the marker ABSENT is a cell we must spare. The "
+              "delay lands exactly there \u2014 hold that for two slides.")
+    d.notes(s,
+           "We did this in session 10 and I want the number, not just the "
+           "word.\n "
+           "Three edges. The marker represses rtTA. rtTA makes LacI. The "
+           "marker also represses LacI directly. Two paths from marker to "
+           "LacI and both are negative, so they agree \u2014 coherent, which "
+           "is the test they used in session 10.\n "
+           "Now which of the four. Go to their table. Type 2 is X inhibits "
+           "Y, Y activates Z, X inhibits Z. That is ours exactly. Their "
+           "inverted-out row says yes for type 2, which checks: the marker's "
+           "net effect on LacI is to push it down.\n "
+           "Then the row worth the whole slide. For coherent type 2 with AND "
+           "logic, the response to the input going ON is not delayed, and "
+           "the response to the input going OFF is. A sign-sensitive delay, "
+           "which is what we said coherent loops are for.\n "
+           "So ask the room which cells have this marker OFF. The ones that "
+           "are not HeLa. The ones we must not kill. They bought "
+           "eight- to tenfold of ON:OFF with this loop and the delay it "
+           "introduces falls on exactly the transition that decides whether "
+           "a bystander lives. We see it in protein in two slides.\n "
+           "One honesty note if anyone is sharp about it. Mangan and Alon "
+           "are analyzing a step change in a cell that is already running. "
+           "Ours is delivery into a cell where nothing exists yet. Different "
+           "regime. Same direction, and for the same reason \u2014 the OFF "
+           "state is something that has to be built.")
 
 
 def _integrate(d):
-    """Fig. 1D -- THE design figure, and where AND becomes physical."""
+    """Fig. 1D -- and De Morgan, which is where AND becomes physical.
+
+    Adam, 22 Nov: "If I look naively at slide 15 - why isn't this an OR -- if
+    any one of them are high the transcript is degraded?"
+
+    He is right about the mechanism and the slide never reconciled it: the
+    old foot called it an AND while the old notes said "any one of them can
+    shut it down on its own", which is an OR. Both are true, and the step
+    between them is De Morgan. DEGRADATION is an OR of vetoes. The OUTPUT is
+    its complement, and NOT(A or B or C) = (NOT A) and (NOT B) and (NOT C).
+
+    This also explains the asymmetry `_gates` asserted but did not justify.
+    A subtract-only medium gives you a wired-OR of vetoes for nothing --
+    every veto just adds sites to the same molecule -- and a wired-OR of
+    vetoes IS an AND of negated literals. That is why three NOT literals cost
+    one UTR and two plain literals cost two transcription factors apiece.
+
+    It generalizes past the three NOTs. The paper, p. 1307: "all HeLa-high
+    markers must be present at the same time to enable output expression
+    from CAGop because any individual double-inversion module can efficiently
+    repress the output by itself". So the HIGH arms are vetoes too, at the
+    promoter instead of the UTR. Five vetoes, OR'd, complemented: one NOR.
+    """
     s = d.light()
-    d.header(s, "segment 2", "build  ·  the whole classifier")
-    d.title(s, "Five markers, one output transcript")
-    d.paper_figure(s, "xie2011_fig1d", 2.55, 1.80, 6.90, 3.85,
+    d.header(s, "segment 2", "build  \u00b7  the whole classifier")
+    d.title(s, "Any one veto kills it \u2014 which is exactly the AND")
+    d.paper_figure(s, "xie2011_fig1d", 0.75, 1.80, 5.90, 3.70,
                    f"{XIE}, Fig. 1D",
-                   "The integrated multi-input classifier.",
-                   show_caption=True)
-    d.foot(s, "Everything acts on ONE molecule — which is what makes this an "
-              "AND, and what decides how the five combine.")
+                   "The integrated classifier.", show_caption=True)
+    d.rows(s, [
+        ("what you see", "All three NOT markers target the SAME 3' UTR. Any "
+                         "one present degrades it \u2014 an OR."),
+        ("De Morgan", "The output is that OR's complement. NOT(A or B or C) "
+                      "= NOT A and NOT B and NOT C."),
+        ("the AND is free", "A wired-OR of vetoes IS an AND of negated "
+                            "literals. Nobody wired a gate."),
+        ("all five", "The HIGH arms veto too. Five vetoes, one NOR."),
+    ], top=1.82, label_w=1.9, left=7.05, bottom=6.45)
     d.notes(s,
-           "This is the design, and I spend time on it.\n "
-           "Two HeLa-high markers on the left, coming in through repressors R1 "
-           "and R2. Three HeLa-low markers on the right, acting directly. All "
-           "five converge on one transcript coding hBax, and hBax protein is "
-           "apoptosis.\n "
-           "The AND is not a gate anybody wired. It is the physical fact that "
-           "every one of the five acts on the SAME molecule, so any one of "
-           "them can shut it down on its own.\n "
-           "Hold that, because in segment 4 whether sites share a molecule is "
-           "exactly what decides whether their effects multiply.")
+           "Somebody always asks why this is an AND when any single marker "
+           "can shut it down on its own, and they are right to. That IS an "
+           "OR. Take the question.\n "
+           "Work it on the board. The three NOT markers all put their target "
+           "sites in the same 3' untranslated region. So the transcript is "
+           "destroyed if 141 is here OR 142 is here OR 146a is here. "
+           "Degradation is an OR.\n "
+           "But the thing we care about is the OUTPUT, and the output is "
+           "what survives. It is the complement of that OR. NOT of an OR is "
+           "an AND of the NOTs. De Morgan, and it is sitting in a 3' UTR.\n "
+           "Now connect it back to the synthesis slide, because this is the "
+           "reason for the asymmetry I asserted there. In a medium that only "
+           "subtracts, vetoes are nearly free: you want another one, you add "
+           "more sites to the same molecule, and no new parts. And a "
+           "wired-OR of vetoes is automatically an AND of negated literals. "
+           "That is why three NOTs cost one UTR and two plain literals cost "
+           "a transcription factor each.\n "
+           "Last row, and it is their sentence, not mine. The HIGH arms are "
+           "vetoes as well \u2014 they say any individual double-inversion "
+           "module can repress the output by itself. The module sits on the "
+           "promoter instead of the UTR, but it does the same job. So the "
+           "whole classifier is five vetoes OR'd together and then "
+           "complemented. One NOR, five inputs.\n "
+           "Hold the one-molecule fact, because in segment 4 whether sites "
+           "share a molecule is exactly what decides whether their effects "
+           "multiply.")
+
+def _cold_start(d):
+    """The payoff: same logic, two implementations, one of them unsafe.
+
+    Session 16's rule, in the students' own words: "a gene is safe if it sits
+    one step from the inputs, so it is never wrong -- or if its promoter
+    needs an activator and no repressor arrives later than that activator",
+    and "a NOT or a NOR has no activator at all, so it fires the instant the
+    cell exists". Applied to Xie: the output sits under CAGop, repressed by
+    LacI, which is a NOT gate -- so by our own rule it fires on delivery.
+
+    The asymmetry is that the microRNA inputs are ENDOGENOUS and already at
+    their level, while every protein the circuit needs starts at zero. The
+    NOT arm's repressing agent is the input itself; the HIGH arm's OFF state
+    has to be manufactured.
+
+    Xie never examines the transient -- ten prior-year decks never open this
+    circuit at all -- so the slide is explicit that this is our analysis and
+    a prediction, not a measurement.
+    """
+    s = d.light()
+    d.header(s, "segment 2", "build  \u00b7  the two implementations, in time")
+    d.title(s, "One implementation cannot glitch and the other must")
+    d.image_centered(s, FIG + "s26_cold_start.png", top=1.66, band=3.70)
+    d.rows(s, [
+        ("the NOT arm", "The repressor IS the marker, already there."),
+        ("the HIGH arm", "The OFF state needs LacI, and LacI must be built."),
+    ], top=5.42, label_w=2.6, bottom=6.45)
+    d.foot(s, "Session 16's rule: an absent activator holds a gene off, an "
+              "absent repressor lets it fire. This output has no activator.")
+    d.notes(s,
+           "This is the biggest point of the hour and it is ours, not the "
+           "paper's. They never look at the transient.\n "
+           "Start from what is in the cell at the moment the circuit "
+           "arrives. The microRNAs are endogenous — they are already at "
+           "whatever level that cell holds them at. Everything the circuit "
+           "needs is at zero, because none of it has been made yet.\n "
+           "Now take a cell we must spare. If it is spared by a HeLa-low "
+           "marker, the marker is present and acting on the output "
+           "transcript directly. Nothing has to be built. The output never "
+           "appears.\n "
+           "If it is spared because a HeLa-high marker is ABSENT, the OFF "
+           "state is LacI sitting on the promoter — and LacI does not exist "
+           "yet. CAGop is a strong promoter with nothing repressing it. The "
+           "output is made, in a cell that should never have seen it, until "
+           "LacI catches up.\n "
+           "Session 16 gave them the rule and I use their words: an absent "
+           "activator holds a gene off; an absent repressor lets it fire. "
+           "This output is a NOT gate. It has no activator. It fires on "
+           "arrival.\n "
+           "Two honest caveats and I say both. The curve is a sketch, not "
+           "data — whether the transient actually crosses the killing "
+           "threshold depends on rates nobody here has measured. And this is "
+           "the one place today where the answer is a design change rather "
+           "than a measurement: put an activator on the output and the "
+           "problem goes away.\n "
+           "Ask them what it would cost to do that.")
+
+
+def _thirty_two(d):
+    """The settled half: the contract is broken in three of thirty-two rows.
+
+    Xie p.1309: "we validated the response of the complete circuit (Fig. 2E)
+    in HeLa cells by systematically modulating all inputs and measuring the
+    output for a total of 2^5 = 32 combinations of ON and OFF inputs (fig.
+    S6). Although the results generally agree with expectation in all 32
+    cases, we detected undesirably high output levels in the three conditions
+    in which one of the HeLa-high markers and all HeLa-low markers were set
+    to OFF." The fix: "we introduced in a HeLa-high sensor an additional
+    posttranscriptional repression element by engineering intronic miRNA to
+    coexpress with LacI".
+    """
+    s = d.light()
+    d.header(s, "segment 2", "build  \u00b7  the settled state, measured")
+    d.title(s, "They tested all thirty-two rows and three came back wrong")
+    d.rows(s, [
+        ("what they did", "Set every one of the five markers ON or OFF, in "
+                          "all 2⁵ = 32 combinations, and measured the "
+                          "output."),
+        ("what broke", "Three rows: one HeLa-high marker off, all three "
+                       "HeLa-low markers off. The contract says silent. The "
+                       "circuit was loud."),
+        ("which direction", "ON where the specification says OFF. Every "
+                            "failure is a cell killed that should have been "
+                            "spared."),
+        ("their fix", "More repression on that arm — a second repressing "
+                      "element built into the HeLa-high sensor."),
+    ], top=2.05, label_w=2.6)
+    d.foot(s, "Both failure modes are on the arm that needs a protein built. "
+              "The arm that acts on the output transcript never fails.")
+    d.notes(s,
+           "They did the thing you should do with a contract: check every "
+           "row of it.\n "
+           "Thirty-two combinations, measured. Twenty-nine behave. Three do "
+           "not, and they are all the same shape — one of the two "
+           "HeLa-high markers off, all three HeLa-low markers off.\n "
+           "Read that against the expression. One HIGH marker off should "
+           "make the AND false, so the output should be silent. It was not. "
+           "The repression on that arm was not deep enough to hold the "
+           "output down on its own.\n "
+           "And notice the direction, because it is the same direction as "
+           "the transient on the slide before. Every failure is a false "
+           "positive. In a circuit whose output is a killing protein, the "
+           "errors are all in the lethal direction.\n "
+           "Their fix was more repression on the same arm. It is worth "
+           "saying what that tells you: the problem was never the logic. The "
+           "logic was right in all thirty-two rows. The implementation of "
+           "one literal was weak.\n "
+           "Put the two slides together. The HeLa-low arm acts directly on "
+           "the output and never fails, settled or transient. Everything "
+           "that goes wrong goes wrong on the arm where a protein has to be "
+           "made. That is the design lesson, and it is not in the paper.")
 
 
 def _expression(d):
@@ -561,7 +1153,8 @@ def _normalize(d):
              "it does NOT mean the marker is absent"),
         ],
         closing="Panel-relative: add an eighth cell line and all 35 numbers "
-                "change.",
+                "change. Session 17, in one line: you measured a part, then "
+                "moved it, and the number moved.",
         note="The columns are not comparable as printed, so each one gets "
              "divided by its own largest value.\n "
              "The fourth and fifth steps are the trap. Three entries come out "
@@ -664,7 +1257,7 @@ def _cut_definition(d):
     s = d.light()
     d.header(s, "segment 3", "build  ·  defining the error")
     d.title(s, "Their definition of a false positive")
-    d.paper_figure(s, "xie2011_fig2a", 0.60, 1.72, 4.05, 4.05,
+    d.paper_figure(s, "xie2011_fig2a", 0.60, 1.72, 4.05, 3.60,
                    f"{XIE}, Fig. 2A",
                    "SIMULATED, two markers. HeLa is red.",
                    show_caption=True)
@@ -679,8 +1272,18 @@ def _cut_definition(d):
                          "delivered. A fraction of HeLa's does not."),
         ("what it costs", "HeLa can never fail its own cut. Convention, "
                           "not markers."),
-    ], top=1.95, label_w=2.4, left=5.00)
+    ], top=1.95, label_w=2.4, left=5.00, bottom=5.95)
+    d.foot(s, "Session 13: a digital threshold costs you a WINDOW on either "
+              "side of it. This cut has no window.")
     d.notes(s,
+           "One callback and I want it concrete, not waved at. In session 13 "
+           "we paid for the digital abstraction with a window \u2014 a band "
+           "around the threshold where the gate's answer is not to be "
+           "trusted, and the price of narrowing it was gain, stages and "
+           "time. This cut is a bare contour. There is no window, so a line "
+           "just above and a line just below are called differently with no "
+           "margin asked for. Hold that until we have the measured numbers; "
+           "it is the same complaint in a different currency.\n "
            "Their Fig. 2A is the only place in the paper that defines a false "
            "positive, and it does it in the caption.\n "
            "The cut is relative — a fraction of HeLa's own output. The reason "
