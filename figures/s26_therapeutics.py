@@ -777,7 +777,176 @@ def fig_error_costs(name="s26_error_costs"):
     return _save(fig, name, LBL)
 
 
-FIGURES = [fig_marker_pattern, fig_error_costs, fig_cold_start,
+def fig_mirna_silencing(name="s26_mirna_silencing"):
+    """What a microRNA does, mechanistically. Adam, 22 Nov: "can we find a
+    reasonable graphic from the literature or online that shows the real
+    biological mechanism."
+
+    DRAWN RATHER THAN BORROWED, and the argument was made and accepted on 22
+    November. Every canonical published figure is a BIOGENESIS figure -- Pol
+    II, Drosha, exportin-5, Dicer, RISC loading -- and nuclear processing
+    never returns in this hour. Borrowing one spends the room's attention on
+    material that pays nothing back, which is the test Adam himself set on
+    the old slide 4: a complete explanation with a concrete forward linkage,
+    or raise it where it is encountered.
+
+    So this draws the SILENCING step only, with the geometry the session
+    actually uses: four tandem target sites in a 3' UTR, which is Xie's
+    HeLa-low sensor (their Fig. 1C, "four repeats (5) of fully complementary
+    target sites into the output's 3'-untranslated region"). The slide that
+    needs it is three slides before `_sensor_low`, and this way the room has
+    already seen the object when that figure arrives.
+
+    THE LOAD-BEARING PART IS THE LAST ZONE: both outcomes point down. There
+    is no arrow out of this picture that raises anything, and every piece of
+    logic synthesis in the session follows from that.
+    """
+    use()
+    fig, ax = plt.subplots(figsize=(10.2, 2.95))
+    fig.subplots_adjust(left=0.01, right=0.99, top=0.99, bottom=0.01)
+    # -- zone A: the guide, loaded ------------------------------------------
+    ax.add_patch(plt.Circle((1.05, 1.62), 0.46, facecolor=TEAL, alpha=0.18,
+                            lw=2.2, edgecolor=TEAL))
+    gx = np.linspace(0.72, 1.38, 100)
+    ax.plot(gx, 1.62 + 0.07 * np.sin((gx - 0.72) * 22), lw=2.6, color=TEAL)
+    ax.text(1.05, 2.26, "RISC", fontsize=LBL, color=TEAL, ha="center")
+    ax.text(1.18, 0.90, "a 22-base guide", fontsize=LBL, color=MUTED,
+            ha="center", va="top")
+    # -- zone B: the message it finds ---------------------------------------
+    ax.add_patch(plt.Rectangle((2.35, 1.42), 2.55, 0.42, lw=0,
+                               facecolor="#dde5e3"))
+    ax.text(3.62, 1.63, "coding", fontsize=LBL, color=MUTED,
+            ha="center", va="center")
+    ax.add_patch(plt.Rectangle((4.90, 1.42), 2.60, 0.42, lw=2.0,
+                               edgecolor=MUTED, facecolor="none"))
+    for k in range(4):
+        ax.add_patch(plt.Rectangle((5.06 + k * 0.62, 1.47), 0.46, 0.32, lw=0,
+                                   facecolor=AMBER))
+    ax.text(6.20, 2.14, "four sites in the 3' UTR", fontsize=LBL,
+            color=AMBER, ha="center")
+    ax.annotate("", xy=(5.29, 1.90), xytext=(1.35, 1.95),
+                arrowprops=dict(arrowstyle="->", lw=2.2, color=TEAL,
+                                connectionstyle="arc3,rad=-0.22"))
+    ax.text(3.00, 0.90, "finds matching sequence", fontsize=LBL,
+            color=MUTED, va="top")
+    # -- zone C: and only ever subtracts ------------------------------------
+    for k, lab in enumerate(["message destroyed",
+                             "translation blocked"]):
+        y = 2.00 - k * 0.52
+        ax.annotate("", xy=(8.70, y), xytext=(7.80, y),
+                    arrowprops=dict(arrowstyle="->", lw=2.2, color=RED))
+        ax.text(8.85, y, lab, fontsize=LBL, color=RED, va="center")
+    ax.text(8.85, 0.90, "either way: LESS protein", fontsize=LBL, color=RED,
+            va="top")
+    ax.set_xlim(0.05, 12.85)
+    ax.set_ylim(0.3, 2.65)
+    ax.axis("off")
+    print(f"  .. {name}: silencing step only, four 3' UTR sites "
+          f"(Xie Fig. 1C geometry); both outcomes subtract")
+    return _save(fig, name, LBL)
+
+
+def fig_real_matrix(name="s26_real_matrix"):
+    """The real thing, right after the toy panel. Adam, 22 Nov: "After Slide
+    5 -- can we show the 'real' matrix?"
+
+    DELIBERATELY NOT COLOR-CODED, and that is the whole design. The toy panel
+    is teal-and-grey HIGH/low, so the pattern jumps out and two markers can
+    be found by eye in ninety seconds. This one is bare numbers. Nothing
+    jumps out, which is exactly the jump from the exercise to the job.
+
+    IT IS ALSO A TRAP AND THE SLIDE SAYS SO. These are SENSOR OUTPUTS, the
+    quantity Fig. 2D plots, with the three NOT terms already applied inside
+    the sensors -- so a small number does NOT mean the marker is absent. A
+    student who reads this table as marker levels gets the three NOT columns
+    backwards. The conversion is `_convert` and `_normalize`, twenty slides
+    on, and this slide exists partly to give them a reason to care when they
+    arrive.
+
+    Values are MATRIX above: NUMBERS.md 2.2, normative, digitized from Fig.
+    2D. Nothing here is computed by us.
+    """
+    use()
+    fig, ax = plt.subplots(figsize=(10.2, 3.60))
+    fig.subplots_adjust(left=0.175, right=0.99, top=0.86, bottom=0.04)
+    # ORIENTATION MATCHES `fig_marker_pattern` ON PURPOSE: markers down the
+    # side, cell types across the top. The toy panel put cell types in
+    # columns, so transposing here would break the only comparison the slide
+    # exists to make -- and the slide's own words say "seven columns, not
+    # four".
+    nM, nL = len(MARKERS), len(LINES)
+    for i, m in enumerate(MARKERS):
+        y = nM - 1 - i
+        ax.text(-0.10, y + 0.5, SHORT[m], fontsize=LBL, color=INK,
+                ha="right", va="center")
+        for j, ln in enumerate(LINES):
+            ax.text(j + 0.5, y + 0.5, f"{MATRIX[j][i]:.3f}", fontsize=LBL,
+                    color=INK, ha="center", va="center")
+    for j, ln in enumerate(LINES):
+        if ln == POS:
+            ax.add_patch(plt.Rectangle((j, -0.02), 1, nM + 0.04, lw=0,
+                                       facecolor=TEAL, alpha=0.10))
+        ax.text(j + 0.5, nM + 0.14, ln, fontsize=LBL, color=MUTED,
+                ha="center", va="bottom", rotation=35)
+    ax.set_xlim(-0.02, nL + 0.02)
+    ax.set_ylim(-0.02, nM + 1.45)
+    ax.axis("off")
+    print(f"  .. {name}: {nM} sensors x {nL} lines, SENSOR OUTPUTS "
+          f"(NUMBERS 2.2), uncolored on purpose; {POS} column shaded")
+    return _save(fig, name, LBL)
+
+
+def fig_truth_table(name="s26_truth_table"):
+    """All thirty-two rows of the contract, with the one ON row lit.
+
+    Adam, 22 Nov: "Slide 11 -- this is another place we could place the real
+    desired truth table visually."
+
+    No per-row text: at 32 rows the type floor cannot be met and does not
+    need to be, because the rows are a TEXTURE. The eye is supposed to take
+    in "thirty-two of these, one of them fires" in one look. Only the column
+    headers and the single lit row carry words.
+
+    Row order is plain binary over the five markers, most significant first,
+    so the ON row -- miR-21 and miR-17-30a present, the three NOT markers
+    absent -- is 1 1 0 0 0.
+
+    IT PAYS OFF AT `_thirty_two`, where the authors test all thirty-two of
+    these conditions and three come back wrong. Same table, twice.
+    """
+    use()
+    rows = [tuple((k >> (4 - b)) & 1 for b in range(5)) for k in range(32)]
+    on = (1, 1, 0, 0, 0)
+    fig, ax = plt.subplots(figsize=(5.90, 3.99))
+    fig.subplots_adjust(left=0.02, right=0.98, top=0.80, bottom=0.03)
+    for i, r in enumerate(rows):
+        y = len(rows) - 1 - i
+        lit = r == on
+        for j, v in enumerate(r):
+            ax.add_patch(plt.Rectangle((j + 0.06, y + 0.10), 0.88, 0.80,
+                                       lw=0,
+                                       facecolor=(TEAL if v else "#dde5e3")))
+        if lit:
+            ax.add_patch(plt.Rectangle((-0.06, y - 0.06), 5.12, 1.12,
+                                       lw=3.0, edgecolor=RED,
+                                       facecolor="none", zorder=5))
+            ax.annotate("", xy=(5.18, y + 0.5), xytext=(5.81, y + 0.5),
+                        arrowprops=dict(arrowstyle="->", lw=2.4, color=RED))
+            ax.text(5.96, y + 0.5, "the only row\nthat fires", fontsize=LBL,
+                    color=RED, va="center", linespacing=1.25)
+    for j, m in enumerate(MARKERS):
+        ax.text(j + 0.5, 32.5, SHORT[m], fontsize=LBL, color=MUTED,
+                ha="center", va="bottom", rotation=90)
+    ax.set_xlim(-0.22, 10.6)
+    ax.set_ylim(0, 42.5)
+    ax.axis("off")
+    print(f"  .. {name}: {len(rows)} rows, ON row = {on} "
+          f"(miR-21 and miR-17-30a present, three NOT markers absent)")
+    return _save(fig, name, LBL)
+
+
+FIGURES = [fig_mirna_silencing, fig_marker_pattern, fig_real_matrix, fig_truth_table,
+           fig_error_costs, fig_cold_start,
            fig_threshold_staircase, fig_marker_margins,
            fig_model_vs_measured,
            fig_grid_and_subset, fig_output_vs_outcome]

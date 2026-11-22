@@ -4,7 +4,7 @@
   "artifact_content": "ea8742abb4da1552056ca23b6cfd5ce0f9471d1c6076cda76846457164d82234",
   "artifact_bytes": 71783,
   "deps": {
-    "figures/s26_therapeutics.py": "ed843338799954d33779ebdd85393fb3fcfd8f71689dd6a7f08d2b7c1993f92d",
+    "figures/s26_therapeutics.py": "4e416446d05f1c84b54c48c3bdc77e33d03d64b2e975267e308354dd32593d7f",
     "figures/style.py": "15402f3871795dbb67af1ef0d87e229426415a0bdf055aac99293d7a1c2ea651"
   },
   "generator": "figures.s26_therapeutics.fig_model_vs_measured"

@@ -74,6 +74,7 @@ def build():
     _compendium(d)
     _screen(d)
     _toy_panel(d)
+    _real_matrix(d)
     _define(d)
     _panel(d)
     _false_positive(d)
@@ -182,44 +183,50 @@ def _problem(d):
 
 
 def _mirna(d):
-    """What the signal IS, before anything is built with it.
+    """What a microRNA does, with the mechanism drawn rather than asserted.
 
-    Added 22 November 2026 on Adam's hand review: the deck used "microRNA"
-    from the object slide onward and did not say what one was until the
-    sensor slides. Checked against ten prior-year decks (2023-2025) and there
-    is no mechanistic microRNA slide in any of them, so this is written from
-    the paper rather than recovered.
+    Adam, 22 Nov, asked for a real mechanistic graphic. The argument for
+    DRAWING it instead of borrowing one is in `fig_mirna_silencing`: every
+    canonical published figure is a biogenesis figure, and nuclear
+    processing never returns in this hour.
+
+    The figure carries Xie's four-site 3' UTR geometry, so when
+    `_sensor_low` shows their Fig. 1C the room has already met the object.
     """
     s = d.light()
     d.header(s, "open", "the signal")
     d.title(s, "What a microRNA does, and what it cannot do")
+    d.image_centered(s, FIG + "s26_mirna_silencing.png", top=1.70, band=2.95)
     d.rows(s, [
         ("what it is", "A short RNA the cell makes itself, about 22 bases. "
-                       "Hundreds of different ones, and which are abundant "
-                       "depends on the cell type."),
-        ("what it does", "It loads into a protein complex that finds "
-                         "matching sequence in a messenger RNA and shuts "
-                         "that message down. Less protein from that gene."),
+                       "Hundreds of them, and which are abundant depends on "
+                       "the cell type."),
         ("what it cannot do", "Subtract only. There is no microRNA that "
                               "turns a gene ON. Every circuit today is built "
                               "around that one limitation."),
-    ], top=2.15, label_w=2.8)
+    ], top=4.95, label_w=2.9, bottom=6.45)
     d.foot(s, "So it is two things at once: a readable signal that says "
               "which cell you are in, and a repressor you can aim.")
     d.notes(s,
-           "They have met microRNA in passing and never head on, so I spend "
-           "a minute here.\n "
-           "It is short, the cell makes it, and the set that is abundant "
-           "differs between cell types. That is what makes it readable.\n "
-           "Mechanically it is a guide: it loads into a complex, the complex "
-           "finds complementary sequence in a message, and that message gets "
-           "knocked down.\n "
-           "The last row is the one the whole hour turns on. A microRNA can "
-           "only take away. If I want a marker that is PRESENT to switch "
-           "something ON, I cannot do it directly, and the work-around is "
-           "what makes this circuit interesting and what makes it "
-           "dangerous.")
-
+           "Before any circuit, the part. Two facts and the second one "
+           "drives the whole hour.\n "
+           "A microRNA is a short RNA, about twenty-two bases, that the cell "
+           "makes itself. It gets loaded into a protein complex, and the "
+           "complex uses it to find matching sequence in a messenger RNA. "
+           "Point at the four amber boxes: that is where this session puts "
+           "them, in the untranslated tail of the message, and four of them "
+           "in a row. You will see that exact picture again in their Fig. "
+           "1C.\n "
+           "What happens next is the part to dwell on. The message gets "
+           "destroyed, or it stops being translated. Either way there is "
+           "less protein. Both arrows point down.\n "
+           "So there is no arrow out of this picture that raises anything. A "
+           "microRNA can only subtract. Everything we do for the next hour "
+           "is a consequence of that, and when we get to synthesis it is the "
+           "reason half the circuit is expensive.\n "
+           "And the first fact is what makes it a SIGNAL: which ones are "
+           "abundant depends on what kind of cell you are in. So the same "
+           "molecule is both the thing you read and the thing you aim.")
 
 def _compendium(d):
     """Where the markers came from. Adam, 22 Nov: the compendium has to
@@ -344,6 +351,53 @@ def _screen(d):
            "One caution so nobody over-reads it: this is the HeLa-HIGH "
            "search. The three NOT markers were found a different way, "
            "against the cell lines that were still being misclassified.")
+
+
+def _real_matrix(d):
+    """The same job, on the real seven columns. Adam, 22 Nov: "After Slide 5
+    -- can we show the 'real' matrix?"
+
+    The figure is deliberately UNCOLORED where the toy panel is colored, so
+    the contrast carries the lesson: nothing pops out, and the two-minute
+    exercise does not work here.
+
+    AND IT IS A TRAP, said on the slide. These are sensor OUTPUTS with the
+    three NOT terms already applied inside the sensors, so a small number
+    does not mean the marker is absent. Rather than teach the conversion
+    here -- it needs `_convert` and `_normalize`, and those live with the
+    quantitative block twenty slides on -- the slide names the trap and
+    hands the room a reason to care when the conversion arrives.
+    """
+    s = d.light()
+    d.header(s, "open", "the same job, for real")
+    d.title(s, "And this is what it actually looks like")
+    d.image_centered(s, FIG + "s26_real_matrix.png", top=1.62, band=3.60)
+    d.rows(s, [
+        ("what changed", "Seven columns, not four. Numbers, not HIGH and "
+                         "low \u2014 so nothing jumps out."),
+        ("and a trap", "These are SENSOR outputs. The NOTs are already "
+                       "applied inside them, so a small number does NOT mean "
+                       "the marker is absent."),
+    ], top=5.32, label_w=2.6, bottom=6.40)
+    d.foot(s, "We come back and convert this properly. For now: same job, "
+              "harder table.")
+    d.notes(s,
+           "Same exercise, real data. I put it up right after the toy so "
+           "they feel the difference while the toy is still warm.\n "
+           "Seven columns instead of four. Numbers instead of HIGH and low. "
+           "And I have deliberately not colored it, because on the last "
+           "slide the color did the work for you. Ask them to find the "
+           "pattern now. Nobody can, and that is the honest state of the "
+           "problem.\n "
+           "Then the warning, and it matters later. These are sensor "
+           "outputs, which is what Fig. 2D plots. For the three NOT markers "
+           "the inversion has already happened inside the sensor, so a small "
+           "number here does not mean the marker is missing \u2014 it can "
+           "mean the opposite. Anyone who reads this table as marker levels "
+           "gets three of the five columns backwards.\n "
+           "I am not fixing that now. We come back to it with Fig. 2D and we "
+           "convert it carefully, and when we do, this slide is why it "
+           "matters.")
 
 
 def _define(d):
@@ -568,30 +622,33 @@ def _contract(d):
     s = d.light()
     d.header(s, "segment 2", "build  \u00b7  what the expression promises")
     d.title(s, "A truth table is a contract, and it says nothing about time")
+    d.image(s, FIG + "s26_truth_table.png", 0.48, 2.28, 5.90, 3.99)
     d.rows(s, [
         ("what it fixes", "For every combination of the five markers, what "
-                          "the output must be. Thirty-two rows, one of them "
-                          "ON."),
-        ("when it applies", "Once everything has settled. That is the whole "
+                          "the output must be. Thirty-two rows, one ON."),
+        ("when it applies", "Once everything has settled \u2014 the whole "
                             "promise, and you made it in session 16."),
-        ("what it leaves out", "Everything before that. What the circuit "
-                               "does on the way to the answer is not in the "
-                               "table."),
-    ], top=2.15, label_w=2.9)
-    d.foot(s, "Session 16 built a two-marker version of this classifier and "
-              "found it killed the wrong cell while it was still settling.")
+        ("what it leaves out", "Everything before that. What happens on the "
+                               "way is not in the table."),
+    ], top=2.28, label_w=2.3, left=6.62, bottom=6.40)
+    d.foot(s, "Session 16 built a two-marker version of this and found it "
+              "killed the wrong cell while it was still settling.")
     d.notes(s,
            "They wrote this contract in session 16 and I hold them to it.\n "
-           "Five binary inputs is thirty-two rows and exactly one of them "
-           "says act. That is the specification.\n "
+           "There it is, all of it. Five binary inputs is thirty-two rows, "
+           "and exactly one of them says act. I do not read the rows out; "
+           "the point is the shape. Thirty-two ways for the world to be, one "
+           "of them ours.\n "
+           "Keep that picture, because near the end of the build they test "
+           "all thirty-two of these conditions and three of them come back "
+           "wrong.\n "
            "And it is a statement about the settled state only. Session 16's "
-           "phrase was 'once everything has settled' — I use their words "
-           "because they did the work.\n "
+           "phrase was 'once everything has settled' \u2014 I use their "
+           "words because they did the work.\n "
            "Two things can go wrong and they are different. The settled "
            "state can be wrong, which is a broken contract. Or the settled "
            "state can be right and the way there wrong, which is a hazard. "
            "This circuit has both, and neither is in the paper's headline.")
-
 
 def _gates(d):
     """Boolean -> gates, in a medium that can only subtract.
@@ -998,31 +1055,71 @@ def _thirty_two(d):
 
 
 def _expression(d):
+    """Derived from the matrix, not handed down. Adam, 22 Nov: "this is a
+    conclusion - anyway to get there from the matrix -- any way to show
+    there are multiple paths to get there?"
+
+    He is right that the slide used to open with the answer. The fix routes
+    it through the move the room already made: on the toy panel they found A
+    AND B by asking which markers are HIGH in the target and not elsewhere.
+    This is the same question asked of seven real columns, and the answer
+    has the same shape with three NOTs added because a real panel needs
+    rejecting as well as recognizing.
+
+    "Multiple paths" is already in this deck -- `_question`, `_fig2c`,
+    `_search` and `_answer` walk the 31 subsets and show selectivity rising
+    from one marker to five -- but it arrives AFTER this slide. So this
+    slide now says a subset was chosen and that others exist, and names
+    where we test that, instead of presenting five markers as inevitable.
+    """
     s = d.light()
-    d.header(s, "segment 2", "build  ·  the classifier, as the paper prints it")
-    d.title(s, "The rule, in the authors' own words")
+    d.header(s, "segment 2", "build  \u00b7  from the table to a rule")
+    d.title(s, "The same move you made on the toy panel")
+    d.rows(s, [
+        ("the question", "Which markers are HIGH in HeLa and not in the "
+                         "other six \u2014 and which are LOW in HeLa but "
+                         "present in the lines we keep confusing it with?"),
+    ], top=1.95, label_w=2.6, bottom=2.95)
     d.text(s, "miR-21  AND  miR-17-30a  AND  NOT miR-141  AND  "
               "NOT miR-142(3p)  AND  NOT miR-146a",
-           M, 2.55, 11.4, 0.9, size=26, bold=True, color=TEAL)
+           M, 3.15, 11.4, 0.85, size=26, bold=True, color=TEAL)
+    d.foot(s, "Their expression, printed on p. 1308 and across Fig. 2E "
+              "\u2014 and we just built it.")
     d.rows(s, [
-        ("HeLa-HIGH", "miR-21 and miR-17-30a — present in HeLa, so they must "
-                      "be present for the circuit to fire."),
-        ("HeLa-LOW", "miR-141, miR-142(3p), miR-146a — absent in HeLa, so any "
-                     "one of them present shuts the circuit down."),
-        ("five modules, six markers", "miR-17 and miR-30a share one sensor "
-                                      "module, so five sensor outputs carry "
-                                      "six markers."),
-    ], top=3.70, label_w=3.0)
-    d.sources(s, [(XIE, "p. 1308, printed in the text and across Fig. 2E")])
+        ("two to recognize", "miR-21 and miR-17-30a are high in HeLa, so "
+                             "they must be present for the circuit to fire."),
+        ("three to reject", "miR-141, miR-142(3p) and miR-146a are low in "
+                            "HeLa but high in the lines it would otherwise "
+                            "misclassify. Any one present shuts it down."),
+        ("and it is a choice", "Five candidates in one arrangement. Other "
+                               "subsets separate HeLa too \u2014 we search "
+                               "all 31 later."),
+    ], top=4.20, label_w=2.9, bottom=6.30)
     d.notes(s,
-           "This is printed on page 1308 and reprinted across the top of their "
-           "Fig. 2E. I read it out.\n "
-           "Two HIGH and three NOT. The asymmetry matters: the HIGH markers "
-           "say this might be HeLa, the NOT markers do the rejecting.\n "
-           "Six markers, five sensor modules — miR-17 and miR-30a are read by "
-           "one composite module. If someone asks why the counts differ, that "
-           "is the answer.")
-
+           "I do not hand them this. We build it, and it is the same move "
+           "they already made twenty minutes ago.\n "
+           "On the toy panel the question was: which markers are HIGH in the "
+           "target column and nowhere else. A AND B. Ask the same question "
+           "of the real table and you get the first two terms \u2014 miR-21 "
+           "and miR-17-30a.\n "
+           "Then the half the toy did not have. A real panel also has lines "
+           "that look like HeLa on those two, so you need markers that "
+           "REJECT: things that are quiet in HeLa and loud in the lines you "
+           "keep confusing it with. That is where the three NOTs come from, "
+           "and it is why the circuit is asymmetric \u2014 two to recognize, "
+           "three to reject.\n "
+           "That expression is printed on page 1308 and across the top of "
+           "their Fig. 2E, so once we have built it I show them it is "
+           "theirs too.\n "
+           "Last row is the one I want to plant. Five markers out of twelve "
+           "candidates, in this particular arrangement, is a CHOICE. Other "
+           "subsets separate HeLa as well. We come back and search all "
+           "thirty-one of them, and we ask whether five was the right "
+           "number \u2014 so nobody leaves thinking this expression fell out "
+           "of the biology.\n "
+           "Six markers, five sensor modules \u2014 miR-17 and miR-30a are "
+           "read by one composite module. If someone asks why the counts "
+           "differ, that is the answer.")
 
 def _product(d):
     """PILOT-SPEC §4 item 1, and move 2's teaching point in one slide.
