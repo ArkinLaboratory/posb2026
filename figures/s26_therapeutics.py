@@ -258,7 +258,13 @@ def _cold_start_panel(name, stage):
             o[i] = o[i - 1] + dt * (drive[i - 1] - o[i - 1] / tau)
         return o
     high_arm = accumulate(1.0 / (1.0 + (lac / 0.18) ** 3))
-    not_arm = accumulate(np.full_like(t, 0.010))
+    # The NOT arm leaks -- these sensors are not perfect and the hour says
+    # so -- but at 0.010 drive the leak accumulated to 0.059 and CROSSED the
+    # decayed HIGH arm at 21.7 h, so the arm the slide calls safe ended the
+    # window holding more output than the one with the glitch. Two critics
+    # read the crossing off the render on 23 November. 0.0033 plateaus at
+    # 0.019, clear of the HIGH arm's 0.051 tail for the whole 24 h.
+    not_arm = accumulate(np.full_like(t, 0.0033))
     # 5.4 x 4.9 is the left column of a split derivation slide (theme.py
     # derivation_fig), so every label here is short enough to live in 5.4in
     # at the 20 pt floor.
@@ -271,7 +277,8 @@ def _cold_start_panel(name, stage):
                 color=MUTED, va="center", linespacing=1.3)
     if stage >= 2:
         ax.plot(t, not_arm, lw=3.4, color=AMBER)
-        ax.text(23.4, 0.17, "NOT arm", fontsize=LBL, color=AMBER, ha="right")
+        ax.text(23.4, 0.23, "NOT arm \u2014 leak", fontsize=LBL,
+                color=AMBER, ha="right")
     if stage == 3:
         rise = t <= 1.45
         ax.plot(t[rise], high_arm[rise], lw=3.4, color=TEAL)
@@ -476,7 +483,10 @@ def fig_marker_margins(name="s26_marker_margins"):
     hi, runner, rv, mar = _margin(PRODUCT)
     ax.annotate("", xy=(px + 0.22, hi), xytext=(px + 0.22, rv),
                 arrowprops=dict(arrowstyle="<->", color=TEAL, lw=2.0))
-    ax.text(px + 0.34, (hi + rv) / 2, f"{mar:.2f}x", fontsize=LBL,
+    # 3 dp, not 2: the deck says 1.475x on slides 31, 37, 39, 49 and 50,
+    # and a figure reading 1.48x against that is a count disagreement
+    # (deck-bar F7). Flagged by the visual pass, 23 November.
+    ax.text(px + 0.34, (hi + rv) / 2, f"{mar:.3f}x", fontsize=LBL,
             color=TEAL, va="center")
 
     gap = TERMS[POS][0] - max(TERMS[ln][0] for ln in NEG)
