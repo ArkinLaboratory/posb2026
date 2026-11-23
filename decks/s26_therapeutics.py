@@ -106,11 +106,11 @@ def build():
     _product(d)
     _fig2d(d)
     _to_levels(d)
+    _level_matrix(d)
     _hela_row(d)
     _no_single_marker(d)
-    # step 2 continued -- the cut, and what an error is
+    # step 2 continued -- the cut
     _cut_definition(d)
-    _rates(d)
     # step 3 -- better and worse rules and feature sets
     _question(d)
     _fig2c(d)
@@ -119,28 +119,39 @@ def build():
     # step 4 -- composition is predictable, within limits
     _fig3a(d)
     _measured(d)
-    # step 5 -- deployed into a population
+    # step 5 -- it kills the cells it was built to kill
     _killing_alone(d)
     _mixture_design(d)
     _killing(d)
-    _floor(d)
     # The cross-readout check (Fig. 4A) is CUT here, second on DESIGN.md §8's
     # cut order, to pay for the translation block below. Its lesson -- that a
     # normalization choice inside one panel moves the answer by a factor of
     # two -- is now a line in the output-against-outcome note.
     _output_vs_outcome(d)
-    _ledger(d)
-    _close(d)
-    _principles(d)
-    # The translation arm. It comes AFTER the session's own conclusion, not
-    # interleaved with it: an earlier version had _close stranded between two
-    # translation slides, so the hour's payoff arrived in the middle of
-    # somebody else's story. Dish -> vector -> architecture -> mouse -> clinic.
+    # step 6 -- OUT OF THE DISH. Dish -> vector -> architecture -> mouse ->
+    # clinic. ORDER RULED BY ADAM, 23 NOVEMBER 2026: "show a novel and
+    # creative design that moves into translation and then to discuss
+    # limitations." Translation now comes BEFORE the limitations block, not
+    # after it. The previous order ran design -> our critique -> their results
+    # -> our critique -> translation, which put two verdicts ahead of the
+    # smallest segment in the deck and made the hour read as a case against
+    # the paper. Do not move the limitations block back ahead of this one.
     _delivery(d)
     _architecture_fix(d)
     _mouse_design(d)
     _mouse_survival(d)
     _clinic(d)
+    # step 7 -- and here is what we still cannot say. LAST, and deliberately.
+    # `_rates` travels with this block rather than sitting back in the panel
+    # segment: it defines sensitivity and specificity AS COUNTS OF LINES,
+    # which is the whole setup for `_floor`'s 1/N resolution floor. Separated
+    # by twenty slides the definition was doing no work where it stood and
+    # arrived unavailable where it was needed.
+    _rates(d)
+    _floor(d)
+    _ledger(d)
+    _close(d)
+    _principles(d)
     _reading(d)
     return d
 
@@ -152,8 +163,8 @@ def _opening(d):
            bold=True, color=CYAN)
     d.text(s, "Building a circuit that kills one kind of cell",
            M, 2.72, 8.3, 1.6, size=38, font="head", bold=True, color=WHITE)
-    d.text(s, "Five microRNA sensors, one AND, and why we cannot measure "
-              "how often it gets the answer wrong.",
+    d.text(s, "Five microRNA sensors, one AND, and a cell-fate output \u2014 "
+              "a circuit that reads which cell it is in, and acts.",
            M, 4.42, 8.6, 1.70, size=18, color=MINT, spacing=1.2)
     d.notes(s,
            "Today is a therapy, and the object is a classifier: a circuit that "
@@ -180,14 +191,14 @@ def _problem(d):
         ("4", "Our markers and sensors are ASSUMED to compose "
                "multiplicatively. Do they, and what happens to the "
                "answer when they do not?"),
-        ("5", "Then we put it into a patient, where the error rate is a count "
-              "of cells and not a fraction."),
+        ("5", "Then it leaves the dish \u2014 into an animal, and toward a "
+              "patient. What can a panel of seven lines still not tell us?"),
     ], top=2.05, label_w=0.7)
     d.notes(s,
            "This is the hour. I read the five out and say that one and two are "
            "the design as any of us would write it, three and four are what "
-           "the data say about it, and five is what happens when it meets a "
-           "population.\n "
+           "the data say about it, and five is what happens when it "
+           "leaves the dish.\n "
            "Step 2 says we want no errors. We will not get it, and the "
            "interesting part is not that we fail — it is that with this panel "
            "we cannot even measure how badly.")
@@ -341,11 +352,10 @@ def _screen(d):
     d.header(s, "open", "the table they searched")
     d.title(s, "Twelve candidates from somebody else's atlas")
     d.paper_figure(s, "xie2011_figS3", 2.67, 1.64, 8.00, 4.56,
-                   f"{XIE}, SOM fig. S3",
-                   "One microRNA per panel, across the atlas.",
-                   show_caption=False)
-    d.foot(s, "Red arrow is HeLa. Three of these became the circuit "
-              "\u2014 and miR-93, which separates as well as any, did not.")
+                   f"{XIE}, SOM fig. S3", "")
+    d.foot(s, "One microRNA per panel, across the atlas. Red arrow is "
+              "HeLa. Three of these became the circuit \u2014 and miR-93, "
+              "which separates as well as any, did not.")
     d.notes(s,
            "First thing to say, and it matters because the slide before this "
            "one just made the point: nothing was built here. No transfection, "
@@ -471,8 +481,9 @@ def _retrieval(d):
         ("session 17", "A sensor has a leak, a ceiling and a slope. It never "
                        "reports zero and never reports infinity."),
     ], top=2.05, label_w=2.3)
-    d.foot(s, "Today is session 23's arithmetic with the sign flipped: a rate "
-              "× a population, against a budget of one.")
+    d.foot(s, "Today is session 23's arithmetic with the sign flipped: "
+              "there, the survivors you cannot kill; here, the bystanders "
+              "you must not.")
     d.notes(s,
            "I re-show session 23's numbers rather than ask them to remember "
            "them. The NIH figure is a killing efficiency of 10⁻⁸ and the "
@@ -1262,13 +1273,12 @@ def _expression(d):
     d.header(s, "segment 2", "from the atlas search to a rule")
     d.title(s, "Why the rule needs three NOT terms")
     d.paper_figure(s, "xie2011_fig2b", 0.72, 1.84, 3.42, 2.90,
-                   f"{XIE}, Fig. 2B",
-                   "Cells a two-marker circuit would kill.",
-                   show_caption=False)
+                   f"{XIE}, Fig. 2B", "")
     d.rows(s, [
         ("step 1, done", "The atlas search gave us the candidates whose "
                          "HeLa level sits far out in the tail: miR-21 and "
-                         "miR-17-30a."),
+                         "miR-17-30a. The panel is the cells those two "
+                         "alone would kill."),
         ("what those alone do", "Their model PREDICTS those two alone still "
                                 "fire in a few HEALTHY types — pancreatic "
                                 "islets, podocytes, MCF10A."),
@@ -1475,6 +1485,73 @@ def _to_levels(d):
            "with the convention beside them, so I do not put them up here.")
 
 
+def _level_matrix(d):
+    """The converted table, on screen, before anything is asked of it.
+
+    ADAM'S RULING, 23 NOVEMBER 2026: "we need to properly introduce and
+    explain the table."
+
+    WHY IT EXISTS. `_question` asks the room to choose any subset of the five
+    markers and any cut and work it for three minutes. Before this slide the
+    converted matrix was on NO slide in the deck: `_hela_row` printed one row
+    of it and quoted two loose cells from MCF-7 and T47D, so six of seven rows
+    were absent and nobody could start. Two independent critics reached that
+    on 23 November.
+
+    IT GOES BEFORE `_hela_row`, NOT INSTEAD OF IT. The worked row is still the
+    place the multiplication is done and the one-minus trap is paid off; what
+    changes is that the room can now SEE MCF-7's 0.904 against HeLa's 0.192
+    while that row is being worked, instead of taking the two numbers on
+    faith.
+
+    THE EXPLANATION GOES ABOVE THE PANEL, NOT IN ROWS BELOW IT. Two rows
+    under a 3.60-tall table forced the figure down to 3.60, and at that
+    height `figure_fit` found every vertically adjacent cell clearing by
+    9 px against a 10 px floor and the gutter labels at 18 pt against a
+    20 pt floor -- 35 problems. The table needs its full 4.30. A line above
+    the panel also introduces it rather than trailing it, which is what
+    Adam's ruling asked for.
+    """
+    s = d.light()
+    d.header(s, "segment 2", "the table we are going to search")
+    d.title(s, "The same table, in marker levels")
+    # ONE LINE, AND IT HAS TO STAY ONE LINE. At 11.4 in and 20 pt this box
+    # holds about 100 characters; the first version ran to 158, wrapped, and
+    # the panel below covered the second line. `slide_fit` passed it, because
+    # the BOX fits -- it is the wrapped text inside the box that did not.
+    d.text(s, "Marker levels, 0 to 1. We want HeLa's two HIGH cells large "
+              "and its three NOT cells small.",
+           M, 1.56, 11.4, 0.52, size=20, color=INK, spacing=1.05)
+    d.image_centered(s, FIG + "s26_level_matrix.png", top=2.14, band=4.30)
+    d.foot(s, "A NOT marker earns its place only if the RIVALS carry it: "
+              "DAOY tops miR-146a at 0.661 against HeLa's 0.306, and that "
+              "is what rejects DAOY.")
+    d.notes(s,
+           "This is the table we just converted, all of it, and it is the "
+           "table we work from for the rest of the segment.\n "
+           "What moved: only the bottom three rows. The two HIGH markers "
+           "were already pointing the right way. Undoing the inversion on "
+           "the other three means every cell in here now means the same "
+           "thing \u2014 how much of that marker that line carries, on a "
+           "scale where 1.000 is the most anyone in the panel shows.\n "
+           "Those three 0.000 cells are the ones I warned about earlier. "
+           "They are not missing data and they are not a marker that is "
+           "absent by fiat. Each is the line that happened to be the "
+           "maximum on an inverted sensor, so after conversion it lands at "
+           "the bottom. HEK293 carries the least miR-141 of anyone here.\n "
+           "Now how to read it as the rule. Two HIGH rows at the top: we "
+           "want HeLa's cell big. Three NOT rows underneath: we want HeLa's "
+           "cell small. But notice that is only half the job \u2014 a NOT "
+           "marker only earns its place if the RIVALS carry a lot of it. "
+           "That is what does the rejecting, and it is the thing our "
+           "scoring rule is going to turn out to be bad at.\n "
+           "miR-146a is the clean case and it is worth pointing at. DAOY "
+           "tops that row at 0.661, HeLa is down at 0.306. That one marker "
+           "is why DAOY does not get killed. Hold onto it.\n "
+           "Give them a moment on it. They need it when we start "
+           "scoring marker sets.")
+
+
 def _hela_row(d):
     s = d.light()
     d.header(s, "segment 2", "the positive line, as five numbers")
@@ -1623,7 +1700,8 @@ def _cut_definition(d):
            "that gets killed in the mixture later.\n "
            "So twenty percent is how they report an error. It is not a "
            "measured lethal dose. Those are different quantities and we come "
-           "back to the difference at the end of the hour.\n "
+           "back to the difference when we ask what the output actually "
+           "did.\n "
            "The last row is what they get asked on the problem set. Because "
            "the cut is a fraction of HeLa's own output, HeLa always clears "
            "it. Sensitivity cannot fall. That is a fact about our "
@@ -1914,22 +1992,28 @@ def _fig3a(d):
     """
     s = d.light()
     d.header(s, "segment 4", "what the circuit actually did")
-    d.title(s, "They built the circuit and measured it")
+    d.title(s, "The assembled circuit separates HeLa by five times")
     d.paper_figure(s, "xie2011_fig3a", 0.60, 1.80, 5.65, 3.95,
                    f"{XIE}, Fig. 3A, bottom row",
                    "Complete circuit, output per cell, relative units.",
                    show_caption=True)
     d.rows(s, [
-        ("everything so far", "Our arithmetic on THEIR sensor numbers, "
-                              "predicting 1.475x for HeLa."),
-        ("what this is", "Not sensors — the assembled circuit."),
+        ("what this is", "Not sensors \u2014 the assembled circuit, "
+                         "measured in every line."),
         ("HeLa against the rest", "Nearest is DAOY at 0.202 of HeLa. "
                                   "Everything else at or below 0.09."),
-        ("the margin", "4.95×, against the 1.475× we built from "
-                       "their sensors."),
+        ("the margin", "4.95\u00d7. No marker alone comes close."),
+        ("what we predicted", "1.475\u00d7, from our arithmetic on their "
+                              "sensors \u2014 low by three."),
     ], top=1.95, label_w=2.5, left=6.50, bottom=6.25)
     d.notes(s,
-           "We built this number all hour. Xie measured it.\n "
+           "We built this number all hour. Xie measured it, and it is "
+           "better than ours.\n "
+           "Stop on this one. Five sensors, wired into one decision, and "
+           "the cell type they were aimed at comes out five times above "
+           "the nearest of six others. Nothing on the marker table does "
+           "that on its own. This is the thing the hour was built to "
+           "reach.\n "
            "This is the complete circuit in each of the seven lines, output "
            "normalized to that line's own upper bound \u2014 the same quantity we "
            "computed, measured instead of predicted.\n "
@@ -2187,8 +2271,8 @@ def _floor(d):
              "T47D and SKBR3. We keep it because it is the number their own "
              "reported cut implies on their own predicted table — and "
              "because the conclusion does not care which of the three is "
-             "right. Even the friendliest reading, 0.393, misses the budget "
-             "by eight orders of magnitude.")
+             "right. All three are upper bounds on a rate nobody has "
+             "measured directly.")
 
 
 def _cross_check(d):
@@ -2264,8 +2348,15 @@ def _principles(d):
     leaves the rule implicit in the work, so a student leaves knowing what
     Xie's circuit did and with nothing to apply.
 
-    Five rules, and not one of them is a fact about this circuit. Three are
-    the engineering thesis, two the epistemic one. `_ledger` still closes
+    SIX rules, and not one of them is a fact about this circuit. The first
+    is the achievement stated as a rule and it leads deliberately: Adam's
+    ruling of 23 November 2026 is that "the achievement is the point and
+    should be celebrated throughout", and a transfer list that opened on
+    three design rules and closed on two limits was read, correctly, as a
+    list of things that went wrong. Four are the engineering thesis, two
+    the epistemic one. The cold-start rule no longer carries "and neither
+    was measured" -- the rule is the ratio, and the grievance was riding
+    on it. `_ledger` still closes
     the board-slide loop just before this, because that list is about what
     WE chose today; this one is about what holds next time.
     """
@@ -2273,33 +2364,30 @@ def _principles(d):
     d.header(s, "segment 6", "what transfers")
     d.title(s, "What transfers to the next circuit")
     d.rows(s, [
+        ("a combination can beat every part", "No single marker separates "
+                                              "HeLa from these seven "
+                                              "lines. Five together "
+                                              "separate it by 4.95\u00d7."),
         ("the medium picks the cheap half", "Where parts only subtract, a "
-                                            "wired-OR of vetoes IS an AND of "
-                                            "negated literals. NOT terms "
-                                            "cost sites on one molecule; "
-                                            "plain literals cost an "
-                                            "inversion chain each."),
-        ("a contract says nothing about the way there", "A truth table fixes "
-                                                        "the settled state. "
-                                                        "Which implementation "
-                                                        "you pick decides "
-                                                        "whether there is a "
-                                                        "hazard on the way "
-                                                        "to it."),
+                                            "wired-OR of vetoes IS an AND "
+                                            "of negated literals."),
+        ("a contract says nothing about the way there", "A truth table "
+                                                        "fixes the settled "
+                                                        "state, not "
+                                                        "whether there is "
+                                                        "a hazard on the "
+                                                        "way to it."),
         ("size a cold start before you build it", "glitch / intended  =  "
                                                   "window / lifetime. Both "
-                                                  "hours, so order one \u2014 "
-                                                  "and neither was "
-                                                  "measured."),
-        ("specificity belongs to a panel", "N negative lines cannot resolve "
-                                           "an error rate finer than 1/N. "
-                                           "Zero errors is not a rate of "
-                                           "zero."),
+                                                  "hours, so order one."),
+        ("specificity belongs to a panel", "N negative lines cannot "
+                                           "resolve an error rate finer "
+                                           "than 1/N."),
         ("output is not outcome", "A reporter tells you what was made. It "
                                   "does not tell you what died."),
     ], top=1.95, label_w=3.6, bottom=6.60)
     d.notes(s,
-           "Five rules, and none of them is about Xie's circuit. This is "
+           "Six rules, and none of them is about Xie's circuit. This is "
            "what I want them to leave with.\n "
            "First one is the whole synthesis argument in a line. When your "
            "parts only subtract, vetoes are nearly free \u2014 more sites "
@@ -2318,8 +2406,9 @@ def _principles(d):
            "lines cannot resolve a rate finer than one in six \u2014 which "
            "is why zero errors is not a rate of zero. And a reporter "
            "readout is not a killing rate.\n "
-           "Those last two are why a circuit three times more selective than "
-           "ours still misses the budget by eight orders of magnitude.")
+           "Those last two are why a circuit three times more selective "
+           "than ours lands in the same place: what bounds the rate is "
+           "the size of the panel, not the quality of the device.")
 
 
 def _delivery(d):
@@ -2586,7 +2675,7 @@ def _ledger(d):
         ("what the output does", "The output budget was met. The killing "
                                  "budget was missed by 2.5\u00d7."),
         ("the delivered dose", "Multiplies whatever rate we could not "
-                               "bound. 10\u2079 turns 0.393 into 3.9 \u00d7 10\u2078."),
+                               "bound \u2014 and we could not bound it."),
     ], top=2.00, label_w=3.0)
     d.foot(s, "Not ours: the marker levels in each cell type, and the seven "
               "lines anyone has measured. The promoter IS ours \u2014 Xie says it "
@@ -2615,8 +2704,8 @@ def _ledger(d):
 
 def _close(d):
     s = d.light()
-    d.header(s, "segment 6", "the arithmetic we came for")
-    d.title(s, "A rate times a population, against a budget of one")
+    d.header(s, "segment 7", "what we still cannot say")
+    d.title(s, "Six lines bound the rate, not the circuit")
     d.rows(s, [
         ("the substitution", "We bounded a per-LINE rate. We need a "
                              "per-CELL one. Putting one in place of the "
@@ -2626,49 +2715,62 @@ def _close(d):
                                    "in six lines, or none — the panel cannot "
                                    "resolve which."),
         ("the bound either way", "φ ≤ 0.393 if DAOY is clean, "
-                                 "φ ≤ 0.582 if it is not — an UPPER "
-                                 "bound either way, and no lower bound at "
-                                 "all. On 10⁹ cells: up to 3.9–5.8 × "
-                                 "10⁸ killed that we meant to spare."),
-        ("the budget", "One."),
-        ("a better circuit?", "4.95× instead of 1.475× lands in the same "
-                              "place. SIX LINES bound the rate, not the "
-                              "circuit."),
+                                 "φ ≤ 0.582 if it is not — an "
+                                 "UPPER bound either way, and no lower "
+                                 "bound at all."),
+        ("a better circuit?", "4.95\u00d7 instead of 1.475\u00d7 lands in the same "
+                              "place. What bounds us is the panel, not the "
+                              "device."),
+        ("what would settle it", "Not a bigger panel — resolving one in a "
+                                 "million needs a million negative lines. It "
+                                 "takes the other kind of evidence, which is "
+                                 "where the mouse came in."),
     ], top=2.05, label_w=2.7)
-    d.foot(s, "Session 23 met this budget and lost it in two days. This "
-              "circuit misses it by eight orders of magnitude on day one.")
+    # THE DOSE PROJECTION IS CUT, ADAM'S RULING 23 NOVEMBER 2026: "I agree to
+    # cut the projection -- do not overextend our critique." What stood here
+    # multiplied our bound by 10^9 to produce 3.9-5.8 x 10^8 unintended
+    # deaths, and closed on "misses it by eight orders of magnitude on day
+    # one". Xie never claimed a false-positive rate: we constructed the claim,
+    # bounded it, and then priced it clinically. The arithmetic was right and
+    # the target was ours. The bound stays, because the 1/N argument is real
+    # and it is the best thing in the hour; the verdict goes.
+    d.foot(s, "The circuit does what it was built to do. What no panel of "
+              "seven lines can tell us is how often it does it to the "
+              "wrong cell.")
     d.notes(s,
 
-           "The substitution in the first row is the one everything rests on "
-           "and nobody announces. We counted CELL LINES. We then treat that "
-           "as a per-CELL probability and multiply it by a dose. Those are "
-           "different objects, and the step from one to the other is the "
-           "design.\n "
+           "This is the last thing I want to leave you with, and it is "
+           "about what we can and cannot claim, not about whether the "
+           "circuit is any good. It is good. It does what it was built to "
+           "do, in a dish and in an animal.\n "
+           "The substitution in the first row is the one everything rests "
+           "on and nobody announces. We counted CELL LINES. A rate per "
+           "line and a rate per cell are different objects, and stepping "
+           "from one to the other is a modeling decision, not arithmetic. "
+           "I want them to see the step, because they will make it "
+           "themselves in the project.\n "
            "On the measured panel DAOY lands on Xie's cut, so the count is "
-           "one false positive or none and nothing in the figure says which. "
-           "Six lines bound the per-LINE rate at 0.393 if none, 0.582 if "
-           "one.\n "
-           "Then the substitution, and I do it out loud rather than quietly. "
-           "Phi is a probability about a cell LINE. To multiply it by a dose "
-           "I have to read it as a probability about a CELL, and nothing "
-           "measured here licenses that. Six lines is the sample; a cell is "
-           "not a line. I am making the leap because it is the only way to "
-           "get a number, and the number is what the design has to answer "
-           "to.\n "
-           "Made, it gives between three hundred and ninety million and five "
-           "hundred and eighty million cells against a dose of a billion. "
-           "And say what that figure is: not a count of bodies, but the most "
-           "we cannot rule out. Budget: one.\n "
-           "What did NOT rescue us: the measured circuit is three times "
-           "more selective than our model said, and the budget still fails by "
-           "eight orders of magnitude. The gap between a good circuit and a "
-           "usable one is not a factor of three.\n "
-           "Same arithmetic as session 23, different failure. There the "
-           "device met its budget — a quarter of a survivor against one — "
-           "and lost it to growth inside two days. Here the device must act "
-           "on HeLa and not on anything else, and it misses the same budget "
-           "of one by eight orders of magnitude before anything has had time "
-           "to evolve.")
+           "one false positive or none and nothing in the figure says "
+           "which. Six lines bound the per-LINE rate at 0.393 if none, "
+           "0.582 if one. Both of those are UPPER bounds. We have no lower "
+           "bound at all \u2014 the rate could be zero. That is worth saying "
+           "plainly, because a bound is not an estimate, and I do not want "
+           "anyone leaving here thinking we measured a failure rate.\n "
+           "Then the row that matters most. A better circuit does not fix "
+           "this. The measured circuit is three times more selective than "
+           "our model said, and it lands in exactly the same place, "
+           "because what is doing the bounding is the SIZE OF THE PANEL "
+           "and not the quality of the device. Six lines is six lines.\n "
+           "So what would settle it? Not a bigger panel \u2014 resolving one "
+           "in a million would take a million negative lines, and nobody "
+           "is going to culture those. It takes a different kind of "
+           "evidence, and that is what the animal work and the trial "
+           "data are for. That is why the move out of the dish is not an "
+           "afterthought here. It is the only instrument that can see "
+           "what the panel cannot.\n "
+           "Leave it there. The design is a real achievement and the open "
+           "question is a real question, and the two sit together "
+           "comfortably.")
 
 
 def _reading(d):

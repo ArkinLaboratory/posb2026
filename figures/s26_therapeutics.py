@@ -198,7 +198,7 @@ def fig_marker_pattern(name="s26_marker_pattern"):
           [0, 0, 1, 1],
           [0, 0, 0, 1],
           [0, 1, 0, 0]]
-    fig, ax = plt.subplots(figsize=(10.2, 3.90))
+    fig, ax = plt.subplots(figsize=(10.2, 3.60))
     fig.subplots_adjust(left=0.10, right=0.97, top=0.80, bottom=0.08)
     for i, r in enumerate(rows):
         for j in range(len(cols)):
@@ -937,6 +937,96 @@ def fig_real_matrix(name="s26_real_matrix"):
     return _save(fig, name, LBL)
 
 
+def fig_level_matrix(name="s26_level_matrix"):
+    """The converted matrix -- MARKER LEVELS, the table the room actually
+    searches. Adam's ruling, 23 November 2026: the table has to be properly
+    introduced and explained.
+
+    THIS IS THE FIGURE THE EXERCISE NEEDS. `_exercise` asks the room to choose
+    any subset of the five markers and any cut, and before this figure existed
+    the converted matrix appeared on NO slide -- one row of it (HeLa's) and two
+    loose cells were quoted, so six of seven rows were absent and nobody could
+    start. Two independent critics reached that on 23 November.
+
+    ORIENTATION IS DELIBERATELY IDENTICAL TO `fig_real_matrix`: markers down
+    the side, cell lines across the top, HeLa's column shaded. Do NOT transpose
+    it to put lines in rows. The slide's whole claim is "this is that same
+    table, converted", and the comparison only reads if the geometry is held
+    fixed. A student multiplies DOWN a column, which is no harder than along a
+    row.
+
+    IT IS COLOR-CODED, AND `fig_real_matrix` DELIBERATELY IS NOT. That contrast
+    is the point and is not an inconsistency to repair: the sensor table is bare
+    numbers because nothing should jump out of it, and this one is shaded
+    because by now the conversion has been done and the table has become a
+    working surface. Shading is keyed to the LEVEL only -- it reveals who
+    carries what, and gives away nothing about whether adding a marker always
+    helps, which is what the exercise asks.
+
+    Row labels carry the sense and what the classifier WANTS of HeLa, because
+    that is the one thing the conversion encoded and the one thing a reader
+    cannot recover from the numbers: for the two HIGH markers HeLa's cell
+    should be large, for the three NOT markers it should be small AND the
+    rivals' large. miR-146a is the clean case -- DAOY tops that column at
+    0.661, which is why that marker vetoes DAOY.
+
+    Every value is `LEVELS`, i.e. `marker_levels_from_sensor_outputs` over the
+    column-normalized `MATRIX` -- the same library call PS9 imports. Nothing
+    here is measured or fitted by us; the conversion is arithmetic on
+    NUMBERS.md 2.2.
+    """
+    use()
+    # HEIGHT = THE DECK BAND THAT HOLDS IT (module docstring). Placed at
+    # band=4.30 by `_level_matrix`, which needs the bottom of the slide for
+    # the two rows that explain the table. Changing one without the other
+    # silently breaks the type floor.
+    fig, ax = plt.subplots(figsize=(10.2, 4.30))
+    fig.subplots_adjust(left=0.300, right=0.99, top=0.84, bottom=0.14)
+    nM, nL = len(MARKERS), len(LINES)
+    # SENSE GROUPS THE ROWS, AND THE GROUP LABEL LIVES IN A ROTATED GUTTER.
+    # The first draft put "want HIGH"/"want LOW" beside each marker name and
+    # figure_fit returned 222 collisions: the gutter was half an inch wide and
+    # the tags ran straight into the first column. Rotated group labels cost no
+    # horizontal room, and grouping teaches the asymmetry the per-row tag only
+    # asserted. MARKERS is already ordered HIGH, HIGH, NOT, NOT, NOT, so rows
+    # fall out in that order with no reordering.
+    nHI = sum(1 for m in MARKERS if SENSE[m] == "high")
+    for i, m in enumerate(MARKERS):
+        y = nM - 1 - i
+        ax.text(-0.12, y + 0.5, SHORT[m], fontsize=LBL, color=INK,
+                ha="right", va="center")
+        for j, ln in enumerate(LINES):
+            v = LEVELS[ln][m]
+            ax.add_patch(plt.Rectangle((j + 0.04, y + 0.06), 0.92, 0.88, lw=0,
+                                       facecolor=TEAL, alpha=0.04 + 0.26 * v))
+            ax.text(j + 0.5, y + 0.5, f"{v:.3f}", fontsize=LBL, color=INK,
+                    ha="center", va="center")
+    ax.plot([-1.34, nL], [nM - nHI, nM - nHI], lw=1.1, color=MUTED,
+            clip_on=False)
+    ax.text(-1.50, nM - nHI / 2.0, "HIGH", fontsize=LBL, color=TEAL,
+            ha="center", va="center", rotation=90)
+    ax.text(-1.50, (nM - nHI) / 2.0, "NOT", fontsize=LBL, color=AMBER,
+            ha="center", va="center", rotation=90)
+    for j, ln in enumerate(LINES):
+        if ln == POS:
+            ax.add_patch(plt.Rectangle((j, -0.02), 1, nM + 0.04, lw=2.2,
+                                       edgecolor=TEAL, facecolor="none"))
+        ax.text(j + 0.5, nM + 0.14, ln, fontsize=LBL,
+                color=INK if ln == POS else MUTED, ha="center", va="bottom",
+                rotation=45)
+    # NO LEGEND LINE INSIDE THE FIGURE. `_level_matrix` carries the sentence
+    # above the panel, where it introduces the table instead of trailing it,
+    # and a second copy under the rows cost the vertical room the cell gaps
+    # need to clear the 10 px floor.
+    ax.set_xlim(-0.02, nL + 0.02)
+    ax.set_ylim(-0.30, nM + 1.45)
+    ax.axis("off")
+    print(f"  .. {name}: {nM} markers x {nL} lines, MARKER LEVELS; "
+          f"{POS} {PRODUCT[POS]:.4f} vs best rival "
+          f"{max(PRODUCT[l] for l in LINES if l != POS):.4f}")
+    return _save(fig, name, LBL)
+
+
 def fig_truth_table(name="s26_truth_table"):
     """All thirty-two rows of the contract, with the one ON row lit.
 
@@ -986,7 +1076,8 @@ def fig_truth_table(name="s26_truth_table"):
     return _save(fig, name, LBL)
 
 
-FIGURES = [fig_mirna_silencing, fig_marker_pattern, fig_real_matrix, fig_truth_table,
+FIGURES = [fig_mirna_silencing, fig_marker_pattern, fig_real_matrix, fig_level_matrix,
+           fig_truth_table,
            fig_error_costs,
            fig_cold_start_1, fig_cold_start_2, fig_cold_start_3,
            fig_cold_start_4,
