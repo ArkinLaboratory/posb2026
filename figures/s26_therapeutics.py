@@ -841,7 +841,7 @@ def fig_mirna_silencing(name="s26_mirna_silencing"):
     gx = np.linspace(0.72, 1.38, 100)
     ax.plot(gx, 1.62 + 0.07 * np.sin((gx - 0.72) * 22), lw=2.6, color=TEAL)
     ax.text(1.05, 2.26, "RISC", fontsize=LBL, color=TEAL, ha="center")
-    ax.text(1.18, 0.90, "a 22-base guide", fontsize=LBL, color=MUTED,
+    ax.text(1.34, 0.90, "a 22-base guide", fontsize=LBL, color=MUTED,
             ha="center", va="top")
     # -- zone B: the message it finds ---------------------------------------
     ax.add_patch(plt.Rectangle((2.35, 1.42), 2.55, 0.42, lw=0,
@@ -867,8 +867,8 @@ def fig_mirna_silencing(name="s26_mirna_silencing"):
         ax.annotate("", xy=(8.70, y), xytext=(7.80, y),
                     arrowprops=dict(arrowstyle="->", lw=2.2, color=RED))
         ax.text(8.85, y, lab, fontsize=LBL, color=RED, va="center")
-    ax.text(8.85, 0.90, "either way: LESS protein", fontsize=LBL, color=RED,
-            va="top")
+    ax.text(8.85, 0.90, "either way:\nLESS protein", fontsize=LBL, color=RED,
+            va="top", linespacing=1.25)
     ax.set_xlim(0.05, 12.85)
     ax.set_ylim(0.3, 2.65)
     ax.axis("off")
