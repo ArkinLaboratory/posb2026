@@ -1,10 +1,10 @@
 {
   "artifact": "s26_marker_pattern.png",
-  "artifact_sha256": "5eeef00e45a5f6484ae689a464bc7c81d5e2fa0a8bc10e4c20c602680df8bdeb",
-  "artifact_content": "4e33c510ad33144ecd4fb7654b4f455aa7a9f6db9bb974f9240f06a39983cb7d",
-  "artifact_bytes": 41862,
+  "artifact_sha256": "fe9748d4f32ba92c3c6a0b7c25edd1f30749671c611479e131455fb339344210",
+  "artifact_content": "7b5c8118d2c4104c40ee17891b6291a3e996c9cbca7e79cb05f723525b232897",
+  "artifact_bytes": 41246,
   "deps": {
-    "figures/s26_therapeutics.py": "760e62d58b1537a3dfb977ce457cbb363c7098bd1f75a6335599cb4b19eb10df",
+    "figures/s26_therapeutics.py": "9d14816ec398e2ab7679af389cea27bf011d567e5f6ed46a1faaa84f1b11e8a4",
     "figures/style.py": "15402f3871795dbb67af1ef0d87e229426415a0bdf055aac99293d7a1c2ea651"
   },
   "generator": "figures.s26_therapeutics.fig_marker_pattern"

@@ -1,10 +1,10 @@
 {
   "artifact": "s26_mirna_silencing.png",
-  "artifact_sha256": "1e70bed33f81d9662676659fb1d24d0b5c5a42932b3f5a5bb5b563af968f1672",
-  "artifact_content": "58b71ac2a7b0fe3d8cc748f1213675d3ac8966cccef87d1c708ab6c272d5a58c",
-  "artifact_bytes": 82837,
+  "artifact_sha256": "27077923d732dc6dbb8faa8336104a7ce922dfb0b41e46cd84652afe10300f00",
+  "artifact_content": "9b8c3bcd85661a791af10e62eebc3a2dea8132a9d65aa329efc202409dfc29e2",
+  "artifact_bytes": 84329,
   "deps": {
-    "figures/s26_therapeutics.py": "760e62d58b1537a3dfb977ce457cbb363c7098bd1f75a6335599cb4b19eb10df",
+    "figures/s26_therapeutics.py": "9d14816ec398e2ab7679af389cea27bf011d567e5f6ed46a1faaa84f1b11e8a4",
     "figures/style.py": "15402f3871795dbb67af1ef0d87e229426415a0bdf055aac99293d7a1c2ea651"
   },
   "generator": "figures.s26_therapeutics.fig_mirna_silencing"

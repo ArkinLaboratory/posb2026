@@ -1,10 +1,10 @@
 {
   "artifact": "s26_cold_start_2.png",
-  "artifact_sha256": "574758d44614279b244026bc62807af8e548aca468d07237db932cd7d31d7dd6",
-  "artifact_content": "60ce9fd12fc5f4e1665d311aa44c5eada2d1d371efb47b3fa9b0a65db02bc382",
-  "artifact_bytes": 47566,
+  "artifact_sha256": "7882f95e60cf8569c2380f70cc48f410b5835349eb0435d596516f305f29ba60",
+  "artifact_content": "b67be4ad40dcf89f95fd6e02773252db6539b0bc96f5116c8f327fd784056244",
+  "artifact_bytes": 48662,
   "deps": {
-    "figures/s26_therapeutics.py": "760e62d58b1537a3dfb977ce457cbb363c7098bd1f75a6335599cb4b19eb10df",
+    "figures/s26_therapeutics.py": "9d14816ec398e2ab7679af389cea27bf011d567e5f6ed46a1faaa84f1b11e8a4",
     "figures/style.py": "15402f3871795dbb67af1ef0d87e229426415a0bdf055aac99293d7a1c2ea651"
   },
   "generator": "figures.s26_therapeutics.fig_cold_start_2"

@@ -1,10 +1,10 @@
 {
   "artifact": "s26_grid_and_subset.png",
-  "artifact_sha256": "5d4b1515cbb1f125614f28b9e3db79aa3f1b447177a4b1bc1a0f0c10e9602550",
-  "artifact_content": "4468cd7d437369a1e1cbd9581074386b7b5c4afdd050d494e00ada98d360fbf4",
-  "artifact_bytes": 71945,
+  "artifact_sha256": "bad6d7cde96481bc2023a34a79036e717e83b25ef3c416c8e1b9e95cc1708be9",
+  "artifact_content": "83f06f2271c432e7b85802b13bfbbe1034e93883115d34dc2a83026e3ca2e454",
+  "artifact_bytes": 85074,
   "deps": {
-    "figures/s26_therapeutics.py": "760e62d58b1537a3dfb977ce457cbb363c7098bd1f75a6335599cb4b19eb10df",
+    "figures/s26_therapeutics.py": "9d14816ec398e2ab7679af389cea27bf011d567e5f6ed46a1faaa84f1b11e8a4",
     "figures/style.py": "15402f3871795dbb67af1ef0d87e229426415a0bdf055aac99293d7a1c2ea651"
   },
   "generator": "figures.s26_therapeutics.fig_grid_and_subset"
