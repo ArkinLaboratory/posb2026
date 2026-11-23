@@ -1,6 +1,6 @@
 <!--
 title: Session 26 — Therapeutic circuits
-subtitle: A home guide, worked after class. Item 1 is four measurements of how sensors combine, which disagree, and the experiment that would settle them; item 2 is why their Fig. 2C carries two series and what each one commits you to; item 3 is what happens when you remove one marker at a time; item 4 is one panel read two ways, a factor of two apart. Answers come on a separate sheet.
+subtitle: A home guide, worked after class. Item 1 is three composition rules that disagree and the experiment that would settle them; item 2 is why their Fig. 2C carries two series and what each one commits you to; item 3 is what happens when you remove one marker at a time; item 4 is one panel read two ways, a factor of two apart. Answers come on a separate sheet.
 session: 26
 -->
 
@@ -29,15 +29,14 @@ turns out to decide how their effects combine, and that is item 1.
 
 ---
 
-## 1. Four measurements of how sensors combine, and they disagree
+## 1. Three rules for combining sensors, and they disagree
 
 Three target sets sit in one 3′ UTR. Each one, on its own, leaves a residual
 output level: call them $r_1$, $r_2$, $r_3$, where $r = 1$ is no repression
 and $r = 0.1$ means ninety percent knocked down. The question is what the
 three leave *together*.
 
-Three answers are on the table for that arrangement, and all three come
-from measurements. A fourth, for the other arrangement, is below them.
+Three answers are on the table, and all three come from measurements.
 
 **Multiplicative.** The sites act independently, so the residuals multiply.
 This is the rule the session used and the one your problem set uses.
@@ -55,18 +54,9 @@ of all three HeLa-low sensors is generally stronger than a simple prediction
 according to individually measured miRNA activities." Their "simple
 prediction" is the product.
 
-**Additive — and this one is the other arrangement.** The three rules above
-are all about target sites sharing a single transcript. The two HeLa-high
-markers do not share one: each acts through its own repressor on its own
-transcript. Measuring those, Xie report something different again — "in
-all-high circuits, the performance seems to reflect an additive function of
-the individual sensor responses" — and the response function they write adds
-the two HeLa-high terms rather than multiplying them. The model the session
-built multiplied all five anyway, which is one of the two reasons it named
-the wrong lines.
 
-**(a)** Write each of the first three predictions for the combined residual,
-in symbols, in terms of $r_1$, $r_2$ and $r_3$. For the antagonistic one, say
+**(a)** Write each of the three predictions for the combined residual, in
+symbols, in terms of $r_1$, $r_2$ and $r_3$. For the antagonistic one, say
 what it reduces to when one site is much stronger than the other two, and when
 all three are about equal.
 
@@ -91,13 +81,6 @@ cancel in that ratio, and say which kind of line — one whose three HeLa-low
 terms are all middling, or one with a single dominant term — is moved more by
 switching from the product to the antagonistic rule.
 
-**(e)** The four answers above are not four answers to one question. Three of
-them are about sites sharing one transcript; the fourth is about modules on
-separate ones. Say what sharing a transcript gives the sites that modules on
-separate transcripts do not share, and why that is the thing that could make
-residuals fail to multiply. Then say which of the two arrangements you would
-expect to be more predictable from its parts measured alone — and why that is
-awkward news for a classifier that needs both kinds at once.
 
 ---
 
@@ -107,7 +90,7 @@ Open Fig. 2C. Selectivity is plotted against the number of markers, one to
 six, as two series: a **minimal** ratio and an **average** ratio. The minimal
 series is the positive line's output over its *closest* negative; the average
 series is the positive line over the *mean* of the negatives. The minimal
-series rises throughout. The average series rises, dips at three markers, and
+series rises to five markers and then flattens. The average series rises, dips at three markers, and
 recovers.
 
 **(a)** Explain how adding one marker can raise the average ratio and lower
@@ -134,13 +117,13 @@ it.
 ## 3. Remove one marker at a time
 
 Here is the five-marker design with each marker removed in turn, computed on
-the digitized Fig. 2D matrix for the seven lines in the panel. The **argmax**
-column is the line the classifier calls positive; the **margin** is that
-line's output over the runner-up's.
+the converted marker-level matrix shown in class, with the three NOT markers
+entering as 1 − level. The **argmax** column is the line the classifier calls
+positive; the **margin** is that line's output over the runner-up's.
 
 | configuration | argmax | runner-up | margin |
 |---|---|---|---|
-| all five | HeLa | T47D | 1.475× |
+| all five | HeLa | T47D | — |
 | drop miR-21 | **T47D** | HeLa | 1.128× |
 | drop miR-17-30a | HeLa | T47D | 1.419× |
 | drop miR-141 | HeLa | MCF-7 | 1.221× |
@@ -160,8 +143,8 @@ than a row with a small margin.
 miR-142(3p) and miR-146a. Give two reasons that conclusion is not supported by
 this table. One of them should be about what the seven lines are.
 
-**(d)** A margin is a statement about two lines *in this panel*. Suppose you
-improved it from 1.2× to 1.7× by dropping a marker. Name two things that could
+**(d)** A margin is a statement about two lines *in this panel*. Suppose some
+removal improved a margin from 1.2× to 1.7×. Name two things that could
 be true of the tissue a patient actually has which would make that improvement
 worthless, and say which of the two this panel could in principle have caught
 and which it could not.
