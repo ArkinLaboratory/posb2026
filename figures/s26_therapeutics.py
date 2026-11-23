@@ -229,39 +229,29 @@ def fig_marker_pattern(name="s26_marker_pattern"):
     return _save(fig, name, LBL)
 
 
-def fig_cold_start(name="s26_cold_start"):
-    """Why one realization of the same literal glitches and the other cannot.
+def _cold_start_panel(name, stage):
+    """One frame of the cold-start build. Adam, 22 November: "it is hard to
+    go from slide 18 to 19. We do not work out where those curves come from.
+    WE need to be explicit about it. Take them through it step by step."
 
-    THE SESSION'S CENTRAL ENGINEERING POINT. Session 16 already gave the room
-    the rule in their own words -- "an absent activator holds a gene off, an
-    absent repressor lets it fire" -- and this is that rule costing a life.
+    So the picture is built in four frames alongside the algebra rather than
+    arriving whole:
 
-    The logic is identical in both curves: in a cell the circuit must SPARE,
-    the output literal evaluates to 0. What differs is which agent enforces
-    the 0. Xie's output sits under CAGop and is held down by LacI, so the 0
-    has to be MANUFACTURED out of a protein that does not exist when the
-    plasmid lands -- a static-0 hazard, and the one hazard class a two-level
-    circuit cannot be talked out of. Put the same literal under a promoter
-    that needs an activator and the 0 is free: nothing arrives, nothing
-    fires.
+      1  axes and the starting state -- both arms at zero output
+      2  the NOT arm: the repressor IS the input, already present
+      3  the HIGH arm while LacI is still being made: CAGop runs
+      4  LacI arrives, the promoter shuts, and the spike decays
 
-    TWO EARLIER DRAFTS OF THIS FIGURE WERE WRONG, both in the same way --
-    they plotted promoter activity, which tracks its inputs instantly. Dying
-    needs protein, so the quantity that matters is the INTEGRAL: output
-    accumulates with a lifetime, and the hazard is the area under the spike,
-    not its height. Plotting activity also made the two curves end at the
-    same value, which is why the labels could not be placed.
-
-    THE FIGURE POSES THE QUESTION RATHER THAN ANSWERING IT. Where the lethal
-    dose sits against that peak is exactly what nobody has measured -- Xie
-    never looks at the transient, and ten prior-year decks never open this
-    circuit at all -- so the threshold is drawn dashed and labeled as the
-    open question. SKETCH, not data, said on the figure.
+    The model is unchanged from the single-panel version and so are its
+    caveats: first-order LacI accumulation, a Hill response at CAGop, and
+    output protein that ACCUMULATES -- killing needs protein, so the hazard
+    is the area under the spike, not its height. SKETCH, said on the figure;
+    where the lethal dose sits against that peak is what nobody measured.
     """
     use()
     t = np.linspace(0, 24, 1200)
     dt = t[1] - t[0]
-    lac = 1 - np.exp(-t / 3.0)                      # LacI, hours to build
+    lac = 1 - np.exp(-t / 3.0)
     def accumulate(drive, tau=6.0):
         o = np.zeros_like(t)
         for i in range(1, len(t)):
@@ -269,32 +259,64 @@ def fig_cold_start(name="s26_cold_start"):
         return o
     high_arm = accumulate(1.0 / (1.0 + (lac / 0.18) ** 3))
     not_arm = accumulate(np.full_like(t, 0.010))
-    fig, ax = plt.subplots(figsize=(10.2, 3.70))
-    fig.subplots_adjust(left=0.11, right=0.97, top=0.88, bottom=0.20)
+    # 5.4 x 4.9 is the left column of a split derivation slide (theme.py
+    # derivation_fig), so every label here is short enough to live in 5.4in
+    # at the 20 pt floor.
+    fig, ax = plt.subplots(figsize=(5.4, 4.9))
+    fig.subplots_adjust(left=0.14, right=0.97, top=0.88, bottom=0.14)
     ax.axhline(0.45, lw=2.0, color=RED, ls=(0, (5, 4)))
-    ax.text(23.6, 0.49, "dose that kills \u2014 never measured", fontsize=LBL,
-            color=RED, ha="right")
-    ax.plot(t, high_arm, lw=3.4, color=TEAL)
-    ax.plot(t, not_arm, lw=3.4, color=AMBER)
-    ax.text(3.6, 0.67, "the HIGH arm",
-            fontsize=LBL, color=TEAL)
-    ax.text(23.6, 0.19, "the NOT arm",
-            fontsize=LBL, color=AMBER, ha="right")
+    ax.text(23.4, 0.48, "lethal dose?", fontsize=LBL, color=RED, ha="right")
+    if stage == 1:
+        ax.text(1.2, 0.26, "both arms\nstart at zero", fontsize=LBL,
+                color=MUTED, va="center", linespacing=1.3)
+    if stage >= 2:
+        ax.plot(t, not_arm, lw=3.4, color=AMBER)
+        ax.text(23.4, 0.17, "NOT arm", fontsize=LBL, color=AMBER, ha="right")
+    if stage == 3:
+        rise = t <= 1.45
+        ax.plot(t[rise], high_arm[rise], lw=3.4, color=TEAL)
+        ax.text(2.6, 0.47, "no LacI yet", fontsize=LBL, color=TEAL)
+    if stage >= 4:
+        ax.plot(t, high_arm, lw=3.4, color=TEAL)
+        ax.text(3.4, 0.66, "HIGH arm", fontsize=LBL, color=TEAL)
     ax.set_xlim(0, 24)
     ax.set_ylim(-0.03, 0.80)
-    ax.set_xlabel("hours since the circuit arrived", fontsize=LBL)
+    ax.set_xlabel("hours since it arrived", fontsize=LBL)
     ax.set_ylabel("killer protein", fontsize=LBL)
-    ax.set_xticks([0, 6, 12, 18, 24])
+    ax.set_xticks([0, 12, 24])
     ax.set_yticks([])
     ax.tick_params(labelsize=LBL)
-    ax.set_title("a cell the circuit must SPARE   \u2014   SKETCH, not data",
-                 fontsize=LBL, color=INK, loc="left", pad=8)
-    pk = high_arm.max()
-    over = t[high_arm > 0.45]
-    print(f"  .. {name}: HIGH arm peaks at {pk:.2f} ({t[high_arm.argmax()]:.1f} h), "
-          f"over the line for {over[-1] - over[0]:.1f} h; NOT arm tops out at "
-          f"{not_arm.max():.3f} ({pk / not_arm.max():.0f}x lower)")
+    ax.set_title("a cell to SPARE  \u2014  sketch", fontsize=LBL, color=INK,
+                 loc="left", pad=6)
+    if stage >= 4:
+        over = t[high_arm > 0.45]
+        print(f"  .. {name}: peak {high_arm.max():.2f} at "
+              f"{t[high_arm.argmax()]:.1f} h, over the line "
+              f"{over[-1]-over[0]:.1f} h; NOT arm tops {not_arm.max():.3f}")
+    else:
+        print(f"  .. {name}: build frame {stage} of 4")
     return _save(fig, name, LBL)
+
+
+def fig_cold_start_1(name="s26_cold_start_1"):
+    """Frame 1: the starting state."""
+    return _cold_start_panel(name, 1)
+
+
+def fig_cold_start_2(name="s26_cold_start_2"):
+    """Frame 2: the NOT arm, whose repressor is the input itself."""
+    return _cold_start_panel(name, 2)
+
+
+def fig_cold_start_3(name="s26_cold_start_3"):
+    """Frame 3: the HIGH arm while LacI is still being built."""
+    return _cold_start_panel(name, 3)
+
+
+def fig_cold_start_4(name="s26_cold_start_4"):
+    """Frame 4: LacI arrives and the spike decays."""
+    return _cold_start_panel(name, 4)
+
 
 
 def fig_threshold_staircase(name="s26_threshold_staircase"):
@@ -417,23 +439,35 @@ def fig_marker_margins(name="s26_marker_margins"):
     """
     use()
     fig, ax = plt.subplots(figsize=(10.2, 4.30))
-    fig.subplots_adjust(left=0.145, right=0.97, top=0.97, bottom=0.16)
+    fig.subplots_adjust(left=0.175, right=0.97, top=0.90, bottom=0.17)
     xs = np.arange(len(MARKERS) + 1, dtype=float)
     xs[-1] += 0.40                       # the product sits apart, it is not a marker
 
+    # ADAM, 22 NOVEMBER: "Slide 37 seems to imply that 21 is sufficient for
+    # identifying HeLa and is unclearly labeled." It did, and the cause was
+    # here: the red bar marked the best competitor ONLY where that competitor
+    # BEAT HeLa. On miR-21 HeLa is (barely) top, so no bar was drawn and HeLa
+    # sat alone at the ceiling -- which reads as "this marker separates".
+    # The best competitor is now drawn in EVERY column, so miR-21 shows what
+    # it is: a tie, with HeLa ahead by less than its own error bar.
     for j, m in enumerate(MARKERS):
         col = [TERMS[ln][j] for ln in LINES]
+        rivals = [(TERMS[ln][j], ln) for ln in LINES if ln != POS]
+        best, who = max(rivals)
         for ln, v in zip(LINES, col):
             if ln == POS:
                 continue
             ax.plot(j, v, "o", ms=9, mfc="white", mec=MUTED, mew=1.8, zorder=2)
         ax.plot(j, TERMS[POS][j], "o", ms=14, color=TEAL, zorder=4)
-        top = max(col)
-        if top > TERMS[POS][j] + 1e-9:
-            who = LINES[int(np.argmax(col))]
-            ax.plot(j, top, "_", ms=26, color=RED, mew=3.0, zorder=3)
-            ax.text(j, top + 0.045, who, ha="center", fontsize=LBL,
-                    color=RED, va="bottom")
+        ax.plot(j, best, "_", ms=26, color=RED, mew=3.0, zorder=3)
+        if best > TERMS[POS][j]:
+            # stagger: adjacent winners' names sit at the same height and
+            # their boxes touch, so alternate columns are lifted
+            ax.text(j, best + (0.055 if j % 2 else 0.20), who, ha="center",
+                    fontsize=LBL, color=RED, va="bottom")
+        else:
+            ax.text(j, best - 0.075, who, ha="center", fontsize=LBL,
+                    color=RED, va="top")
 
     px = xs[-1]
     for ln in NEG:
@@ -446,19 +480,16 @@ def fig_marker_margins(name="s26_marker_margins"):
             color=TEAL, va="center")
 
     gap = TERMS[POS][0] - max(TERMS[ln][0] for ln in NEG)
-    ax.annotate(f"+{gap:.3f}", xy=(0, TERMS[POS][0]), xytext=(13, -30),
-                textcoords="offset points", ha="left", va="center",
-                fontsize=LBL, color=INK, bbox=_plate())
     ax.set_xticks(list(range(len(MARKERS))) + [px])
     ax.set_xticklabels([SHORT[m] for m in MARKERS] + ["PRODUCT\nof all five"],
                        fontsize=LBL)
-    ax.set_ylabel("term", fontsize=LBL)
-    ax.set_xlim(-0.55, xs[-1] + 0.95)
-    ax.set_ylim(-0.04, 1.52)
+    ax.set_ylabel("each marker's term\n(0 to 1)", fontsize=LBL)
+    ax.set_xlim(-0.62, xs[-1] + 0.95)
+    ax.set_ylim(-0.04, 1.62)
     ax.tick_params(axis="y", labelsize=LBL)
-    ax.text(0.01, 0.99, "miRNA sensors.  teal = HeLa;  red bar = the line "
-            "above it",
-            transform=ax.transAxes, fontsize=LBL, color=MUTED, va="top")
+    ax.text(0.0, 1.02, "one point per cell line.   teal = HeLa.   "
+            "red bar = best rival.",
+            transform=ax.transAxes, fontsize=LBL, color=MUTED, va="bottom")
     print(f"  .. {name}: HeLa tops {sum(1 for j in range(5) if TERMS[POS][j] >= max(TERMS[ln][j] for ln in LINES) - 1e-12)} of 5 markers; "
           f"miR-21 gap {gap:.4f}; product margin {mar:.6f}x")
     return _save(fig, name, LBL)
@@ -504,7 +535,7 @@ def fig_model_vs_measured(name="s26_model_vs_measured"):
     use()
     model = {ln: PRODUCT[ln] / PRODUCT[POS] for ln in LINES}
     order = sorted(LINES, key=lambda l: -MEASURED[l])
-    fig, ax = plt.subplots(figsize=(10.2, 3.60))
+    fig, ax = plt.subplots(figsize=(10.2, 3.15))
     fig.subplots_adjust(left=0.17, right=0.97, top=0.97, bottom=0.21)
     y = np.arange(len(order))[::-1]
     for yi, ln in zip(y, order):
@@ -946,7 +977,9 @@ def fig_truth_table(name="s26_truth_table"):
 
 
 FIGURES = [fig_mirna_silencing, fig_marker_pattern, fig_real_matrix, fig_truth_table,
-           fig_error_costs, fig_cold_start,
+           fig_error_costs,
+           fig_cold_start_1, fig_cold_start_2, fig_cold_start_3,
+           fig_cold_start_4,
            fig_threshold_staircase, fig_marker_margins,
            fig_model_vs_measured,
            fig_grid_and_subset, fig_output_vs_outcome]

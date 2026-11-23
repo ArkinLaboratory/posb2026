@@ -938,63 +938,78 @@ def _integrate(d):
            "molecule is what decides whether their effects multiply.")
 
 def _cold_start(d):
-    """The payoff: same logic, two implementations, one of them unsafe.
+    """The curves BUILT, four frames beside four steps.
 
-    Session 16's rule, in the students' own words: "a gene is safe if it sits
-    one step from the inputs, so it is never wrong -- or if its promoter
-    needs an activator and no repressor arrives later than that activator",
-    and "a NOT or a NOR has no activator at all, so it fires the instant the
-    cell exists". Applied to Xie: the output sits under CAGop, repressed by
-    LacI, which is a NOT gate -- so by our own rule it fires on delivery.
+    Adam, 22 November: "I think it is hard to go from slide 18 to 19. We do
+    not work out where those curves come from. WE need to be explicit about
+    it. Take them through it step by step."
 
-    The asymmetry is that the microRNA inputs are ENDOGENOUS and already at
-    their level, while every protein the circuit needs starts at zero. The
-    NOT arm's repressing agent is the input itself; the HIGH arm's OFF state
-    has to be manufactured.
+    He is right and the jump was severe: the De Morgan slide ends in settled
+    Boolean logic and the next one opened on two finished time courses that
+    nothing had derived. Now the picture grows a line at a time alongside the
+    reasoning that puts it there.
 
-    Xie never examines the transient -- ten prior-year decks never open this
-    circuit at all -- so the slide is explicit that this is our analysis and
-    a prediction, not a measurement.
+    The engineering content is session 16's rule in their own words -- "an
+    absent activator holds a gene off, an absent repressor lets it fire" --
+    applied to an output that sits under CAGop with LacI as its only brake.
+    The asymmetry is in what has to be MANUFACTURED: the microRNA inputs are
+    endogenous and already at their level, while every protein the circuit
+    needs starts at zero.
+
+    `_hazard_size` follows and computes how big the spike is. This run only
+    establishes that it exists and where each curve comes from.
     """
-    s = d.light()
-    d.header(s, "segment 2", "build  \u00b7  the two implementations, in time")
-    d.title(s, "One implementation cannot glitch and the other must")
-    d.image_centered(s, FIG + "s26_cold_start.png", top=1.66, band=3.70)
-    d.rows(s, [
-        ("the NOT arm", "The repressor IS the marker, already there."),
-        ("the HIGH arm", "The OFF state needs LacI, and LacI must be built."),
-    ], top=5.42, label_w=2.6, bottom=6.45)
-    d.foot(s, "Session 16's rule: an absent activator holds a gene off, an "
-              "absent repressor lets it fire. This output has no activator.")
-    d.notes(s,
-           "This is ours, not the paper's. They never look at the transient.\n "
-           "Start from what is in the cell at the moment the circuit "
-           "arrives. The microRNAs are endogenous — they are already at "
-           "whatever level that cell holds them at. Everything the circuit "
-           "needs is at zero, because none of it has been made yet.\n "
-           "Now take a cell we must spare. If it is spared by a HeLa-low "
-           "marker, the marker is present and acting on the output "
-           "transcript directly. Nothing has to be built. The output never "
-           "appears.\n "
-           "If it is spared because a HeLa-high marker is ABSENT, the OFF "
-           "state is LacI sitting on the promoter — and LacI does not exist "
-           "yet. CAGop is a strong promoter with nothing repressing it. The "
-           "output is made, in a cell that should never have seen it, until "
-           "LacI catches up.\n "
-           "Session 16 gave them the rule and I use their words: an absent "
-           "activator holds a gene off; an absent repressor lets it fire. "
-           "This output is a NOT gate. It has no activator. It fires on "
-           "arrival.\n "
-           "Two honest caveats and I say both. The curve is a sketch, not "
-           "data — whether the transient actually crosses the killing "
-           "threshold depends on rates nobody here has measured. And this is "
-           "the one place today where the answer is a design change rather "
-           "than a measurement: put an activator on the output and the "
-           "problem goes away.\n "
-           "The cost of that change: an activator-driven output needs a "
-           "transcription factor the circuit does not have, and its own "
-           "promoter.")
-
+    d.derivation_fig(
+        "segment 2", "build  \u00b7  where the two curves come from",
+        "Same logic, two implementations, two histories",
+        [("At the moment the circuit lands",
+          "microRNA: already there.      every circuit protein: zero",
+          "the inputs are endogenous, so they sit at whatever level this "
+          "cell holds. Nothing the circuit needs has been made yet"),
+         ("The NOT arm needs nothing built",
+          "marker present  \u2192  output transcript degraded",
+          "the repressing agent IS the input, and it acts on the first "
+          "transcript. The output never rises"),
+         ("The HIGH arm starts wide open",
+          "no LacI  \u2192  CAGop unrepressed  \u2192  output accumulates",
+          "in a cell we must spare the marker is ABSENT, so LacI is never "
+          "knocked down \u2014 but it does not exist yet either"),
+         ("LacI arrives hours late",
+          "LacI built  \u2192  promoter shuts  \u2192  output decays",
+          "the brake works. It is applied to a cell that has already made "
+          "killer protein it should never have seen")],
+        [FIG + "s26_cold_start_1.png", FIG + "s26_cold_start_2.png",
+         FIG + "s26_cold_start_3.png", FIG + "s26_cold_start_4.png"],
+        closing="An absent activator holds a gene off. An absent repressor "
+                "lets it fire. This output has no activator.",
+        note="The logic is identical on both arms. The histories are not, "
+             "and that is the whole point.\n "
+             "Start from what is in the cell the moment the plasmid lands. "
+             "The microRNAs are endogenous \u2014 they are already at "
+             "whatever level this cell type holds them at. Everything the "
+             "circuit needs is at zero, because none of it has been made.\n "
+             "Take a cell we must spare because a HeLa-low marker is "
+             "PRESENT. That marker sits on the output transcript directly. "
+             "Nothing has to be built, so the output never appears. Flat "
+             "line.\n "
+             "Now a cell we must spare because a HeLa-high marker is ABSENT. "
+             "The OFF state here is LacI sitting on the promoter. LacI does "
+             "not exist yet. CAGop is a strong promoter with nothing on it, "
+             "so the output is made.\n "
+             "LacI does arrive, and the promoter shuts. The brake is not "
+             "broken \u2014 it is late. What the cell keeps is the protein "
+             "made in between.\n "
+             "Session 16 gave them the rule and I use their words: an absent "
+             "activator holds a gene off; an absent repressor lets it fire. "
+             "This output is a NOT gate with no activator anywhere, so it "
+             "fires on arrival.\n "
+             "Two honest caveats. The curve is a sketch, not data \u2014 "
+             "whether that peak reaches a killing level depends on rates "
+             "nobody has measured, and we size it next. And this is the one "
+             "place today where the fix is a design change rather than a "
+             "measurement: put an activator on the output and the problem "
+             "goes away. The cost of that change is a transcription factor "
+             "the circuit does not have, and its own promoter.")
 
 def _hazard_size(d):
     """The hazard PROVED rather than asserted. Adam, 22 November: "Slide 19
@@ -1421,48 +1436,74 @@ def _no_single_marker(d):
 
 # ------------------------------------------- segment 3 · the cut, and error ---
 def _cut_definition(d):
+    """What a cut IS, before any cut is used. Adam, 22 November: "Slide 38.
+    Again -- not clear where this is coming from after 37." And on the slide
+    that uses it: "We need to better say what a 'cut' is and how it is
+    'chosen' practically. What does it mean biologically?"
+
+    Both complaints have one cause. The slide opened on THEIR definition of a
+    false positive, which presumes the reader already knows a cut turns a
+    continuous output into a call. The previous slide ends with a margin --
+    1.48x -- and a margin is not a decision. That is the missing sentence and
+    it is now the title.
+
+    Three things the slide never said and now does:
+      * what a cut is at all -- a threshold above which the circuit acts;
+      * what it means BIOLOGICALLY here -- the output is hBax, so clearing
+        the cut means making enough killer protein to die;
+      * that the 20% is a REPORTING convention read off a simulated
+        two-input panel, not a measured lethal dose. Those two numbers are
+        not the same quantity, which is what `_output_vs_outcome` collects
+        on later.
+    """
     s = d.light()
-    d.header(s, "segment 3", "build  ·  defining the error")
-    d.title(s, "Their definition of a false positive")
+    d.header(s, "segment 3", "build  \u00b7  turning an output into a call")
+    d.title(s, "A margin is not a decision")
     d.paper_figure(s, "xie2011_fig2a", 0.60, 1.72, 4.05, 3.60,
                    f"{XIE}, Fig. 2A",
                    "SIMULATED, two markers. HeLa is red.",
                    show_caption=True)
     d.rows(s, [
-        ("where 20% comes from", "The contour on this panel: input pairs "
-                                 "giving 20% of HeLa's output, in a "
-                                 "SIMULATED two-input circuit."),
-        ("the cut", "Positive above the contour. We count a line exactly on "
-                    "the cut as positive; that is our convention, not "
-                    "theirs."),
-        ("why relative", "Absolute output depends on how much circuit was "
-                         "delivered. A fraction of HeLa's does not."),
-        ("what it costs", "HeLa can never fail its own cut. Convention, "
-                          "not markers."),
-    ], top=1.95, label_w=2.4, left=5.00, bottom=5.95)
+        ("a cut", "A threshold on the output. Above it we call the cell "
+                  "positive and the circuit acts. Here the output is hBax, "
+                  "so clearing the cut means making enough killer protein "
+                  "to die."),
+        ("the one they chose", "20% of HeLa's own output \u2014 the contour "
+                               "on this panel."),
+        ("why a fraction", "How much output a cell makes depends on how much "
+                           "circuit reached it. A fraction of HeLa's does "
+                           "not."),
+        ("what it costs", "HeLa can never fail its own cut. That is the "
+                          "convention, not the markers."),
+    ], top=1.95, label_w=2.4, left=5.00, bottom=6.10)
     d.foot(s, "Session 13: a digital threshold costs you a WINDOW on either "
               "side of it. This cut has no window.")
     d.notes(s,
-           "One callback and I want it concrete, not waved at. In session 13 "
-           "we paid for the digital abstraction with a window \u2014 a band "
-           "around the threshold where the gate's answer is not to be "
-           "trusted, and the price of narrowing it was gain, stages and "
-           "time. This cut is a bare contour. There is no window, so a line "
-           "just above and a line just below are called differently with no "
-           "margin asked for. It is the same complaint in a different "
-           "currency, and it returns with the measured numbers.\n "
-           "Their Fig. 2A is the only place in the paper that defines a false "
-           "positive, and it does it in the caption.\n "
-           "The cut is relative — a fraction of HeLa's own output. The reason "
-           "is practical: absolute output depends on delivery, which varies "
-           "cell to cell and experiment to experiment.\n "
-           "The third row is the one I want them to carry into the problem "
-           "set. Because the cut is a fraction of HeLa's output, HeLa always "
-           "clears it. Sensitivity cannot fall. That is a fact about how we "
-           "defined the cut, not a fact about the markers — under an absolute "
-           "cut, adding a sixth module shrinks every output including HeLa's "
-           "and the true positive CAN be lost.")
-
+           "We have a margin and no decision. The product separates HeLa "
+           "from the nearest line by about one and a half times. Nothing in "
+           "that number tells us which cells die.\n "
+           "A cut is what turns the output into a call. Pick a level; above "
+           "it we say positive and the circuit acts.\n "
+           "Here the action is apoptosis, so say what the cut means in the "
+           "cell: it is the amount of hBax that kills. A cell clears the cut "
+           "when it has made enough killer protein to die.\n "
+           "Theirs is twenty percent of HeLa's output, and it is the contour "
+           "drawn on this panel. Two things about that. It is a fraction, "
+           "not an amount, because how much output a cell makes depends on "
+           "how much circuit got into it, and that varies between dishes. "
+           "And the panel is simulated, with two markers, not five.\n "
+           "So twenty percent is how they report an error. It is not a "
+           "measured lethal dose. Those are different quantities and we come "
+           "back to the difference at the end of the hour.\n "
+           "The last row is what they get asked on the problem set. Because "
+           "the cut is a fraction of HeLa's own output, HeLa always clears "
+           "it. Sensitivity cannot fall. That is a fact about our "
+           "convention, not about the markers \u2014 under an absolute cut, "
+           "adding a sixth module shrinks every output including HeLa's, and "
+           "the true positive can be lost.\n "
+           "Session 13 gave us the other half: a digital threshold is only "
+           "safe with a window on either side where you refuse to answer. "
+           "This one is a bare line.")
 
 def _rates(d):
     d.derivation(
@@ -1474,7 +1515,7 @@ def _rates(d):
              "seven lines here: one positive, six negative"),
             ("at Xie's 20% cut",
              "TP = 1,  FP = 2,  TN = 4,  FN = 0",
-             "SKBR3 and T47D clear the cut and should not"),
+             "SKBR3 and T47D land above it, so the circuit kills them"),
             ("the two ratios",
              "sens = TP/(TP+FN)      spec = TN/N_{neg}",
              "= 1 and 4/6 = 0.667, with N_{neg} = 6 negative lines"),
@@ -1662,20 +1703,22 @@ def _fig3a(d):
     """
     s = d.light()
     d.header(s, "segment 4", "build  \u00b7  what the circuit actually did")
-    d.title(s, "Xie built it and measured the same number")
+    d.title(s, "They built the circuit and measured it")
     d.paper_figure(s, "xie2011_fig3a", 0.60, 1.80, 5.65, 3.95,
                    f"{XIE}, Fig. 3A, bottom row",
                    "Complete circuit, output per cell, relative units.",
                    show_caption=True)
     d.rows(s, [
-        ("what this is", "Not sensors. The assembled circuit, transfected "
-                         "into each line, output measured."),
+        ("everything so far", "Our arithmetic on THEIR sensor numbers, "
+                              "predicting a 1.475x lead for HeLa."),
+        ("what this is", "Not sensors \u2014 the assembled circuit, put "
+                         "into each line."),
         ("HeLa against the rest", "The nearest line is DAOY at 0.20 of "
                                   "HeLa. Everything else is at or below "
                                   "0.09."),
         ("the margin", "4.95\u00d7. We built 1.475\u00d7 from the same paper's "
                        "sensor data."),
-    ], top=2.05, label_w=2.6, left=6.65, bottom=6.20)
+    ], top=1.95, label_w=2.5, left=6.50, bottom=6.25)
     d.notes(s,
            "We spent ten slides building this number. Xie measured it.\n "
            "This is the complete circuit in each of the seven lines, output "
@@ -1702,15 +1745,17 @@ def _measured(d):
     s = d.light()
     d.header(s, "segment 4", "build  \u00b7  where the gap comes from")
     d.title(s, "Our model names the wrong lines")
-    d.image_centered(s, FIG + "s26_model_vs_measured.png", top=1.60,
-                     band=3.60)
+    d.image_centered(s, FIG + "s26_model_vs_measured.png", top=1.56,
+                     band=3.15)
     d.rows(s, [
+        ("our model", "The product of five terms, from their Fig. 2D "
+                      "sensor outputs. Teal dots are its predictions."),
         ("the three NOT sensors", "Xie measured them together: the combined "
                                   "effect is STRONGER than the product "
                                   "predicts."),
         ("the two HIGH sensors", "Xie reports these as additive, not "
                                  "multiplied."),
-    ], top=5.35, label_w=3.0, bottom=6.45)
+    ], top=4.90, label_w=2.9, bottom=6.42)
     d.foot(s, "Independence is wrong in both directions. Xie, Fig. S5B and "
               "S5D; Gam, Babb & Weiss, Nat. Commun. 9:2430 (2018).")
     d.notes(s,

@@ -1,0 +1,11 @@
+{
+  "artifact": "s26_cold_start_4.png",
+  "artifact_sha256": "0a8777073047ce5a4f5d77708b7d23b6b5cdcdd79c4e44365baeedc901867150",
+  "artifact_content": "0059c21bc412944b4b86f7507968c6369edc4dd7644efd2b6a9a7b023960ed1c",
+  "artifact_bytes": 66890,
+  "deps": {
+    "figures/s26_therapeutics.py": "77b7c9f8bd73cd793fcbb9f34bedc434de927e05d857ac006b579997e6a00c92",
+    "figures/style.py": "15402f3871795dbb67af1ef0d87e229426415a0bdf055aac99293d7a1c2ea651"
+  },
+  "generator": "figures.s26_therapeutics.fig_cold_start_4"
+}

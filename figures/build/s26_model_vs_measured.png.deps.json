@@ -1,10 +1,10 @@
 {
   "artifact": "s26_model_vs_measured.png",
-  "artifact_sha256": "3ca1640370adfb332ee10a75fd74a414c7bbe91cec7bcccb92fe36d0f155e3ae",
-  "artifact_content": "ea8742abb4da1552056ca23b6cfd5ce0f9471d1c6076cda76846457164d82234",
-  "artifact_bytes": 71783,
+  "artifact_sha256": "7bcc9fc733ad139ca71a57a11cae6cb9189cdc49d7f52c3d519f9997a0a14629",
+  "artifact_content": "578055153c51d52a51c4c37ff550d06662b0c90abe785e55c024d2877d59ff1a",
+  "artifact_bytes": 70287,
   "deps": {
-    "figures/s26_therapeutics.py": "4e416446d05f1c84b54c48c3bdc77e33d03d64b2e975267e308354dd32593d7f",
+    "figures/s26_therapeutics.py": "77b7c9f8bd73cd793fcbb9f34bedc434de927e05d857ac006b579997e6a00c92",
     "figures/style.py": "15402f3871795dbb67af1ef0d87e229426415a0bdf055aac99293d7a1c2ea651"
   },
   "generator": "figures.s26_therapeutics.fig_model_vs_measured"
