@@ -641,7 +641,7 @@ def fig_grid_and_subset(name="s26_grid_and_subset"):
     use()
     fig, (axL, axR) = plt.subplots(1, 2, figsize=(10.2, 3.30),
                                    gridspec_kw={"width_ratios": [0.85, 1.9]})
-    fig.subplots_adjust(left=0.10, right=0.98, top=0.95, bottom=0.16,
+    fig.subplots_adjust(left=0.10, right=0.98, top=0.95, bottom=0.215,
                         wspace=0.35)
 
     xs = sorted(BY_COUNT)
@@ -661,7 +661,12 @@ def fig_grid_and_subset(name="s26_grid_and_subset"):
     axL.set_xlim(min(xs) - 0.9, max(xs) + 0.6)
     axL.set_xticks(xs)
     axL.set_xticklabels([f"{x}" for x in xs], fontsize=LBL)
-    axL.set_xlabel("markers used", fontsize=LBL)
+    axL.set_xlabel("markers used   (band: every subset of that size)",
+                   fontsize=LBL)
+    # THE BAND HAD NO KEY. It carries the slide's whole claim -- the
+    # spread over subsets of each size -- and the visual pass on 23
+    # November could not tell it from an error band.
+
     axL.set_ylabel("margin", fontsize=LBL)
     axL.set_ylim(0.40, 2.38)
     axL.tick_params(axis="y", labelsize=LBL)

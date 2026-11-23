@@ -522,10 +522,11 @@ def _panel(d):
     d.header(s, "segment 1", "the panel they chose")
     d.title(s, "They tested in seven lines, six of them cancer")
     d.rows(s, [
-        ("HeLa", "cervical carcinoma \u2014 the ONE line the circuit may act "
-                 "on."),
+        ("HeLa", "cervical carcinoma \u2014 the ONE line the circuit may "
+                 "act on."),
         ("MCF-7, SKBR3, T47D", "breast cancer."),
-        ("DAOY, SH-SY5Y", "brain \u2014 medulloblastoma, neuroblastoma."),
+        ("DAOY, SH-SY5Y", "medulloblastoma, a brain tumor; "
+                          "neuroblastoma, peripheral."),
         ("HEK293", "embryonic kidney \u2014 the only non-tumor line."),
         ("how the six NEGATIVES were picked", "Their stated reason, for MOST "
                                     "of them: easy to handle, AND predicted "
@@ -865,8 +866,8 @@ def _sensor_high(d):
            "rtTA included — not one of the two routes. Inside the box "
            "are both edges: the marker inhibits the activator, which makes "
            "the repressor, which holds the output down; and the marker also "
-           "inhibits the repressor directly. Both paths are even, which is "
-           "exactly why they can run in parallel without fighting. If the "
+           "inhibits the repressor directly. Both push LacI down, which "
+           "is why they can run in parallel without fighting. If the "
            "question comes, that is the answer.\n "
            "Cost: two inversions and an extra transcription factor for every "
            "HeLa-high marker, which is part of why there are only two of "
@@ -1187,24 +1188,30 @@ def _thirty_two(d):
     """
     s = d.light()
     d.header(s, "segment 2", "the settled state, measured")
-    d.title(s, "All thirty-two rows tested, and three came back wrong")
+    d.title(s, "Three rows made output when the rule said none")
     d.rows(s, [
-        ("what they did", "EMULATED all 2⁵ = 32 input states in HeLa: "
+        ("what they did", "EMULATED all 2\u2075 = 32 input states in HeLa: "
                           "target sites deleted to make a HeLa-high marker "
-                          "read OFF, microRNA mimics added to make a "
-                          "HeLa-low one read ON. n = 3."),
-        ("what broke", "Three rows: miR-21 off, miR-17-30a off, or both "
-                       "\u2014 each with all three HeLa-low markers off. "
-                       "The contract says silent. The circuit was loud."),
-        ("which direction", "ON where the specification says OFF. The "
-                            "output here is DsRed, so nothing died \u2014 but "
-                            "under hBax every one of these is a cell killed "
-                            "that should have been spared."),
-        ("their fix", "More repression on that arm — a second repressing "
-                      "element built into the HeLa-high sensor."),
+                          "read OFF, mimics added to make a HeLa-low one "
+                          "read ON. n = 3."),
+        ("which three", "miR-21 off, miR-17-30a off, or both \u2014 each with "
+                        "all three HeLa-low markers off."),
+        ("what went wrong", "The rule says the output should be OFF in "
+                            "those three. The circuit still made output. "
+                            "That is a cell it would act on by mistake \u2014 "
+                            "though the output here is DsRed, so nothing "
+                            "died."),
+        ("their fix", "A second repressing element in the HeLa-high "
+                      "sensor. Worst-case ON:OFF went from about 4 to "
+                      "about 10."),
+        ("what that bought", "At 4, a bad row sits at 0.25 of HeLa \u2014 "
+                             "over the 20% cut. At 10 it sits at 0.10, "
+                             "under it."),
     ], top=2.05, label_w=2.6)
-    d.foot(s, "Every failure is on the arm that needs a protein built. "
-              "The arm that acts on the output transcript never fails.")
+    d.foot(s, "Every failure is on the sensor that needs a protein built. "
+              "These 32 rows are the circuit BEFORE that fix (table S2A); "
+              "every killing number later today is the fixed circuit "
+              "(table S3A).")
     d.notes(s,
            "They did the thing you should do with a contract: check every "
            "row of it — and read HOW, because it is not what the phrase "
@@ -1222,10 +1229,17 @@ def _thirty_two(d):
            "no knockdown at all, so those rows are measuring the module's "
            "own ON:OFF ratio. Which is exactly why the fix was more "
            "repression.\n "
-           "Thirty-two combinations, measured. Twenty-nine behave. Three do "
-           "not, and they are all the same shape — at least one "
-           "HeLa-high marker off, with all three HeLa-low markers off. Two "
-           "high markers, so three ways for at least one to be off: either "
+           "Thirty-two combinations, measured. Read Xie's own sentence "
+           "first, because it is more generous than mine: the results "
+           "generally agree with expectation in all thirty-two cases, and "
+           "they detected undesirably high output in three. I am calling "
+           "those three wrong, and here is the arithmetic that lets me. "
+           "Worst-case ON:OFF was about four, so a bad row sits at a "
+           "quarter of HeLa output, and the cut is twenty percent. A "
+           "quarter is over it.\n "
+           "The three are all the same shape \u2014 at least one HeLa-high "
+           "marker off, with all three HeLa-low markers off. Two high "
+           "markers, so three ways for at least one to be off: either "
            "alone, or both. That is where the three comes from.\n "
            "Read that against the expression. One HIGH marker off should "
            "make the AND false, so the output should be silent. It was not. "
@@ -1233,12 +1247,25 @@ def _thirty_two(d):
            "output down on its own.\n "
            "And notice the direction, because it is the same direction as "
            "the transient on the slide before. Every failure is a false "
-           "positive. In a circuit whose output is a killing protein, the "
-           "errors are all in the lethal direction.\n "
-           "Their fix was more repression on the same arm. It is worth "
-           "saying what that tells you: the problem was never the logic. The "
-           "logic was right in all thirty-two rows. The implementation of "
-           "one literal was weak.\n "
+           "positive \u2014 the lethal direction, if the output were hBax. "
+           "It was not: this is DsRed, and these rows were fixed before "
+           "anything carried a killing gene.\n "
+           "Their fix was more repression on the same arm, and I want to "
+           "give them credit for the whole sequence, because it is what "
+           "good engineering looks like: they tested every row of their "
+           "own contract, found three that leaked, worked out which arm "
+           "was weak, built a second repressing element into it, and "
+           "roughly doubled the worst-case ON:OFF. The problem was never "
+           "the logic. The logic was right in all thirty-two rows. The "
+           "implementation of one literal was weak, and they strengthened "
+           "it.\n "
+           "Say the construct difference out loud, because it decides what "
+           "these three rows mean for the rest of the hour. The thirty-two "
+           "rows are table S2A, before the fix. Everything from the sensor "
+           "panel onward \u2014 and every killing number today \u2014 is table "
+           "S3A, with it. So these are not three standing holes in the "
+           "circuit we go on to measure. They are three holes that got "
+           "found and closed.\n "
            "Putting the two sensor slides together: the HeLa-low arm acts on "
            "the output and never fails, settled or transient. Everything "
            "that goes wrong goes wrong on the arm where a protein has to be "
@@ -1275,14 +1302,13 @@ def _expression(d):
     d.paper_figure(s, "xie2011_fig2b", 0.72, 1.84, 3.42, 2.90,
                    f"{XIE}, Fig. 2B", "")
     d.rows(s, [
-        ("step 1, done", "The atlas search gave us the candidates whose "
-                         "HeLa level sits far out in the tail: miR-21 and "
-                         "miR-17-30a. The panel is the cells those two "
-                         "alone would kill."),
-        ("what those alone do", "Their model PREDICTS those two alone still "
-                                "fire in a few HEALTHY types — pancreatic "
-                                "islets, podocytes, MCF10A."),
-        ("step 2", "So find markers absent in HeLa and present in exactly "
+        ("step 1, done", "The atlas gave miR-21 and miR-17-30a. These "
+                         "columns are cloning frequencies \u2014 nothing here "
+                         "carried a sensor."),
+        ("what those alone do", "Their model PREDICTS those two fire in "
+                                "healthy types too \u2014 islets, podocytes, "
+                                "MCF10A."),
+        ("step 2", "So find markers absent in HeLa, present in exactly "
                    "those cells."),
     ], top=1.84, label_w=2.3, left=4.48, bottom=5.12)
     d.text(s, "miR-21  AND  miR-17-30a  AND  NOT miR-141  AND  "
@@ -1361,8 +1387,9 @@ def _product(d):
            "Say whose model this is, because it is not quite theirs. Xie "
            "multiply the three HeLa-low contributions, exactly as we do. For "
            "the two HeLa-high arms they do something different: they ADD the "
-           "two relief terms and subtract the sum from one, with a hard zero "
-           "once the sum crosses one. That is more switch-like than a "
+           "two residual-repression terms and subtract the sum from one, "
+           "with a hard zero once the sum crosses one. That is more "
+           "switch-like than a "
            "product. Ours is the simpler object and it is the one the "
            "problem set is built on, but when we meet the gap between "
            "prediction and measurement later, part of that gap is this "
@@ -1382,13 +1409,16 @@ def _fig2d(d):
     d.title(s, "What they measured: five sensors, seven lines")
     d.paper_figure(s, "xie2011_fig2d", 0.60, 1.72, 8.0, 4.10,
                    f"{XIE}, Fig. 2D",
-                   "Five sensor modules across the seven lines, n = 3.",
+                   "Five sensor modules across the seven lines, n = 3. Their "
+                   "colours: BLUE the two HIGH modules, RED the three "
+                   "NOT ones.",
                    show_caption=True)
     d.text(s, "These are SENSOR OUTPUTS, not marker levels.\n\nEvery series "
-              "is oriented so HeLa reads high — the NOT terms were "
-              "applied by the biology. We undo that first.\n\nCAVEAT: not "
-              "one experiment. SH-SY5Y and T47D went in by nucleofection at "
-              "double DNA; the other five by Effectene.",
+              "is oriented so HeLa's DESIRED state reads high \u2014 the NOT "
+              "terms were applied by the biology. We undo that first.\n\n"
+              "CAVEAT: not one experiment. SH-SY5Y and T47D went in by "
+              "nucleofection \u2014 2\u00d7 DNA on the three NOT series, 3\u20133.75\u00d7 "
+              "on the two HIGH ones.",
            8.72, 1.95, 3.90, 4.30, size=17, color=INK, spacing=1.10)
     d.notes(s,
            "Thirty-five numbers and they are the whole session. We digitized "
@@ -1524,8 +1554,8 @@ def _level_matrix(d):
            M, 1.56, 11.4, 0.52, size=20, color=INK, spacing=1.05)
     d.image_centered(s, FIG + "s26_level_matrix.png", top=2.14, band=4.30)
     d.foot(s, "A NOT marker earns its place only if the RIVALS carry it: "
-              "DAOY tops miR-146a at 0.661 against HeLa's 0.306, and that "
-              "is what rejects DAOY.")
+              "DAOY tops miR-146a at 0.661 against HeLa's 0.306. What "
+              "that buys only shows up once we have a cut.")
     d.notes(s,
            "This is the table we just converted, all of it, and it is the "
            "table we work from for the rest of the segment.\n "
@@ -1547,7 +1577,8 @@ def _level_matrix(d):
            "scoring rule is going to turn out to be bad at.\n "
            "miR-146a is the clean case and it is worth pointing at. DAOY "
            "tops that row at 0.661, HeLa is down at 0.306. That one marker "
-           "is why DAOY does not get killed. Hold onto it.\n "
+           "is the one aimed at DAOY. Hold onto it \u2014 we see what it "
+           "buys when we set a cut."
            "Give them a moment on it. They need it when we start "
            "scoring marker sets.")
 
@@ -1648,7 +1679,8 @@ def _cut_definition(d):
     d.title(s, "A margin is not a decision")
     d.paper_figure(s, "xie2011_fig2a", 0.72, 1.72, 3.45, 3.60,
                    f"{XIE}, Fig. 2A",
-                   "SIMULATED, two markers. HeLa is red.",
+                   "SIMULATED, two markers. Red is HeLa here, not "
+                   "the rival.",
                    show_caption=True)
     d.rows(s, [
         ("a cut", "A threshold on the output. Above it the circuit acts \u2014 "
@@ -1764,19 +1796,30 @@ def _rates(d):
            "about the markers.")
 
 def _question(d):
+    """The exercise, WITH the table it searches on the same slide.
+
+    Adam's ruling, 23 November 2026: "Sure repeat." The converted matrix was
+    on `_level_matrix` four slides back, with HeLa's worked row, the dot plot
+    and Xie's Fig. 2A in between, and this slide carried neither the data,
+    the product rule, nor the word "margin" -- which is its only scoring
+    criterion and is defined on `_hela_row`'s foot. The segment critic's
+    verdict was that nobody in the room can start. Repeating the figure costs
+    no new art; it is the same PNG.
+    """
     s = d.light()
     d.header(s, "segment 4", "whether more markers is always better")
     d.title(s, "Can you always buy specificity with another marker?")
-    d.rows(s, [
-        ("the intuition", "Every extra NOT term is another chance to reject a "
-                          "line that should be rejected. More markers, "
-                          "tighter circuit."),
-        ("the question", "Is that true on this panel — and if we search "
-                         "every subset and every cut, how would we know we "
-                         "had the best?"),
-    ], top=2.35, label_w=2.4)
-    d.foot(s, "Three minutes. You may choose any subset of the five "
-              "markers and any cut.")
+    # THE PANEL KEEPS ITS AUTHORED 4.30. Squeezing it to 3.46 to make room
+    # for two rows scaled it to 0.80 and put every cell under the type
+    # floor. The intuition and the question are spoken, not printed -- the
+    # title already asks the question; what the room cannot work without is
+    # the data, the rule and the score, and those are all here.
+    d.image_centered(s, FIG + "s26_level_matrix.png", top=1.46, band=4.30)
+    d.text(s, "y  =  x(21) \u00d7 x(17-30a) \u00d7 (1\u2212x(141)) \u00d7 "
+              "(1\u2212x(142)) \u00d7 (1\u2212x(146a))",
+           M, 5.90, 11.4, 0.52, size=22, bold=True, color=TEAL)
+    d.foot(s, "Three minutes. Any subset of the five, any cut. The score "
+              "is the MARGIN: HeLa's y divided by the largest negative y.")
     d.notes(s,
            "I ask it as a real question and take answers before showing "
            "anything.\n "
@@ -1914,8 +1957,7 @@ def _search_verdict(d):
     d.title(s, "Our criterion cannot price a NOT marker")
     d.rows(s, [
         ("the two it drops", "miR-142(3p) and miR-146a — both NOT "
-                             "markers. Numbers below are Fig. 2D SENSOR "
-                             "outputs, not the converted levels."),
+                             "markers."),
         ("why they score badly", "The margin is HeLa against its NEAREST "
                                  "rival, T47D — which carries almost none "
                                  "of either, while HeLa carries some. Each "
@@ -1995,7 +2037,8 @@ def _fig3a(d):
     d.title(s, "The assembled circuit separates HeLa by five times")
     d.paper_figure(s, "xie2011_fig3a", 0.60, 1.80, 5.65, 3.95,
                    f"{XIE}, Fig. 3A, bottom row",
-                   "Complete circuit, output per cell, relative units.",
+                   "Complete circuit, output per cell. HeLa is the "
+                   "green bar here.",
                    show_caption=True)
     d.rows(s, [
         ("what this is", "Not sensors \u2014 the assembled circuit, "
@@ -2004,7 +2047,7 @@ def _fig3a(d):
                                   "Everything else at or below 0.09."),
         ("the margin", "4.95\u00d7. No marker alone comes close."),
         ("what we predicted", "1.475\u00d7, from our arithmetic on their "
-                              "sensors \u2014 low by three."),
+                              "sensors \u2014 low by a factor of 3.4."),
     ], top=1.95, label_w=2.5, left=6.50, bottom=6.25)
     d.notes(s,
            "We built this number all hour. Xie measured it, and it is "
@@ -2042,9 +2085,9 @@ def _measured(d):
                      band=3.15)
     d.rows(s, [
         ("our model", "Product of five terms from Fig. 2D."),
-        ("where it breaks", "The three NOTs beat the product in MANY of the "
-                            "lines Xie measured; the two HIGHs only SEEM "
-                            "additive."),
+        ("where it breaks", "The three NOTs repress MORE than the product "
+                            "of their parts. The two HIGHs Xie report as "
+                            "ADDITIVE \u2014 we multiplied them."),
         ("one cause is ours", "We multiply the two HIGHs. Xie add them "
                               "inside a threshold."),
     ], top=4.84, label_w=2.7, bottom=6.50)
@@ -2056,8 +2099,9 @@ def _measured(d):
            "which lines move.\n "
            "Our model's nearest negative is T47D. Measured, T47D is 0.088 and "
            "the nearest line is DAOY, which our model ranked fourth. Our "
-           "model puts T47D and SKBR3 above the cut; measured, those two are "
-           "the furthest below it \u2014 SKBR3 sits on the floor of the panel.\n "
+           "model puts T47D and SKBR3 above the cut; measured, SKBR3 is on "
+           "the floor and T47D is mid-pack at 0.088 \u2014 neither is near "
+           "the cut.\n "
            "So the model is not pessimistic by a factor. It names the wrong "
            "lines. A specificity claim read off single-sensor data is not "
            "available from the built circuit.\n "
@@ -2090,18 +2134,19 @@ def _killing_alone(d):
     showed it, which is the defect of quoting a figure you do not put up.
     """
     s = d.light()
-    d.header(s, "segment 5", "each line on its own")
-    d.title(s, "Killing, one cell line at a time")
+    d.header(s, "segment 5", "the two lines they could test")
+    d.title(s, "Killing, measured one line at a time")
     d.paper_figure(s, "xie2011_fig3c", 0.60, 1.78, 6.9, 3.93,
                    f"{XIE}, Fig. 3C",
-                   "Left: % AmCyan⁺. Right: killing efficiency, rel. u.",
+                   "Left: % AmCyan⁺. Right: killing efficiency, rel. u. "
+                   "Their colours: HeLa green, HEK293 red.",
                    show_caption=True)
     d.rows(s, [
-        ("what was measured", "Each line on its own, in its own well, "
-                              "scored for killing."),
+        ("which lines", "HeLa and HEK293 only. The other five were "
+                        "never tested for killing."),
         ("HeLa", "Killed, as designed."),
-        ("HEK293", "0.145 — mostly spared. On this evidence the circuit "
-                   "works."),
+        ("HEK293", "0.145 \u2014 mostly spared."),
+        ("the N", "One positive line, ONE negative."),
     ], top=2.15, label_w=2.2, left=7.75, bottom=6.20)
     d.notes(s,
            "This is the characterization that would go in a report: every line "
@@ -2119,7 +2164,8 @@ def _mixture_design(d):
     d.title(s, "Two cell lines, one dish")
     d.paper_figure(s, "xie2011_fig4b", 0.95, 1.72, 3.96, 4.05,
                    f"{XIE}, Fig. 4B",
-                   "HeLa and HEK293 together, counted by marker.",
+                   "Counted by marker. Here HeLa is amber, HEK293 "
+                   "blue.",
                    show_caption=True)
     d.rows(s, [
         ("what changes", "Everything so far was one cell line in one well. "
@@ -2172,7 +2218,7 @@ def _killing(d):
                             "COUNT of DsRed+, and cell density. Two of the "
                             "three push 0.360 down, so 2.5\u00d7 is a floor."),
         ("a coincidence", "33.1% of HEK293 killed in the mixture; the "
-                          "false-positive rate at the 20% cut is 33.3%. "
+                          "MODEL's false-positive rate at that cut is 33.3%. "
                           "Different quantities \u2014 the agreement is "
                           "an accident."),
     ], top=3.45, label_w=2.7, bottom=6.35)
@@ -2229,9 +2275,9 @@ def _floor(d):
             ("define the rate per LINE",
              "φ = P(a negative LINE is called positive)",
              "per line, because that is the unit we counted"),
-            ("bound it instead, and solve",
+            ("bound it, if independent",
              "(1 − φ)^{6} ≥ 0.05  →  1−φ ≥ 0.05^{1/6} = 0.607  →  φ ≤ 0.393",
-             "0.05: keep every φ that could still give a clean six"),
+             "0.05: every φ that could still give a clean six"),
             ("allow one, then two",
              "P(≤ 1) = (1−φ)^{6} + 6φ(1−φ)^{5} ≥ 0.05",
              "6 = ways one of six is the bad line; solved numerically. Add "
@@ -2311,7 +2357,7 @@ def _cross_check(d):
 # ------------------------------ segment 6 · the budget, in the wrong units ---
 def _output_vs_outcome(d):
     s = d.light()
-    d.header(s, "segment 6", "which readout the budget was written on")
+    d.header(s, "segment 6", "which readout the specification was written on")
     d.title(s, "Written on the output, paid on the outcome")
     d.image_centered(s, FIG + "s26_output_vs_outcome.png", top=1.78, band=3.90)
     d.foot(s, "Xie Figs. 4A and 4B, digitized. 0.125 of the output range "
@@ -2365,18 +2411,17 @@ def _principles(d):
     d.title(s, "What transfers to the next circuit")
     d.rows(s, [
         ("a combination can beat every part", "No single marker separates "
-                                              "HeLa from these seven "
-                                              "lines. Five together "
-                                              "separate it by 4.95\u00d7."),
+                                              "HeLa. The assembled "
+                                              "circuit separates it by "
+                                              "4.95\u00d7 \u2014 our product model "
+                                              "said 1.475\u00d7."),
         ("the medium picks the cheap half", "Where parts only subtract, a "
                                             "wired-OR of vetoes IS an AND "
                                             "of negated literals."),
         ("a contract says nothing about the way there", "A truth table "
-                                                        "fixes the settled "
-                                                        "state, not "
-                                                        "whether there is "
-                                                        "a hazard on the "
-                                                        "way to it."),
+                                                        "fixes the "
+                                                        "settled state, "
+                                                        "not the route."),
         ("size a cold start before you build it", "glitch / intended  =  "
                                                   "window / lifetime. Both "
                                                   "hours, so order one."),
@@ -2389,19 +2434,24 @@ def _principles(d):
     d.notes(s,
            "Six rules, and none of them is about Xie's circuit. This is "
            "what I want them to leave with.\n "
-           "First one is the whole synthesis argument in a line. When your "
+           "First, and the one I most want them to take: no single "
+           "marker separates HeLa from these seven lines, and the "
+           "assembled circuit separates it by nearly five. That is why "
+           "you build a classifier instead of hunting a better single "
+           "marker.\n "
+           "Second is the synthesis argument in a line. When your "
            "parts only subtract, vetoes are nearly free \u2014 more sites "
            "on the same molecule \u2014 and a wired-OR of vetoes is already "
            "an AND of negated literals. The literals that cost are the plain "
            "ones, because each needs its own inversion chain.\n "
-           "Second: a truth table is a statement about where you end up. It "
+           "Third: a truth table is a statement about where you end up. It "
            "is silent about the route, and the route is where this circuit "
            "fails.\n "
-           "Third is the one I would most like them to use. You can size a "
+           "Fourth is the one I would most like them to use. You can size a "
            "cold-start hazard before you build anything: the fraction of a "
            "lethal dose a bystander receives is the brake's build time over "
            "the output's lifetime, and the promoter strength cancels.\n "
-           "Fourth and fifth are the measurement half. A specificity number "
+           "Fifth and sixth are the measurement half. A specificity number "
            "is a claim about the panel it was measured on, and six negative "
            "lines cannot resolve a rate finer than one in six \u2014 which "
            "is why zero errors is not a rate of zero. And a reporter "
@@ -2439,10 +2489,10 @@ def _delivery(d):
                                       "approved oncolytic product already "
                                       "built on it: a virus engineered to "
                                       "replicate in and lyse tumor cells."),
-        ("and it changes our sum", "The 10\u2079 in our arithmetic is a dose "
-                                   "of a vector, with its own efficiency and "
-                                   "biodistribution — not a number we "
-                                   "chose."),
+        ("and it changes the unit", "A delivered dose is a vector dose, "
+                                    "with its own efficiency and "
+                                    "biodistribution \u2014 not a cell count "
+                                    "we get to choose."),
     ], top=2.05, label_w=2.6)
     d.notes(s,
            "This is the turn. Everything to this point is cells in a well, and "
@@ -2458,9 +2508,9 @@ def _delivery(d):
            "simplex virus: it takes a large payload, it infects broadly, and "
            "there is already an approved oncolytic HSV product, so the "
            "regulatory path exists.\n "
-           "And it makes the last row honest. When we multiply a rate by 10 "
-           "to the ninth, that population is a delivered dose, not a number "
-           "we chose.")
+           "And it makes the last row honest. Whatever rate we could not "
+           "bound gets applied to a delivered dose \u2014 a quantity set by "
+           "the vector, not by us.")
 
 
 def _architecture_fix(d):
@@ -2474,10 +2524,9 @@ def _architecture_fix(d):
     d.header(s, "segment 7", "what was done about it")
     d.title(s, "Make the error fail to amplify")
     d.rows(s, [
-        ("the problem we found", "A wrong call kills a cell, and six lines "
-                                 "cannot say how often: 0.393 to 0.582 on "
-                                 "the measured panel, 0.729 from our product "
-                                 "model at Xie's 20% cut."),
+        ("the problem we found", "A wrong call kills a cell \u2014 and a panel "
+                                 "of seven lines cannot say how often. We "
+                                 "put a number on that at the end."),
         ("the move", "Put the marker sensing on genes the VIRUS needs in "
                      "order to replicate, rather than on a killing gene."),
         ("what changes", "Not the error RATE — the error's COST. The "
@@ -2569,8 +2618,9 @@ def _mouse_survival(d):
         ("day 20", "Gating alone 80%. Gating PLUS IL-12 40% — worst "
                    "of the two gated arms."),
     ], top=5.34, label_w=2.0, bottom=6.78)
-    d.foot(s, "Five mice: one death is 20 points. Even five survivors would "
-              "allow a 45% death rate — weaker than six lines gave us.")
+    d.foot(s, "Five mice: one death is 20 points. Even five survivors "
+              "would allow a 45% death rate. We do that arithmetic "
+              "properly at the end of the hour.")
     d.notes(s,
            "The comparison that matters is constitutive against conditional. "
            "Same virus, same payload; the only difference is whether the "
@@ -2590,11 +2640,11 @@ def _mouse_survival(d):
            "looks best, which is exactly the move we spent the hour learning "
            "to catch.\n "
            "Then the arithmetic, which is ours. Five mice means one death is "
-           "twenty points. And run the same bound we built for six cell "
-           "lines: even if all five had survived, one minus 0.05 to the one "
+           "twenty points. And run the bound we get to at the end of the "
+           "hour: even if all five had survived, one minus 0.05 to the one "
            "fifth allows a death rate of forty-five percent. Fewer "
-           "denominators, weaker bound. Six lines gave thirty-nine percent; "
-           "five mice give forty-five.\n "
+           "denominators, weaker bound \u2014 and I will put that next to the "
+           "cell-panel number when we build it.\n "
            "That is not a criticism of the experiment — it is what a "
            "preliminary result is. The question to carry out of here is what "
            "it would take to know.")
@@ -2672,14 +2722,15 @@ def _ledger(d):
                              "0.48 to 1.96."),
         ("the cut", "Moves the false-positive count on a fixed panel, "
                     "without touching any biology."),
-        ("what the output does", "The output budget was met. The killing "
-                                 "budget was missed by 2.5\u00d7."),
-        ("the delivered dose", "Multiplies whatever rate we could not "
-                               "bound \u2014 and we could not bound it."),
+        ("what the output does", "The output stayed under Xie's 20% cut. "
+                                 "The killing did not follow \u2014 the two "
+                                 "readouts differ by 2.88\u00d7."),
+        ("the delivered dose", "Multiplies the per-CELL rate \u2014 the one "
+                               "we could not bound."),
     ], top=2.00, label_w=3.0)
-    d.foot(s, "Not ours: the marker levels in each cell type, and the seven "
-              "lines anyone has measured. The promoter IS ours \u2014 Xie says it "
-              "is part of the off-target killing.")
+    d.foot(s, "Not ours: the marker levels, the seven lines anyone has "
+              "measured, and how the sensors interact once they share a "
+              "transcript. The promoter IS ours.")
     d.notes(s,
            "The list we built at the start, marked up.\n "
            "Five things were ours to pick and every one moved a number "
@@ -2708,23 +2759,20 @@ def _close(d):
     d.title(s, "Six lines bound the rate, not the circuit")
     d.rows(s, [
         ("the substitution", "We bounded a per-LINE rate. We need a "
-                             "per-CELL one. Putting one in place of the "
-                             "other is a modeling leap, and it is the whole "
-                             "design."),
-        ("at Xie's cut, measured", "DAOY sits ON the cut. One false positive "
-                                   "in six lines, or none — the panel cannot "
-                                   "resolve which."),
-        ("the bound either way", "φ ≤ 0.393 if DAOY is clean, "
-                                 "φ ≤ 0.582 if it is not — an "
-                                 "UPPER bound either way, and no lower "
-                                 "bound at all."),
-        ("a better circuit?", "4.95\u00d7 instead of 1.475\u00d7 lands in the same "
-                              "place. What bounds us is the panel, not the "
-                              "device."),
-        ("what would settle it", "Not a bigger panel — resolving one in a "
-                                 "million needs a million negative lines. It "
-                                 "takes the other kind of evidence, which is "
-                                 "where the mouse came in."),
+                             "per-CELL one. That swap is a modeling leap "
+                             "nobody states."),
+        ("at Xie's cut", "DAOY sits ON the cut \u2014 one false positive in "
+                         "six lines, or none."),
+        ("the bound", "\u03c6 \u2264 0.393 if DAOY is clean, \u03c6 \u2264 0.582 if not. "
+                      "Upper either way, no lower bound."),
+        ("not a safe one", "The sixth power treats the six as independent "
+                           "and equally risky. They were picked partly "
+                           "BECAUSE the model called them safe \u2014 so the "
+                           "real bound is HIGHER."),
+        ("a better circuit?", "4.95\u00d7 lands in the same place. What bounds "
+                              "us is the panel."),
+        ("what would settle it", "Not a bigger panel. The animal and the "
+                                 "trial data."),
     ], top=2.05, label_w=2.7)
     # THE DOSE PROJECTION IS CUT, ADAM'S RULING 23 NOVEMBER 2026: "I agree to
     # cut the projection -- do not overextend our critique." What stood here
@@ -2797,8 +2845,9 @@ def _reading(d):
            "half times ten to the eleventh, before any decision about how "
            "many target sites, where they sit, which promoter or which "
            "effector. Count all the annotated microRNAs instead, a couple of "
-           "thousand, and it is 2.7 times ten to the fourteenth — three "
-           "hundred times larger. Even the size of the space depends on "
+           "thousand, and it is 2.7 times ten to the fourteenth \u2014 three "
+           "hundred and fifty times larger. Even the size of the space "
+           "depends on "
            "which list you trust.\n "
            "No published search covers that, and note the two numbers are "
            "not like for like: our 124 counts subsets times thresholds, while "
