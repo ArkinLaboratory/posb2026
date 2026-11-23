@@ -355,7 +355,7 @@ def fig_threshold_staircase(name="s26_threshold_staircase"):
                                  relative=True).sensitivity for t in cuts])
     breaks = sorted(PRODUCT[ln] / hi for ln in NEG)
 
-    fig, ax = plt.subplots(figsize=(10.2, 4.25))
+    fig, ax = plt.subplots(figsize=(10.2, 3.30))
     fig.subplots_adjust(left=0.09, right=0.91, top=0.97, bottom=0.20)
     ax.step(cuts, fp, where="post", color=TEAL, lw=3.0,
             label="false positives (of 6)")
@@ -387,11 +387,11 @@ def fig_threshold_staircase(name="s26_threshold_staircase"):
                 fontsize=LBL, color=RED,
                 arrowprops=dict(arrowstyle="->", color=RED, lw=1.6))
     ax.annotate(f"2 of 6 over a {widest / lo:.1f}x span",
-                xy=((lo + widest) / 2, 2.08), xytext=(0.42, 3.05),
+                xy=((lo + widest) / 2, 2.08), xytext=(0.42, 2.72),
                 fontsize=LBL, color=INK,
                 arrowprops=dict(arrowstyle="->", color=INK, lw=1.6))
     ax.annotate(f"FP = 0 above {breaks[5]:.3f}",
-                xy=(breaks[5], 0.10), xytext=(0.46, 1.45),
+                xy=(breaks[5], 0.10), xytext=(0.74, 4.55),
                 fontsize=LBL, color=TEAL, bbox=_plate(),
                 arrowprops=dict(arrowstyle="->", color=TEAL, lw=1.6))
     ax.set_xlabel("cut, as a fraction of HeLa's output  $y_c / y_+$   "
@@ -629,7 +629,7 @@ def fig_grid_and_subset(name="s26_grid_and_subset"):
     and fp_rate_upper_bound.
     """
     use()
-    fig, (axL, axR) = plt.subplots(1, 2, figsize=(10.2, 4.15),
+    fig, (axL, axR) = plt.subplots(1, 2, figsize=(10.2, 3.30),
                                    gridspec_kw={"width_ratios": [0.85, 1.9]})
     fig.subplots_adjust(left=0.10, right=0.98, top=0.95, bottom=0.16,
                         wspace=0.35)

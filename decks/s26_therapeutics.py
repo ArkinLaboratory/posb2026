@@ -93,20 +93,16 @@ def build():
     _board(d)
     _product(d)
     _fig2d(d)
-    _convert(d)
-    _normalize(d)
-    _recipe(d)
+    _to_levels(d)
     _hela_row(d)
     _no_single_marker(d)
     # step 2 continued -- the cut, and what an error is
     _cut_definition(d)
     _rates(d)
-    _staircase(d)
     # step 3 -- better and worse rules and feature sets
     _question(d)
     _fig2c(d)
     _search(d)
-    _answer(d)
     # step 4 -- composition is predictable, within limits
     _fig3a(d)
     _measured(d)
@@ -114,7 +110,6 @@ def build():
     _killing_alone(d)
     _mixture_design(d)
     _killing(d)
-    _guards(d)
     _floor(d)
     # The cross-readout check (Fig. 4A) is CUT here, second on DESIGN.md §8's
     # cut order, to pay for the translation block below. Its lesson -- that a
@@ -123,6 +118,7 @@ def build():
     _output_vs_outcome(d)
     _ledger(d)
     _close(d)
+    _principles(d)
     # The translation arm. It comes AFTER the session's own conclusion, not
     # interleaved with it: an earlier version had _close stranded between two
     # translation slides, so the hour's payoff arrived in the middle of
@@ -1271,111 +1267,75 @@ def _fig2d(d):
            "out backwards. So we convert first.")
 
 
-def _convert(d):
-    """THE CONVERSION IS TWO CASES, NOT ONE.
+def _to_levels(d):
+    """Nine slides of data hygiene, compressed to one. Adam, 22 November:
+    "Slides 20-37 - these seem unclear to me. Something about the language
+    makes it hard to understand," and the standing instruction to find cuts.
 
-    An earlier build taught `x = 1 - r` as "the whole conversion" for all
-    five modules. It is wrong for the two HIGH ones: their level IS the
-    scaled output, and a student applying the subtraction to miR-21 gets
-    HeLa at 0.000 instead of 1.000 -- the classifier then inverts. The
-    library has always done it this way (`marker_levels_from_sensor_outputs`
-    subtracts only for markers declared `absent`); the deck did not.
-    PS9's Q9 is autograded on this conversion.
+    WHAT THIS REPLACES: `_convert` (4 steps), `_normalize` (4 steps) and
+    `_recipe`. The two derivations walked the arithmetic a line at a time;
+    the room does not need that walk, the problem set does. `_recipe` put
+    four lines of library code on a slide that are ALREADY printed verbatim
+    in ps09 with the convention spelled out beside them, so it was pure
+    duplication.
+
+    WHAT HAD TO SURVIVE, and did. PS9 Q9 is autograded on the two-case
+    conversion, so the rule stays on a slide: a HIGH module's level IS the
+    scaled output, and only the three NOT modules subtract. An earlier build
+    taught `x = 1 - r` for all five, which inverts the classifier -- that
+    error must not come back through a compression.
+
+    The 0.000 trap stays too, because `_real_matrix` plants it early and this
+    is where it is paid off: those three cells are the column MAXIMUM on an
+    inverted sensor, not a marker that is absent.
+
+    `_hela_row` still follows as the worked instance, which is the whole
+    reason this compression is safe -- the general rule here, one line read
+    out loud there.
     """
-    d.derivation(
-        None, "segment 2", "build  \u00b7  from what the module says to what "
-                           "the cell holds",
-        "Only three of the five invert",
-        [
-            ("two kinds of module",
-             "x = marker level,  r\u0302 = scaled module output",
-             "miR-21 and miR-17-30a are HIGH; the other three are NOT"),
-            ("a HIGH module: no NOT",
-             "x = r\u0302",
-             "it reads high where the marker is high"),
-            ("a NOT module: one NOT",
-             "x = 1 \u2212 r\u0302",
-             "the biology applied it before anything was measured"),
-            ("so three cells read 0.000",
-             "HEK293 on miR-141 and miR-146a; MCF-7 on miR-142(3p)",
-             "that line was the column MAXIMUM, not a marker that is absent"),
-        ],
-        closing="Only the three NOT modules subtract, and the sensor they "
-                "model is ideal.",
-        note="The conversion depends on which kind of module it is, and "
-             "getting it wrong inverts the classifier.\n "
-             "miR-21 and miR-17-30a are HIGH markers. Their modules read high "
-             "where the marker is high, so the level IS the scaled output. "
-             "HeLa reads 1.000 on miR-21 because HeLa is that column's "
-             "maximum.\n "
-             "The three NOT modules were already inverted by the biology "
-             "before Xie measured them. Those are the three we subtract.\n "
-             "Then the zeros. That line was the column maximum on a NOT "
-             "module; it does not mean the marker is absent.\n "
-             "Session 17: a real sensor has a leak, a ceiling and a slope. "
-             "None of the three is in this subtraction, and that is the first "
-             "place the honest error bar on today's numbers comes from.")
-
-
-def _normalize(d):
-    d.derivation(
-        None, "segment 2", "build  ·  scaling the table",
-        "Every column, divided by its own largest value",
-        [
-            ("the raw table",
-             "r_{m}(i) = sensor m's output in line i",
-             "five sensors, seven lines; the columns share no scale"),
-            ("scale by column maxima",
-             "r\u0302_{m}(i) = r_{m}(i) / column max",
-             "the largest value in every column becomes exactly 1"),
-            ("three cells read 0.000",
-             "HEK293 on miR-141 and miR-146a; MCF-7 on miR-142(3p)",
-             "and this is the step where they get misread"),
-            ("what a 0.000 means",
-             "this line is the panel MAXIMUM on the inverted sensor",
-             "it does NOT mean the marker is absent"),
-        ],
-        closing="Panel-relative: add an eighth cell line and all 35 numbers "
-                "change. Session 17, in one line: you measured a part, then "
-                "moved it, and the number moved.",
-        note="The columns are not comparable as printed, so each one gets "
-             "divided by its own largest value.\n "
-             "The fourth and fifth steps are the trap. Three entries come out "
-             "at exactly 0.000. That is not a measurement of zero marker — it "
-             "is the line that happened to be the maximum on an inverted "
-             "sensor, which after conversion lands at the bottom.\n "
-             "And the whole table is relative to these seven lines. If we "
-             "measured an eighth, every number on every slide after this one "
-             "would move. That is the first hint of where the hour ends up.")
-
-
-def _recipe(d):
     s = d.light()
-    d.header(s, "segment 2", "build  ·  the four lines you will type")
-    d.title(s, "From the published table to marker levels")
-    d.text(s,
-           "raw    = {line: dict(zip(markers, row)) for line, row in ...}\n"
-           "norm   = normalize_responses(raw, markers)\n"
-           "matrix = [[norm[line][m] for m in markers] for line in lines]\n"
-           "levels = marker_levels_from_sensor_outputs(matrix, lines, "
-           "markers, sense)",
-           M, 2.45, 11.3, 1.9, size=15, color=TEAL, spacing=1.45)
+    d.header(s, "segment 2", "build  \u00b7  from their table to marker levels")
+    d.title(s, "Only three of the five invert")
+    d.text(s, "HIGH module:   x  =  scaled output          "
+              "NOT module:   x  =  1  \u2212  scaled output",
+           M, 2.30, 11.4, 0.80, size=24, bold=True, color=TEAL)
     d.rows(s, [
-        ("why four and not one", "The two library functions take different "
-                                 "shapes — one wants a dictionary, the other "
-                                 "a matrix — so you rebuild it in between."),
-        ("sense", "Which markers are HIGH in HeLa and which are absent. "
-                  "miR-21 and miR-17-30a are 'high'; the other three are "
-                  "'absent'."),
-    ], top=4.60, label_w=3.2)
+        ("scale first", "Divide each column by its own largest value, so the "
+                        "biggest reading in every column becomes 1."),
+        ("then convert", "A HIGH module reads high where the marker is high, "
+                         "so its level IS the scaled output. The three NOT "
+                         "modules were inverted by the biology before "
+                         "anything was measured, so they subtract."),
+        ("the trap", "Three cells read 0.000 \u2014 HEK293 on miR-141 and "
+                     "miR-146a, MCF-7 on miR-142(3p). Each was the column "
+                     "MAXIMUM on an inverted sensor, not an absent marker."),
+    ], top=3.45, label_w=2.6, bottom=6.30)
+    d.foot(s, "Session 17 in one line: you measured a part, then moved it, "
+              "and the number moved.")
     d.notes(s,
-           "These four lines are in the problem set, so I put them on a slide "
-           "and read them.\n "
-           "The middle two exist only because the two library functions take "
-           "different shapes — one wants a dictionary, the other wants a "
-           "matrix. That is our fault and not theirs; I say so.\n "
-           "sense is where the biology goes in. Get it wrong and the "
-           "classifier inverts.")
+           "Their table is sensor outputs. The classifier is written in "
+           "marker levels. Two steps between them, and one of the two is "
+           "where people get it wrong.\n "
+           "Scaling first, because several bars run past 1.0 in their units. "
+           "Each column gets divided by its own biggest value, so a 1.0 "
+           "means the most of that marker seen in these seven lines. That "
+           "is panel-relative: measure an eighth line and all thirty-five "
+           "numbers move.\n "
+           "Now the conversion, and it is two cases. miR-21 and miR-17-30a "
+           "are HIGH markers \u2014 their modules read high where the "
+           "marker is high, so the level is just the scaled output. The "
+           "other three are NOT markers, and the inversion already happened "
+           "in the biology, so we take one minus the output to get back to "
+           "how much marker is there.\n "
+           "Applying the subtraction to all five inverts the classifier. "
+           "HeLa comes out at 0.000 on miR-21 instead of 1.000. The "
+           "autograder on the problem set checks this.\n "
+           "Then the trap we set up with the raw table earlier. Three cells "
+           "read exactly 0.000. That is not a marker that is absent \u2014 "
+           "it is the line that happened to be the maximum on an inverted "
+           "sensor, which after conversion lands at the bottom.\n "
+           "The four lines of code for this are printed in the problem set "
+           "with the convention beside them, so I do not put them up here.")
 
 
 def _hela_row(d):
@@ -1506,62 +1466,57 @@ def _cut_definition(d):
            "This one is a bare line.")
 
 def _rates(d):
-    d.derivation(
-        None, "segment 3", "build  ·  the two numbers everyone quotes",
-        "Sensitivity and specificity, counted in lines",
-        [
-            ("what gets counted",
-             "TP, FP, TN, FN are counts of CELL LINES",
-             "seven lines here: one positive, six negative"),
-            ("at Xie's 20% cut",
-             "TP = 1,  FP = 2,  TN = 4,  FN = 0",
-             "SKBR3 and T47D land above it, so the circuit kills them"),
-            ("the two ratios",
-             "sens = TP/(TP+FN)      spec = TN/N_{neg}",
-             "= 1 and 4/6 = 0.667, with N_{neg} = 6 negative lines"),
-            ("and the error rate",
-             "FP/N_{neg} = 2/6 = 0.333",
-             "a fraction of LINES — remember that, it matters later"),
-        ],
-        closing="Sensitivity is 1 at every legal cut: the cut is a fraction "
-                "of HeLa's own output.",
-        note="Four counts, two ratios, and the units are the whole point.\n "
-             "Everything here counts CELL LINES. Not cells. We have seven "
-             "lines, one positive and six negative, and every number on this "
-             "slide is a count out of those.\n "
-             "At their 20 percent cut: one true positive, two false positives "
-             "— SKBR3 and T47D — four true negatives, no false negatives. "
-             "Specificity four out of six.\n "
-             "The closing line is the one they will be asked about. "
-             "Sensitivity is one at every cut we are allowed to set, and that "
-             "is because we defined the cut as a fraction of HeLa's own "
-             "output. It is not a statement about how good the markers are.")
+    """The two ratios AND the staircase on one slide. Was a four-step
+    derivation plus `_staircase`; five slides for four counts and a picture.
 
+    WHAT HAD TO SURVIVE: the units (these are counts of CELL LINES, which is
+    the hinge of the whole last third), the counts at Xie's cut, the two
+    ratios, and the reason sensitivity is pinned at 1 -- the cut is a
+    fraction of HeLa's own output, so HeLa cannot fail it. That last one is
+    assessed, and it is a fact about the convention rather than the markers.
 
-def _staircase(d):
+    The staircase figure now carries the argument the derivation used to
+    walk: the count can only change where a negative line's own output sits,
+    so there are six steps and nothing between them, and the 20% cut sits in
+    the widest tread.
+    """
     s = d.light()
-    d.header(s, "segment 3", "build  ·  moving the cut")
-    d.title(s, "The error count is a staircase")
-    d.image_centered(s, FIG + "s26_threshold_staircase.png", top=1.68,
-                     band=4.25)
-    d.foot(s, "Xie Fig. 2D, digitized. The 20% cut sits inside the widest "
-              "tread: from 0.116 to 0.381 of HeLa's output the answer is 2 of "
-              "6 and does not move.")
+    d.header(s, "segment 3", "build  \u00b7  the two numbers everyone quotes")
+    d.title(s, "Sensitivity and specificity, counted in lines")
+    d.image_centered(s, FIG + "s26_threshold_staircase.png", top=1.56,
+                     band=3.30)
+    d.rows(s, [
+        ("the units", "TP, FP, TN, FN are counts of CELL LINES, not cells. "
+                      "Seven here: one positive, six negative."),
+        ("at Xie's 20% cut", "TP 1, FP 2, TN 4, FN 0. Sensitivity 1, "
+                             "specificity 4/6, error rate 2/6."),
+        ("sensitivity cannot fall", "The cut is a fraction of HeLa's own "
+                                    "output, so HeLa always clears it. Our "
+                                    "convention, not the markers."),
+    ], top=4.92, label_w=2.9, bottom=6.75)
     d.notes(s,
-           "The count can only change where a negative line's own output sits, "
-           "so there are six steps and nothing in between.\n "
-           "Their 20 percent cut lands in the widest tread — 0.116 to 0.381, a "
-           "factor of 3.3 — and anywhere in it the answer is two false "
-           "positives. So the cut is not finely tuned, and it could not be: "
-           "there is nothing to tune between the steps.\n "
-           "Zero false positives needs a cut above 0.678, which is most of the "
-           "way to HeLa itself. The coarser grid on the search slide reaches it "
-           "with a step at 0.7, and sensitivity is one at every legal cut.\n "
-           "The dashed line is sensitivity, flat at one, for the reason on the "
-           "last slide.")
+           "Four counts, two ratios, and the units are the whole point.\n "
+           "Everything here counts CELL LINES. Not cells. Seven lines, one "
+           "positive and six negative, and every number in the last third of "
+           "this hour is a count out of those six.\n "
+           "At their twenty percent cut: one true positive, two false "
+           "positives \u2014 SKBR3 and T47D \u2014 four true negatives, no "
+           "false negatives. Specificity four out of six, error rate two out "
+           "of six.\n "
+           "Now the picture, because it explains why those numbers are so "
+           "coarse. The count can only change where one of the negative "
+           "lines actually sits. Six lines, so six steps, and nothing "
+           "between them. Their cut lands in the widest tread \u2014 0.116 "
+           "to 0.381, a factor of three \u2014 and anywhere in it the answer "
+           "is two. The cut is not finely tuned and it could not be, because "
+           "there is nothing to tune.\n "
+           "Zero false positives needs a cut above 0.678, most of the way to "
+           "HeLa itself.\n "
+           "The foot is what they get asked. Sensitivity is one at every cut "
+           "we are allowed to set, because we defined the cut as a fraction "
+           "of HeLa's own output. That is our convention, not a statement "
+           "about the markers.")
 
-
-# --------------------------- segment 4 · better and worse ways to combine ---
 def _question(d):
     s = d.light()
     d.header(s, "segment 4", "question")
@@ -1637,61 +1592,43 @@ def _fig2c(d):
 
 
 def _search(d):
+    """Our search AND the corrected claim on one slide. Was `_search` (a
+    figure with no rows) plus `_answer` (rows with no figure), which is two
+    halves of one argument on two slides.
+
+    Adam chose COMPRESSED ARGUMENTS over stated results, so none of the
+    evidence goes: the grid still shows every subset at every cut, and the
+    three ways the intuition fails are still named with their numbers.
+    """
     s = d.light()
-    d.header(s, "segment 4", "answer  ·  search the choices ourselves")
+    d.header(s, "segment 4", "answer  \u00b7  search the choices ourselves")
     d.title(s, "Which markers matters more than how many")
-    d.image_centered(s, FIG + "s26_grid_and_subset.png", top=1.66, band=4.15)
-    d.foot(s, "At three markers the margin runs 0.48 to 1.96 depending only "
-              "on WHICH three. And whether the search reports success depends "
-              "on the list of cuts it was given.")
-    d.notes(s,
-           "The paper searched subsets too, on the minimal-ratio criterion. "
-           "What it did not do is vary the cut, and that is what we add.\n "
-           "Criterion is the margin — the positive line's output over the best "
-           "negative line's. On the left, all 31 subsets. The line is the best "
-           "subset at each count: 1.00 at one marker, 1.89 at two, 1.96 at "
-           "three, then down to 1.73 and 1.475 at all five. It peaks at "
-           "three.\n "
-           "The shaded band is the rest of the search, down to the worst "
-           "subset of that size. At three markers it runs from 0.48 to 1.96. "
-           "The count buys you a span; which three you pick decides where in "
-           "that span you land. Compare that with the panel we just looked "
-           "at, where their curve only rises.\n "
-           "On the right is something I want them to see before they do the "
-           "problem set. The same function, same panel, same budget — and "
-           "whether it reports success depends on which threshold values were "
-           "in the list it searched. Put 0.7 in the list and it succeeds. "
-           "Leave it out and it fails.\n "
-           "So a design result is a statement about the search. A report that "
-           "does not say what it searched is not reproducible.")
-
-
-def _answer(d):
-    s = d.light()
-    d.header(s, "segment 4", "answer  ·  the claim, corrected")
-    d.title(s, "Three ways the intuition fails here")
+    d.image_centered(s, FIG + "s26_grid_and_subset.png", top=1.58, band=3.30)
     d.rows(s, [
-        ("markers can cost margin", "Dropping two of the five IMPROVES it: "
-                                    "the best three beat all five."),
+        ("markers can cost margin", "Dropping two of the five IMPROVES it. "
+                                    "The best three beat all five."),
         ("which beats how many", "miR-21, miR-17-30a and miR-141 give "
-                                 "1.962×, against 1.475× for all five."),
-        ("and it depends what you searched", "FP = 0, 1 or 2 on the same "
-                                             "panel, depending only on the "
-                                             "list of cuts."),
-    ], top=2.05, label_w=3.4)
-    d.foot(s, "The honest form of the claim: more markers buy specificity "
-              "only when the marker you add separates the line that is "
-              "closest.")
+                                 "1.962x, against 1.475x for all five."),
+        ("and what you searched", "FP = 0, 1 or 2 on the same panel, "
+                                  "depending only on the list of cuts."),
+    ], top=4.92, label_w=3.2, bottom=6.72)
     d.notes(s,
-           "I correct my own claim here and I say that I have taught it.\n "
-           "More biomarkers is not a rule. On this panel the best design uses "
-           "three of the five markers and scores 1.962. All five scores "
-           "1.475, which is the worst of every best-at-each-count subset in "
-           "the search.\n "
-           "The repair is the last line. An extra marker helps when it moves "
-           "the nearest negative line. Whether it does is a fact about the "
-           "panel, not about the number of markers.")
-
+           "We searched it ourselves rather than take their curve.\n "
+           "Thirty-one subsets against the library's cuts. The grid is every "
+           "one of them.\n "
+           "First result, and it contradicts the intuition they just voted "
+           "on: dropping markers can IMPROVE the margin. The best three beat "
+           "all five.\n "
+           "Which three: miR-21, miR-17-30a and miR-141. That is 1.962 "
+           "against 1.475 for the full set. At three markers the margin runs "
+           "from 0.48 to 1.96 depending only on WHICH three, so the count is "
+           "not the variable that matters.\n "
+           "Third one is about the search and not the circuit. Whether it "
+           "reports zero, one or two false positives on this same panel "
+           "depends on the list of cuts we handed it. The answer is a "
+           "property of the grid we chose.\n "
+           "The honest form of the claim: more markers buy specificity only "
+           "when the marker you add separates the line that is closest.")
 
 def _fig3a(d):
     """Xie measured the quantity we just reconstructed. Added 15 Nov 2026.
@@ -1845,81 +1782,72 @@ def _mixture_design(d):
 
 
 def _killing(d):
-    d.derivation(
-        None, "segment 5", "build  ·  scoring the killing",
-        "The two panels differ by 2.5 times",
-        [
-            ("their printed formula",
-             "KE = (no-death − circuit) / (no-death − all-low hBax)",
-             "no killer, the classifier, and hBax under the low sites"),
-            ("the off-target line alone",
-             "KE = 0.145",
-             "HEK293 in its own well — the panel we just saw"),
-            ("in the mixture",
-             "KE = (1906 − 1276) / (1906 − 158) = 0.360",
-             "same cell type, beside its target"),
-            ("the ratio",
-             "0.360 / 0.145 = 2.48",
-             "and the target line barely moves: 0.915 to 0.930"),
-        ],
-        closing="One line at a time looks OPTIMISTIC by 2.5 times — and "
-                "inside one error bar.",
-        note="Their formula, from the supplement. The denominator is their "
-             "hBax-Tgts arm — hBax carrying the three HeLa-low target sites, "
-             "not hBax running free — so it is the most killing that "
-             "construct achieves, not an absolute ceiling.\n "
-             "And the two panels are not the same experiment. Fig. 3C scores "
-             "the AmCyan-positive fraction with 80 ng of hBax; Fig. 4B counts "
-             "DsRed-positive cells with 50 ng. Less hBax in the mixture, and "
-             "it still kills more — which argues the dose is not what moved "
-             "it.\n "
-             "HEK293 on its own scores 0.145. The same line beside HeLa "
-             "scores 0.360. A factor of 2.48, and the target line is "
-             "unchanged — 0.915 to 0.930 — so this is not a delivery "
-             "artifact that moved everything.\n "
-             "The direction is what matters. Characterizing one line at a "
-             "time does not give a noisy estimate of the real rate; it gives "
-             "a systematically LOW one. Every specificity number anyone "
-             "quotes from a per-line assay is optimistic.")
+    """The 2.5x AND everything it cannot settle, on one slide. Was a
+    four-step derivation plus `_guards`.
 
+    I did NOT take the killing run down to two slides as first proposed,
+    because the only way to reach two was to drop `_mixture_design`, and
+    that is a release -- one of three moments in this hour where the room
+    predicts before being told. Seven slides become three instead: the
+    one-at-a-time panel, the release, and this.
 
-def _guards(d):
+    Adam chose compressed arguments over stated results, so the arithmetic
+    stays visible and so do all three confounds. The slide must not let the
+    2.5x read as a measurement of bystander killing: the two experiments
+    differ in dose, reporter and density, and the paper's own error bar does
+    not separate 0.145 from 0.360.
+    """
     s = d.light()
-    d.header(s, "segment 5", "debrief  ·  what this experiment cannot settle")
-    d.title(s, "Three things that factor of 2.5 does not tell us")
+    d.header(s, "segment 5", "build  \u00b7  scoring the killing")
+    d.title(s, "One line at a time looks optimistic by 2.5 times")
+    d.text(s, "KE  =  (no-death  \u2212  circuit)  /  (no-death  \u2212  "
+              "all-low hBax)",
+           M, 1.95, 11.4, 0.52, size=22, bold=True, color=TEAL)
+    d.text(s, "HEK293 alone:  0.145            in the mixture:  "
+              "(1906 \u2212 1276) / (1906 \u2212 158)  =  0.360"
+              "            ratio  2.48",
+           M, 2.62, 11.4, 0.52, size=20, color=INK)
     d.rows(s, [
-        ("mechanism", "Xie names one: high CAGop activity in HEK293. "
-                      "Bystander effects, shared "
-                      "medium, delivery that does not respect the boundary — "
-                      "nothing here separates them."),
-        ("three confounds", "The two experiments differ in more than "
-                            "mixing: 80 ng of hBax against 50, AmCyan read "
-                            "against DsRed, and cell density."),
-        ("a coincidence", "Raw fraction of HEK293 killed in the mixture: "
-                          "1 − 1276/1906 = 33.1%. The false-positive rate at "
-                          "the 20% cut is 33.3%. Different quantities, and "
-                          "the agreement is arithmetic accident."),
-    ], top=2.05, label_w=2.4)
-    d.foot(s, "And Fig. 3C's own SD on 0.145 is 0.267 — the gap to 0.360 is "
-              "0.81 of one SD. The paper's statistics do not separate them.")
+        ("what it might be", "Xie names high CAGop activity in HEK293. "
+                             "Bystander effects, shared medium, delivery "
+                             "that does not respect the boundary \u2014 "
+                             "nothing here separates them."),
+        ("three confounds", "The two experiments differ in more than mixing: "
+                            "80 ng of hBax against 50, AmCyan read against "
+                            "DsRed, and cell density."),
+        ("a coincidence", "1 \u2212 1276/1906 = 33.1% of HEK293 killed in "
+                          "the mixture. The false-positive rate at the 20% "
+                          "cut is 33.3%. Different quantities; the agreement "
+                          "is arithmetic accident."),
+    ], top=3.45, label_w=2.7, bottom=6.35)
+    d.foot(s, "Fig. 3C's own SD on 0.145 is 0.267, so the gap to 0.360 is "
+              "0.81 of one SD. Their statistics do not separate them.")
     d.notes(s,
-           "The effect is a difference between two printed panels, and the "
-           "paper's own error bars do not establish it.\n "
-           "First row first. Fig. 3C plots HEK293 at 0.145 with a standard "
-           "deviation of 0.267 — the arm runs below zero. The gap up to "
-           "0.360 is 0.81 of that one SD. So I can say the two panels differ "
-           "by 2.5 times. I cannot say this paper showed that mixing "
-           "changes the killing, and I say both out loud.\n "
-           "The third row is one I want said out loud because it is a trap I "
-           "nearly fell into. The fraction of HEK293 cells killed in the "
-           "mixture is 33.1 percent. The fraction of negative LINES called "
-           "positive at the 20 percent cut is 2 of 6, which is 33.3 percent. "
-           "Those are not the same quantity — one counts cells, the other "
-           "counts cell lines — and the fact that they agree to three figures "
-           "here is a coincidence.\n "
-           "If anyone in the room spots it and thinks it is confirmation, "
-           "that is exactly the error the next slide is about.")
-
+           "Their formula, their numbers, and then everything it does not "
+           "settle.\n "
+           "Killing efficiency is scored against two controls: no killer at "
+           "all, and hBax put under the low sites so it fires everywhere. "
+           "HEK293 on its own came out at 0.145, which is the panel we just "
+           "looked at.\n "
+           "In the mixture the same cell type scores 0.360. That is two and "
+           "a half times worse, and the target line barely moves \u2014 "
+           "0.915 to 0.930. So measuring one line at a time flattered the "
+           "circuit.\n "
+           "Now the part that matters more than the number. We cannot say "
+           "WHY. Xie names one candidate, high CAGop activity in HEK293. "
+           "Bystander killing, shared medium and delivery that crosses "
+           "between cell types would all look the same here.\n "
+           "And the two experiments are not otherwise matched: eighty "
+           "nanograms of hBax against fifty, a different reporter read, and "
+           "different density. Any of those three moves a killing score.\n "
+           "The coincidence is worth pre-empting because somebody always "
+           "spots it. Thirty-three point one percent of HEK293 died in the "
+           "mixture; our false-positive rate at the twenty percent cut is "
+           "thirty-three point three. Those are different quantities "
+           "measured in different units, and the agreement is an accident.\n "
+           "Last line is the honest one. Their own error bar on 0.145 is "
+           "0.267. The gap to 0.360 is less than one standard deviation, so "
+           "the paper's statistics do not separate the two numbers at all.")
 
 def _floor(d):
     d.derivation(
@@ -2019,6 +1947,77 @@ def _output_vs_outcome(d):
            "instead of killing, broadly agrees — but inside that one panel, "
            "which control you normalize to moves the answer by a factor of "
            "two. When two estimates agree, ask what both had to assume.")
+
+
+def _principles(d):
+    """The transferable rules, stated as rules. Adam, 22 November: the back
+    half "seems unclear... Something about the language makes it hard to
+    understand", and across the review, that the deck steps through very
+    little in the way of DESIGN PRINCIPLES AND TESTS.
+
+    The diagnosis that produced this slide: the front half states its
+    principles on the slides themselves -- a truth table is a contract, the
+    medium only subtracts, a wired-OR of vetoes is an AND of negated
+    literals -- and the back half states none. It performs the analysis and
+    leaves the rule implicit in the work, so a student leaves knowing what
+    Xie's circuit did and with nothing to apply.
+
+    Five rules, and not one of them is a fact about this circuit. Three are
+    the engineering thesis, two the epistemic one. `_ledger` still closes
+    the board-slide loop just before this, because that list is about what
+    WE chose today; this one is about what holds next time.
+    """
+    s = d.light()
+    d.header(s, "segment 6", "close  \u00b7  what transfers")
+    d.title(s, "What transfers to the next circuit")
+    d.rows(s, [
+        ("the medium picks the cheap half", "Where parts only subtract, a "
+                                            "wired-OR of vetoes IS an AND of "
+                                            "negated literals. NOT terms "
+                                            "cost sites on one molecule; "
+                                            "plain literals cost an "
+                                            "inversion chain each."),
+        ("a contract says nothing about the way there", "A truth table fixes "
+                                                        "the settled state. "
+                                                        "Which implementation "
+                                                        "you pick decides "
+                                                        "whether there is a "
+                                                        "hazard on the way "
+                                                        "to it."),
+        ("size a cold start before you build it", "glitch / intended  =  "
+                                                  "brake's build time / "
+                                                  "output's lifetime. Both "
+                                                  "hours, and the ratio is "
+                                                  "not small."),
+        ("specificity belongs to a panel", "N negative lines cannot resolve "
+                                           "an error rate finer than 1/N. "
+                                           "Zero errors is not a rate of "
+                                           "zero."),
+        ("output is not outcome", "A reporter tells you what was made. It "
+                                  "does not tell you what died."),
+    ], top=1.95, label_w=3.6, bottom=6.60)
+    d.notes(s,
+           "Five rules, and none of them is about Xie's circuit. This is "
+           "what I want them to leave with.\n "
+           "First one is the whole synthesis argument in a line. When your "
+           "parts only subtract, vetoes are nearly free \u2014 more sites "
+           "on the same molecule \u2014 and a wired-OR of vetoes is already "
+           "an AND of negated literals. The literals that cost are the plain "
+           "ones, because each needs its own inversion chain.\n "
+           "Second: a truth table is a statement about where you end up. It "
+           "is silent about the route, and the route is where this circuit "
+           "fails.\n "
+           "Third is the one I would most like them to use. You can size a "
+           "cold-start hazard before you build anything: the fraction of a "
+           "lethal dose a bystander receives is the brake's build time over "
+           "the output's lifetime, and the promoter strength cancels.\n "
+           "Fourth and fifth are the measurement half. A specificity number "
+           "is a claim about the panel it was measured on, and six negative "
+           "lines cannot resolve a rate finer than one in six \u2014 which "
+           "is why zero errors is not a rate of zero. And a reporter "
+           "readout is not a killing rate.\n "
+           "Those last two are why a circuit three times more selective than "
+           "ours still misses the budget by eight orders of magnitude.")
 
 
 def _delivery(d):

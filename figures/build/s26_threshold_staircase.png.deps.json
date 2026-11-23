@@ -1,10 +1,10 @@
 {
   "artifact": "s26_threshold_staircase.png",
-  "artifact_sha256": "b9ab906e47301849471bd5ff2be8dedb15b8d30745274758723f852fa8a7a789",
-  "artifact_content": "e5be115d78c58d2bc0e88044d535154aa50d699d6b86bcf466573685e69f8f46",
-  "artifact_bytes": 97775,
+  "artifact_sha256": "2f689d0b2be9a0bc2936bd7deae501e8dd55b4d9306a54ddced222bee5e67df4",
+  "artifact_content": "d0089157f533294a4770ec5912343c494c28b7e5a4ec9b69afb5f7135c742167",
+  "artifact_bytes": 97890,
   "deps": {
-    "figures/s26_therapeutics.py": "77b7c9f8bd73cd793fcbb9f34bedc434de927e05d857ac006b579997e6a00c92",
+    "figures/s26_therapeutics.py": "760e62d58b1537a3dfb977ce457cbb363c7098bd1f75a6335599cb4b19eb10df",
     "figures/style.py": "15402f3871795dbb67af1ef0d87e229426415a0bdf055aac99293d7a1c2ea651"
   },
   "generator": "figures.s26_therapeutics.fig_threshold_staircase"
