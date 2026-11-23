@@ -1,6 +1,6 @@
 <!--
 title: Session 26 — Therapeutic circuits
-subtitle: A home guide, worked after class. Item 1 is three composition rules that disagree and the experiment that would settle them; item 2 is why their Fig. 2C carries two series and what each one commits you to; item 3 is what happens when you remove one marker at a time; item 4 is one panel read two ways, a factor of two apart. Answers come on a separate sheet.
+subtitle: A home guide, worked after class. Item 1 is four measurements of how sensors combine, which disagree, and the experiment that would settle them; item 2 is why their Fig. 2C carries two series and what each one commits you to; item 3 is what happens when you remove one marker at a time; item 4 is one panel read two ways, a factor of two apart. Answers come on a separate sheet.
 session: 26
 -->
 
@@ -29,14 +29,15 @@ turns out to decide how their effects combine, and that is item 1.
 
 ---
 
-## 1. Three rules for combining sensors, and they disagree
+## 1. Four measurements of how sensors combine, and they disagree
 
 Three target sets sit in one 3′ UTR. Each one, on its own, leaves a residual
 output level: call them $r_1$, $r_2$, $r_3$, where $r = 1$ is no repression
 and $r = 0.1$ means ninety percent knocked down. The question is what the
 three leave *together*.
 
-Three answers are on the table, and all three come from measurements.
+Three answers are on the table for that arrangement, and all three come
+from measurements. A fourth, for the other arrangement, is below them.
 
 **Multiplicative.** The sites act independently, so the residuals multiply.
 This is the rule the session used and the one your problem set uses.
@@ -51,11 +52,21 @@ the longest spacers."
 **Stronger than multiplicative.** Xie measured the same arrangement in the
 circuit you spent the hour on, and reports the opposite: "the combined effect
 of all three HeLa-low sensors is generally stronger than a simple prediction
-according to individually measured miRNA activities." His "simple prediction"
-is the product.
+according to individually measured miRNA activities." Their "simple
+prediction" is the product.
 
-**(a)** Write each of the three predictions for the combined residual, in
-symbols, in terms of $r_1$, $r_2$ and $r_3$. For the antagonistic one, say
+**Additive — and this one is the other arrangement.** The three rules above
+are all about target sites sharing a single transcript. The two HeLa-high
+markers do not share one: each acts through its own repressor on its own
+transcript. Measuring those, Xie report something different again — "in
+all-high circuits, the performance seems to reflect an additive function of
+the individual sensor responses" — and the response function they write adds
+the two HeLa-high terms rather than multiplying them. The model the session
+built multiplied all five anyway, which is one of the two reasons it named
+the wrong lines.
+
+**(a)** Write each of the first three predictions for the combined residual,
+in symbols, in terms of $r_1$, $r_2$ and $r_3$. For the antagonistic one, say
 what it reduces to when one site is much stronger than the other two, and when
 all three are about equal.
 
@@ -79,6 +90,14 @@ to the nearest negative line's. Explain why an error in the rule does not
 cancel in that ratio, and say which kind of line — one whose three HeLa-low
 terms are all middling, or one with a single dominant term — is moved more by
 switching from the product to the antagonistic rule.
+
+**(e)** The four answers above are not four answers to one question. Three of
+them are about sites sharing one transcript; the fourth is about modules on
+separate ones. Say what sharing a transcript gives the sites that modules on
+separate transcripts do not share, and why that is the thing that could make
+residuals fail to multiply. Then say which of the two arrangements you would
+expect to be more predictable from its parts measured alone — and why that is
+awkward news for a classifier that needs both kinds at once.
 
 ---
 
@@ -121,7 +140,7 @@ line's output over the runner-up's.
 
 | configuration | argmax | runner-up | margin |
 |---|---|---|---|
-| all five | HeLa | T47D | — |
+| all five | HeLa | T47D | 1.475× |
 | drop miR-21 | **T47D** | HeLa | 1.128× |
 | drop miR-17-30a | HeLa | T47D | 1.419× |
 | drop miR-141 | HeLa | MCF-7 | 1.221× |
