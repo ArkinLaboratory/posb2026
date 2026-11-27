@@ -510,6 +510,46 @@ def check_repo(rep):
         rep.add(OK if ok else FAIL, label, "" if ok else tail(out, 6))
 
 
+# ------------------------------------------------------------- git state ---
+#
+# Week 15 was built, reviewed and taught from one disk: 55 files never
+# committed, 22 commits never pushed, and a commit that imported a module it
+# did not contain. status.py and check_doc_links.py had been printing
+# "untracked" for weeks; nothing that blocks a release looked. Then a scoped
+# fix missed four *modified* tracked files (paper_figures.yaml, theme.py)
+# that the new figures depended on.
+#
+# So this is repo-wide, covers modified as well as untracked, and fails. If
+# work-in-progress for a later session makes it red, commit the WIP: a
+# release is a statement about what a fresh clone can build.
+
+def _git(repo, *args):
+    p = subprocess.run(["git", "-C", str(repo), *args],
+                       capture_output=True, text=True)
+    return p.returncode == 0, p.stdout.rstrip("\n")
+
+
+def check_git(rep):
+    for repo, name in [(ROOT, "public"), (ROOT / "private", "private")]:
+        ok, _ = _git(repo, "rev-parse", "--git-dir")
+        if not ok:
+            rep.add(FAIL, f"{name} repo", f"{repo} is not a git repository")
+            continue
+        ok, out = _git(repo, "status", "--porcelain", "--untracked-files=all")
+        dirty = [l for l in out.splitlines() if l.strip()]
+        rep.add(FAIL if dirty else OK,
+                f"{name}: nothing uncommitted (modified or untracked)",
+                (f"{len(dirty)} path(s): " + "; ".join(l[3:] for l in dirty[:6])
+                 + (" ..." if len(dirty) > 6 else "")) if dirty else "")
+        ok, ahead = _git(repo, "rev-list", "--count", "@{u}..HEAD")
+        if not ok:
+            rep.add(FAIL, f"{name}: has an upstream", "no tracking branch; push -u")
+        else:
+            n = int(ahead)
+            rep.add(FAIL if n else OK, f"{name}: everything pushed",
+                    f"{n} commit(s) not on the remote; git push" if n else "")
+
+
 # ------------------------------------------------- the platform, imported ---
 #
 # Everything above this line asks about files. These three gates ask about
@@ -815,6 +855,7 @@ def main():
         check_ps(a.ps, rep)
         check_reader_brief(a.ps, rep)
     check_repo(rep)
+    check_git(rep)
     # Repo-wide and cheap (file reads, no subprocess), so they run on every
     # invocation for the same reason check_repo does: a gate you have to
     # remember a flag for is a gate that is not on when it matters.

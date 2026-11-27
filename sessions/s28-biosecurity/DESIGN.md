@@ -43,7 +43,7 @@ Notes do not supply missing lessons.
 Implementation: `decks/_s28_tutorial.py`, called by
 `decks/s28_biosecurity.py`. Pre-tutorial files are preserved under
 `_scratch/s28-tutorial-20261127/before/`. Current acceptance belongs in
-`GAUNTLET-2026-11-27-TUTORIAL.md`; the previous acceptance is historical.
+`private/review/s28-gauntlet-2026-11-27-tutorial.md`; the previous acceptance is historical.
 
 ## Governing decision, 27 November
 
@@ -169,4 +169,4 @@ independent work and course arc, not merely each block's ten-minute ceiling.
 Build only the selected S28 deck and handouts. Verify rendered artifacts and
 dependency sidecars directly. Never run git, global rebuilds or build_decks
 with --help. Taught records remain separate. The current draft's acceptance
-record belongs in GAUNTLET-2026-11-27-TUTORIAL.md.
+record belongs in private/review/s28-gauntlet-2026-11-27-tutorial.md.
