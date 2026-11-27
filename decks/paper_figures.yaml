@@ -1733,3 +1733,265 @@ weiss_invivo_survival:
   shows: "percent survival to day 20 for no treatment, non-replicating virus, constitutive replication, conditional (classifier-controlled) replication, and conditional plus therapy"
   used_in: ["s26"]
   note: "The classifier-controlled groups are the only ones still near 100% at day 18. n = 5 per group, so one death moves a line 20 points -- the same resolution problem as six cell lines, which is where the session should land it. Unpublished; used with permission."
+
+# --- Zhang, Wang, Xu, Wei, Liu, Hu & Wang, Nat Commun 14:6309 (2023) --------
+# "Deep flanking sequence engineering for efficient promoter design using
+# DeepSEED"  doi:10.1038/s41467-023-41899-y  ·  session 27's assigned reading
+#
+# The hit rate the session turns on is in Fig. 5: twelve 3-tetO designs were
+# built, and the fraction that beat the template depends on which property you
+# asked for -- 75% on induced activity, 50% on fold-change, four of twelve on
+# both. Counts verified against the percentages in sessions/s27-*/NUMBERS.md.
+
+zhang2023_fig1:
+  figure: "Fig. 1"
+  shows: "the DeepSEED architecture -- expert 'seed' motifs in, cGAN fills the flanking sequence, DenseNet-LSTM predictor scores it, genetic algorithm searches"
+  used_in: ["s27"]
+  note: "This is the overview/design figure, not a data panel. It carries the step the session is about: the PREDICTOR is what decides which designs get built."
+
+zhang2023_fig3cd:
+  figure: "Fig. 3c,d"
+  shows: "constitutive promoters in E. coli -- Control-1 (random flanks), Control-2 (motifs kept, rest randomised) and DeepSEED on three backbones; and DeepSEED (n=48) against the whole-sequence method of Wang et al. 2020 (n=16)"
+  used_in: ["s27"]
+  note: "The three-way comparison: expert knowledge alone, model alone, both. Answers the student question 'why not just use the model'. 6.73-fold is the DeepSEED-over-whole-sequence average."
+
+zhang2023_fig5c:
+  figure: "Fig. 5c"
+  shows: "the twelve 3-tetO DeepSEED designs in HEK293 against the 3-tetO template and the 7-tetO TRE promoter, induced activity against fold-change"
+  used_in: ["s27"]
+  note: "Stop 1's release reads off this panel. Measured in cells by flow cytometry -- say so on the slide."
+
+zhang2023_fig4c:
+  figure: "Fig. 4c"
+  shows: "induced promoter activity (left) and fold-change (right) for the origin, substitution and DeepSEED groups at two, three and four lacO sites"
+  used_in: ["s27"]
+  note: "Appendix only. The panel behind the hour's leak claim: 8.96-fold on induced activity at 2 lacO against 0.61-fold on fold-change, p = 0.1, which the paper (p. 7) attributes to higher uninduced expression. The leak measurement itself is Supplementary Fig. 16a and is not in the PDF."
+
+zhang2023_fig5d:
+  figure: "Fig. 5d"
+  shows: "the 7-tetO combination promoters -- eight double and ten triple combinations of optimised 3-tetO flanking sequences"
+  used_in: ["s27"]
+  note: "The check set: 18 built, 77.8% / 83.3% / 72.2%. Cut before Fig. 5c if the hour is short."
+
+# --- Esvelt, Carlson & Liu, Nature 472:499-503 (2011) -----------------------
+# "A system for the continuous directed evolution of biomolecules"
+# doi:10.1038/nature09929  ·  taught from, NOT assigned -- full setup required
+#
+# NOTE the text layer flattens superscripts: the paper's 10^167-fold net
+# dilution extracts as "10167" and ~10^8 as "108". Confirmed by arithmetic --
+# 555 phage population doublings is 10^167. Do not read numbers off an extract.
+
+esvelt2011_fig1:
+  figure: "Figure 1"
+  shows: "the PACE system in one lagoon -- host cells flowing through, selection phage lacking gene III, the accessory plasmid supplying pIII only when the evolving gene is active, the mutagenesis plasmid"
+  used_in: ["s27"]
+  note: "The architecture frame, and its own caption carries the chassis mechanism: 'Host cells flow out of the lagoon on average faster than they can replicate, confining the accumulation of mutations to replicating phage.' Stop 3 reuses this figure's three parts."
+
+esvelt2011_fig3a:
+  figure: "Figure 3a"
+  shows: "the PACE schedule for T3-promoter recognition -- hybrid T7/T3 accessory plasmid 60 h, complete T3 48 h, high-stringency very-low-copy T3 84 h, with the mutagenesis inducer marked"
+  used_in: ["s27"]
+  note: "This IS stop 2's debrief. The room is asked what to do when the selection fails; this panel is the answer the authors built. Durations sum to the stated 192 h / 8 days."
+
+esvelt2011_fig3bc:
+  figure: "Figure 3b,c"
+  shows: "activity in cells of T7 RNAP variants from lagoons 1 and 2 at 48, 108 and 192 h, on the T7 and the T3 promoter, with wild-type T7 RNAP on its own promoter set to 100"
+  used_in: ["s27"]
+  note: "Starting enzyme is undetectable (<3%) on T3; evolved variants exceed 200% at 108 h and 600% after high-stringency. Measured by subcloning into a lacZ reporter -- a cell assay, not purified protein."
+
+esvelt2011_fig3d:
+  figure: "Figure 3d"
+  shows: "the mutations that became predominant in each of the two initially identical lagoons, by timepoint"
+  used_in: ["s27"]
+  note: "The two lagoons diverged within 24 h. This is the 'you do not control the path' row of the session's table -- a single run is a sample, not a result."
+
+# --- Ravikumar, Arzumanyan, Obadi, Javanpour & Liu, Cell 175:1946 (2018) ----
+# "Scalable, Continuous Evolution of Genes at Mutation Rates above Genomic
+# Error Thresholds"  doi:10.1016/j.cell.2018.10.021  ·  taught from, not assigned
+#
+# NOTE the text layer maps the tilde to a control byte: the paper says
+# ~100,000-fold and ~1 x 10^-5 substitutions per base, and an extract reads
+# them as exact. Keep the tilde on every slide.
+
+ravikumar2018_fig1:
+  figure: "Figure 1"
+  shows: "OrthoRep -- the orthogonal pair, TP-DNAP1 replicating the cytoplasmic linear plasmid p1 and not genomic DNA, and the engineering of highly error-prone TP-DNAP1 variants"
+  used_in: ["s27"]
+  note: "The frame for stop 3's second column. The whole idea is one word: orthogonal. Define 'replicon' on this slide."
+
+ravikumar2018_fig2:
+  figure: "Figure 2"
+  shows: "OrthoRep crossing mutation-induced error thresholds -- p1 mutation rates against genomic rates, and the pol3-01 delta-msh6 genomic mutator whose rate fell across replicates"
+  used_in: ["s27"]
+  note: "This is the evidence for the session-23 correction: a genomic mutator sheds itself, an orthogonal one does not. The error threshold is the quantity session 23 derived."
+
+ravikumar2018_fig3:
+  figure: "Figure 3"
+  shows: "high-throughput evolution of PfDHFR resistance to pyrimethamine in 90 independent 0.5 mL cultures, drug concentration raised in steps"
+  used_in: ["s27"]
+  note: "Ninety replicates is what makes this a distribution rather than a trajectory. Contrast directly with Esvelt's two lagoons."
+
+ravikumar2018_fig5:
+  figure: "Figure 5"
+  shows: "alternative evolutionary trajectories directed by a synonymous mutation in PfDHFR"
+  used_in: ["s27"]
+  note: "Stop 3's 'did not ask for it' row: synonymous changes were adaptive, by reducing translational suppression from PfDHFR binding its own message. No model of the active site proposes this route."
+
+# --- session 27, panels added 26 November 2026 -----------------------------
+# The twelve keys the session plan named were whole figures; the built deck
+# uses panels, because a whole figure at slide size puts its own type at a
+# third of the body floor. All are cut by tools/extract_s27_panels.py.
+
+zhang2023_fig1a:
+  figure: "Fig. 1a"
+  shows: "the two stages -- expert seed in, cGAN writes the flanks, DenseNet-LSTM predictor scores, genetic algorithm searches"
+  used_in: ["s27"]
+  note: "The architecture frame. Nothing on this panel is measured; say so on the slide."
+
+zhang2023_fig3a_seed:
+  figure: "Fig. 3a (detail, the expert-knowledge step)"
+  shows: "RNA polymerase with sigma factor, the -35 and -10 elements, and the 'seed' assembled from them"
+  used_in: ["s27"]
+  note: "The session-6 promoter, redrawn by the authors. Used to define flanking sequence before the word is argued with."
+
+zhang2023_fig5ab:
+  figure: "Fig. 5a,b"
+  shows: "the Dox-inducible pipeline, and the three-site template whose optimised flanks are recombined into seven-site promoters"
+  used_in: ["s27"]
+  note: "What they built and measured, before the release reads the result off Fig. 5c."
+
+esvelt2011_fig3b:
+  figure: "Figure 3b"
+  shows: "lagoon 1 -- activity in cells of isolated T7 RNAP variants on the T7 and T3 promoters, at 48, 108 and 192 h"
+  used_in: ["s27"]
+  note: "AXIS RUNS TO 2,000. Never place beside Fig. 3c without saying so: 3c runs to 800 and the bars are not comparable across the two."
+
+esvelt2011_fig3c:
+  figure: "Figure 3c"
+  shows: "lagoon 2, the same measurement"
+  used_in: ["s27"]
+  note: "AXIS RUNS TO 800. The paper's >200% and >600% figures track this lagoon; lagoon 1 runs past 1,400%."
+
+ravikumar2018_fig1a:
+  figure: "Figure 1A"
+  shows: "OrthoRep -- the cytoplasmic linear plasmid p1 and its own polymerase TP-DNAP1, which does not replicate the genome"
+  used_in: ["s27"]
+  note: "The frame for the orthogonality argument. 'Replicon' is defined on this slide."
+
+ravikumar2018_fig1c:
+  figure: "Figure 1C"
+  shows: "mutation rates on p1 (bars) against the genome of the same cells (red dots), for a panel of TP-DNAP1 variants"
+  used_in: ["s27"]
+  note: "The ~100,000-fold separation, measured. Crop stops above the journal's own red caption line -- check that after any re-crop."
+
+ravikumar2018_fig2b:
+  figure: "Figure 2B"
+  shows: "a wild-type control, four viable genomic mutator strains at 15 and 82-90 generations, and OrthoRep at 65 and 90"
+  used_in: ["s27"]
+  note: "The genomic mutators shed their own mutator -- 284-fold on average. OrthoRep is a GROUP of bars at the right, not a pair."
+
+ravikumar2018_fig3a:
+  figure: "Figure 3A"
+  shows: "the strain and the pyrimethamine schedule, 100 uM to 3 mM over 13 passages, x 90 replicates"
+  used_in: ["s27"]
+  note: "Ninety replicates is what makes the result a distribution. Fig. 3B is the matrix and is appendix-only -- its row labels need a screen."
+
+ravikumar2018_fig3b:
+  figure: "Figure 3B"
+  shows: "every mutation found in 78 adapted populations; orange marks synonymous changes"
+  used_in: ["s27"]
+  note: "APPENDIX ONLY. Shows that synonymous changes appear singly -- none of the seven pervasive changes is one."
+
+ravikumar2018_fig5b:
+  figure: "Figure 5B"
+  shows: "percentage of replicate populations carrying each mutation, from the wild-type S108 codon and from a synonymously recoded one"
+  used_in: ["s27"]
+  note: "The measured half of the synonymous result: S108N 94% -> 0%, D54N 14% -> 100%. The recoding is the authors' own, not a mutation they observed."
+
+# Session 28: corrected Hutchison paper, held privately.
+hutchison2016_fig3b:
+  figure: "Fig. 3B"
+  shows: "Syn1.0 gene classification counts from transposon mutagenesis"
+  used_in: ["s28"]
+  note: "Fig. 3B counts, n 432 / e 240 / ie 48 / i 126 / in 55, summing to the 901 annotated genes. Tn5 insertion phenotype, one gene at a time; the caption names n- and in-genes as the deletion candidates."
+hutchison2016_fig5:
+  figure: "Fig. 5"
+  shows: "Syn3.0 protein similarity matches by organism and functional annotation class"
+  used_in: ["s28"]
+  note: "Unknown function is not the same as absence of a homolog."
+
+hutchison2016_fig7b:
+  figure: "Fig. 7B"
+  shows: "Fluorescence-derived growth of syn1.0 and syn3.0 under the paper's conditions"
+  used_in: ["s28"]
+  note: "Fitted doubling times 63 and 178 minutes, not a universal genome-size law."
+
+# S28 biosecurity restructure: original count insets, no scatter or target panels.
+wittmann2025_tool1_before_counts:
+  figure: "Fig. 3, Tool 1, Unpatched count inset"
+  shows: "Published software flag counts: 17597 flagged and 57370 unflagged"
+  used_in: ["s28"]
+  note: "Original count inset only; scatter omitted. Plotted cohort totals 74967. No biological activity measurement."
+wittmann2025_tool1_after_counts:
+  figure: "Fig. 3, Tool 1, Patched count inset"
+  shows: "Published software flag counts: 51207 flagged and 23760 unflagged"
+  used_in: ["s28"]
+  note: "Original count inset only; scatter omitted. Same plotted cohort, not the full generated cohort."
+wittmann2025_flag_legend:
+  figure: "Fig. 3, Column 1 flag legend"
+  shows: "Original red flagged and blue unflagged legend"
+  used_in: ["s28"]
+
+# S28 tutorial originals; extractor tools/extract_s28_tutorial_figures.py.
+s28tutorial_hutchison_growth:
+  figure: "Fig. 7B (corrected paper, PDF page 8)"
+  shows: "Original DNA-fluorescence growth measurements for syn1.0 and syn3.0"
+  used_in: ["s28"]
+  note: "RFU measures DNA accumulation; logarithmic y axis. Fitted doubling times 63 and 178 min under the paper's conditions."
+s28tutorial_gaut_microscopy:
+  figure: "Fig. 3m,n (PDF page 17; caption page 18)"
+  shows: "Original generation-five microscopy: complete cycle versus combined no-replication/no-feeding control"
+  used_in: ["s28"]
+  note: "2026 preprint. Green GFP, red membrane dye; 20 micrometre bars. Mechanical division and supplied ribosomes. Microscopy alone does not measure DNA replication."
+s28tutorial_gaut_newdna:
+  figure: "Fig. 3i, GFP DNA measurement"
+  shows: "Original generation-five new GFP-plasmid DNA measurement, all four controls"
+  used_in: ["s28"]
+  note: "2026 preprint. Y axis nM; qPCR of newly made DNA. Requires original legend or exact symbol definitions. One plasmid measurement does not establish whole-genome completeness."
+s28tutorial_gaut_reporter:
+  figure: "Fig. 3l"
+  shows: "Original generation-five GFP fluorescence, all four controls"
+  used_in: ["s28"]
+  note: "2026 preprint. Y axis RFU; points individual samples, bars means. Reporter fluorescence is not DNA replication or autonomous reproduction."
+s28tutorial_gaut_legend:
+  figure: "Fig. 3 condition legend"
+  shows: "Original four symbols and condition labels"
+  used_in: ["s28"]
+  note: "Shared by Fig. 3i,l,m,n. Replication and feeding are separate factors."
+s28tutorial_wittmann_tool1_before:
+  figure: "Fig. 3 Tool 1 before update"
+  shows: "Original complete scatter with shared tick strips and legend reassembled"
+  used_in: ["s28"]
+  note: "tools/extract_s28_tutorial_screen.py. Axis titles restated on slide; data unaltered. Predicted quantities and software flags, no biological activity measurement."
+s28tutorial_wittmann_tool1_after:
+  figure: "Fig. 3 Tool 1 after update"
+  shows: "Original complete scatter with shared tick strips and legend reassembled"
+  used_in: ["s28"]
+  note: "tools/extract_s28_tutorial_screen.py. Axis titles restated on slide; data unaltered. Same plotted cohort, not full generated cohort."
+s28tutorial_gibson_microscopy:
+  figure: "Fig. A8-5E,F in official reprint"
+  shows: "Original synthetic-genome cell (E) and wild-type donor-species cell (F) microscopy"
+  used_in: ["s28"]
+  note: "Both scale bars 500 nm. Different staining preparations; wild-type image was made in 2006. Similar morphology alone cannot establish genome identity or de novo cytoplasm. Not recipient-versus-transplant comparison."
+s28tutorial_mandell_escape:
+  figure: "Fig. 2, lower escape-frequency plot (published PDF page 2)"
+  shows: "Original measured escape frequencies at days 1, 2 and 7, with cohort assay limits and undetectable-result strip"
+  used_in: ["s28"]
+  note: "Colonies per plated CFU; log y axis. Assay lacked required supply and inducer. Error bars SEM, three technical replicates. This plot's cohort limits differ from the separate 14-day 2.2e-12 result. Upper doubling-time panel cropped out; data, genotype labels and legend retained."
+
+# Added for the real benign sequence comparison in S28.
+s28tutorial_andersen_decay:
+  figure: "Fig. 3A (PDF page 6, journal page 2245)"
+  shows: "Original relative GFP fluorescence decay in E. coli, with all panel A curves retained"
+  used_in: ["s28"]
+  note: "Andersen et al. 1998. AAV square and ASV cross are the taught comparison. Initial fluorescence 100%; logarithmic y axis. Reported apparent half-lives about 60/110 min from the 10–80 min interval; no new fit. Panel B omitted. No biosecurity screen was tested on these reporters."

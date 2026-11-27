@@ -1490,8 +1490,26 @@ class Deck:
         # blurb box ends 0.02 in before it. Session 24 carries two required
         # papers plus four optional, so session 23's box is six rows and
         # cannot share a slide at any row height.
+        # row_h USED to be a pair of hand-set constants, 0.74 and 0.56. They
+        # were measured against the literal sizes below (14 for the citation,
+        # 12.5/11.5 for the blurb) and then scale() started mapping those onto
+        # the legibility floors -- 14 -> 20 and both blurb sizes -> 16 -- so
+        # every box in this card became shorter than one line of the type it
+        # holds, and the ink rendered outside it into the next row. Measure
+        # instead: ask each row how tall it actually is and pitch the card to
+        # the largest. Never shrink below the old constants, so a card that
+        # fitted before still fits.
+        CITE_H = TYPE["body"] / 72.0 * LINE
+        one = TYPE["caption"] / 72.0 * LINE
+        cite_x_probe = M + 1.5
+        blurb_w = W - M - 0.2 - cite_x_probe
+        floor = 0.74 if len(rows) <= 2 else 0.56
         if row_h is None:
-            row_h = 0.74 if len(rows) <= 2 else 0.56
+            tall = max(text_height(r.get("slide_focus")
+                                   or first_sentence(r.get("focus")) or "",
+                                   blurb_w, TYPE["caption"])
+                       for r in rows)
+            row_h = max(floor, CITE_H + max(tall, one) + 0.04)
         h = 0.52 + row_h * len(rows)
         # The box grows with the number of readings, and a deck written when
         # there was one paper will happily run it off the bottom when a second
@@ -1513,17 +1531,53 @@ class Deck:
             tag = "READ" if r["required"] else "OPTIONAL"
             # AMBER on the dark card measured 3.6:1 -- below AA. CYAN/MINT
             # both clear 4.5:1 on this background.
-            self.text(s, tag, M + 0.3, yy + 0.02, 1.05, 0.26, size=11,
+            # TAG_W is the tag column, and CITE_X is where the citation
+            # starts. They were 1.05 and 1.3 against a box starting at
+            # M + 0.3 -- so the tag box ended at M + 1.35 and overlapped the
+            # citation by 0.05in on every row of every assignment card. With
+            # "READ" the tag text stops well short and nothing shows; with
+            # "OPTIONAL" it does not, and the two run together on any machine
+            # whose fonts set that word even slightly wide. slide_fit does not
+            # catch it -- it measures the boxes the builder declares, and
+            # these two were declared overlapping. Six decks carry an OPTIONAL
+            # tag (s9, s12, s16, s23, s24, s27); session 27 had a per-slide
+            # patch nudging the citation by hand, which is fixed here instead.
+            # Keep CITE_X >= M + 0.3 + TAG_W.
+            TAG_W, CITE_X = 1.05, M + 1.5
+            self.text(s, tag, M + 0.3, yy + 0.02, TAG_W, 0.26, size=11,
                       bold=True,
                       color=(CYAN if dark else AMBER) if r["required"] else MUTED)
-            self.text(s, short_cite(r), M + 1.3, yy, W - 2 * M - 1.7, 0.28,
-                      size=14, bold=True, color=WHITE if dark else INK)
+            self.text(s, short_cite(r), CITE_X, yy, W - M - 0.2 - CITE_X,
+                      CITE_H, size=14, bold=True,
+                      color=WHITE if dark else INK)
             # `slide_focus` if readings.yaml supplies one, else the first
             # sentence of `focus`. The focus text is written for the
             # readings page and runs long; on a slide it clipped.
             blurb = r.get("slide_focus") or first_sentence(r.get("focus"))
-            self.text(s, blurb, M + 1.3, yy + 0.28,
-                      W - 2 * M - 1.7, 0.44 if row_h > 0.6 else 0.26,
+            # A blurb that wraps past its box does not get clipped -- it
+            # renders outside, into the NEXT row's citation, and the only
+            # thing that notices is a person looking at the slide. Font
+            # metrics differ between machines, so a blurb that fits where the
+            # deck was built can wrap where it is presented. Say so at build
+            # time, with the number of characters to cut.
+            bw = W - M - 0.2 - CITE_X
+            # The packed row height declared a 0.26in blurb box while one
+            # line of caption type is 0.269in, so the box was shorter than a
+            # single line could ever be: it reported zero lines of capacity
+            # and rendered its ink outside itself. Floor it at one line. The
+            # row still fits -- 0.28 for the citation plus one line is 0.549
+            # against a 0.56 packed row.
+            need = text_height(blurb, bw, TYPE["caption"])
+            bh = max(need, one)
+            # The row was pitched to hold this, so a warning here means the
+            # caller forced row_h and the blurb no longer fits under it.
+            if CITE_H + bh > row_h + 0.02:
+                fits = max(1, int((row_h - CITE_H) / one))
+                print(f"  !! reading blurb for {r.get('key', '?')} needs "
+                      f"{need / one:.0f} lines in {fits}; cut about "
+                      f"{max(1, len(blurb) - line_cap(bw, TYPE['caption']) * fits)} "
+                      f"characters: {blurb[:50]!r}")
+            self.text(s, blurb, CITE_X, yy + CITE_H, bw, bh,
                       size=12.5 if row_h > 0.6 else 11.5,
                       italic=True, color=MINT if dark else BODY)
         return y + h

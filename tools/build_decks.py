@@ -53,7 +53,7 @@ DECKS = ["s01_specification", "s02_substrate", "s03_modeling_i",
          "s14_review", "s16_logic", "s17_parts", "s18_protein", "s19_resources",
          "s20_metabolic", "s21_retroactivity", "s22_control",
          "s23_evolution", "s24_communities", "s25_populations",
-         "s26_therapeutics"]
+         "s26_therapeutics", "s27_ml_specification", "s28_biosecurity"]
 OUT = ROOT / "private" / "build" / "decks"
 
 def unregistered():
@@ -280,7 +280,10 @@ def main():
                       f"{over}in too tall for the slide; it has been moved up "
                       f"and probably now overlaps. Reflow that slide.")
         if deck.segments:
-            rows, sm = deck.pacing()
+            rows, sm = deck.pacing(total=80 if deck.session == 28 else 89)
+            if deck.session == 28 and sum(r["minutes"] for r in rows) > 80:
+                thin_total += 1
+                print("  !! Session 28 exceeds the course's 80-minute budget")
             board = (f";  {sm['board_min']} min at the board"
                      if sm.get("board_min") else "")
             print(f"  pacing: {sm['exposition_min']} min exposition over "
