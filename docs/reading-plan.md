@@ -242,16 +242,12 @@ structure, which this course has not taught.
 what fraction of designs worked, because that number is the session.
 
 ### S28 · Thu Dec 3 · Biosecurity and governance
-**No candidate.** This is the one session with nothing proposed, and I will not
-invent one. The session's stated subject — why sequence-similarity screening
-fails on generated sequences — is recent and contested enough that the reading
-should be chosen deliberately rather than pattern-matched. It is also the
-session where a badly chosen reading does the most harm.
 
-Three directions, none verified: a paper on the limits of nucleic-acid synthesis
-screening; a red-team study of biodesign-tool safeguards; or a governance
-document rather than a paper, read as a technical specification and criticised
-as one. **Adam's call, and it needs a literature search of its own.**
+The reading choices have been made. Wittmann et al. (2025) is required;
+Gaut et al. (2026), a preprint, is optional. The authoritative citations,
+links and student reading prompts are in `readings.yaml` and the generated
+[reading list](readings.md). Both papers are on disk. The session design and
+source qualifications are in `sessions/s28-biosecurity/`.
 
 ---
 
@@ -265,7 +261,7 @@ as one. **Adam's call, and it needs a literature search of its own.**
 | S18 | Page count and override for Mishra 2021. |
 | S24 | Balagaddé (canonical, deposited model) or Li (recent, deposited data, over cap). |
 | S26 | Xie (selectivity) or Tousley (threshold sharpness). |
-| S28 | Everything. Needs its own search. |
+| S28 | Settled: Wittmann required; Gaut optional. See the reading list. |
 
 Once these are settled the entries go into `readings.yaml` and
 `tools/build_readings.py` regenerates the student-facing table. Nothing is

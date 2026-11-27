@@ -832,6 +832,24 @@ readings:
         access.
 
   s28:
+    - key: gibson2010
+      cite: "Gibson, D. G. et al. Creation of a Bacterial Cell Controlled by a Chemically Synthesized Genome. Science 329, 52–56 (2010)."
+      short: "Gibson et al., Science 2010"
+      doi: "10.1126/science.1190719"
+      url: "https://www.ncbi.nlm.nih.gov/sites/books/NBK84435/"
+      pages: 5
+      required: false
+      focus: >-
+        Optional: the abstract and discussion. What did the synthetic genome
+        control, and what came from the existing recipient cell? We use this
+        conceptual distinction, not the experimental method.
+      why: >-
+        Cell reboot distinguishes synthetic-genome control from construction
+        of all cellular machinery. It establishes neither containment nor
+        screening performance. Paywalled with no deposit -- the free NCBI
+        Bookshelf reproduction at the url above is the student route, so no
+        PDF is posted.
+
     - key: gaut2026
       cite: "Gaut, N. J., Deich, C., Cash, B., Hoog, T., Engelhart, A. E. & Adamala, K. P. A chemically defined synthetic cell capable of growth and replication. bioRxiv 2026.07.01.735724 (2026)."
       short: "Gaut et al., bioRxiv 2026"
@@ -839,7 +857,7 @@ readings:
       url: "https://doi.org/10.64898/2026.07.01.735724"
       pages: 26
       required: false
-      slide_focus: "A 90 kbp genome on seven plasmids, in a liposome that feeds, grows and divides."
+      slide_focus: "A 90 kbp genome in a liposome that feeds, grows and divides."
       focus: >-
         The abstract, then the division sections, and read them against each
         other. The abstract claims genetically encoded division. In the text,
@@ -862,6 +880,45 @@ readings:
         the text says the genome is on seven plasmids in one place and eight in
         another, and a figure caption says seven.
 
+    - key: hutchison2016
+      cite: "Hutchison, C. A. 3rd, Chuang, R.-Y., Noskov, V. N., Assad-Garcia, N., Deerinck, T. J., Ellisman, M. H., Gill, J., Kannan, K., Karas, B. J., Ma, L., Pelletier, J. F., Qi, Z.-Q., Richter, R. A., Strychalski, E. A., Sun, L., Suzuki, Y., Tsvetanova, B., Wise, K. S., Smith, H. O., Glass, J. I., Merryman, C., Gibson, D. G. & Venter, J. C. Design and synthesis of a minimal bacterial genome. Science 351(6280), aad6253 (2016)."
+      short: "Hutchison et al., Science 2016"
+      doi: "10.1126/science.aad6253"
+      url: "https://doi.org/10.1126/science.aad6253"
+      pages: 12
+      required: false
+      slide_focus: "473 genes, and 149 of them with no specific function anyone could assign."
+      focus: >-
+        Optional background for the compact cell comparison. Read the summary
+        and discussion of conditional essentiality. Why does viability after
+        one deletion not establish viability after two? The 149 count describes
+        the functions assigned in 2016, not a current census of unknown functions.
+      why: >-
+        This related case shows what a reduced viable genome establishes.
+        S28 centers biosecurity; this paper supports the compact comparison
+        with cell reboot and the Gaut synthetic cell.
+
+    - key: mandell2015
+      cite: "Mandell, D. J., Lajoie, M. J., Mee, M. T., Takeuchi, R., Kuznetsov, G., Norville, J. E., Gregg, C. J., Stoddard, B. L. & Church, G. M. Biocontainment of genetically modified organisms by synthetic protein design. Nature 518, 55-60 (2015)."
+      short: "Mandell et al., Nature 2015"
+      doi: "10.1038/nature14121"
+      url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4422498/"
+      pages: 6
+      required: false
+      slide_focus: "Redesigned enzymes that need a supplied building block, and the escape rate bounding it."
+      focus: >-
+        Optional background for the containment case. Read the abstract and
+        Fig. 2's lower plot: growth with and without the supplied non-standard
+        amino acid. Then find the prolonged-assay result and its detection
+        limit. Escape here means growth without the required supply under the
+        assay, not physical departure from a vessel.
+      why: >-
+        The session's one measured containment result, against Wittmann's
+        measured screening result. It supplies what a construction paper
+        cannot: an organism observed for a fixed time at a stated detection
+        limit, so the bound is finite and explicit. Free author manuscript in
+        PMC; the subscription version is at the DOI.
+
     - key: wittmann2025
       cite: "Wittmann, B. J., Alexanian, T., Bartling, C., Beal, J., Clore, A., Diggans, J., Flyangolts, K., Gemler, B. T., Mitchell, T., Murphy, S. T., Wheeler, N. E. & Horvitz, E. Strengthening nucleic acid biosecurity screening against generative protein design tools. Science 390(6768), 82-87 (2025)."
       short: "Wittmann et al., Science 2025"
@@ -870,9 +927,10 @@ readings:
       pages: 6
       required: true
       focus: >-
-        The detection rates before and after the patches. Treat the screening
-        pipeline as a classifier and come able to say what its false-negative
-        rate was, on what input, and who pays when it misses.
+        Treat the screening pipeline as a classifier. Compare its performance
+        on the original proteins and redesigned variants, and ask what input
+        the reported miss rates describe. Who bears the costs of false
+        positives and false negatives?
       why: >-
         The session's subject exactly: AI-redesigned variants run against the
         screening software gene synthesis companies actually use, the failure
