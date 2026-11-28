@@ -795,6 +795,13 @@ def check_exam_budget(rep):
         seen.add(ident)
         item = sched.get(ident)
         past = bool(item and item.due and item.due < today)
+        if past:
+            # Once sat, its budget is a record, not a gate. Repeating its
+            # WARNs on every run until the term ends is the same always-on
+            # noise that hid 55 uncommitted files; one line says it was seen.
+            rep.add(OK, f"{name}: sat {item.due:%a %d %B}, budget is a record",
+                    f"{d.relative_to(ROOT)} -- not re-checked after the date")
+            continue
         try:
             r = eb.assess(d, today=today)
         except eb.ExamConfigError as e:

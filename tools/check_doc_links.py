@@ -43,8 +43,18 @@ def main():
                     help="exit non-zero on untracked targets too")
     args = ap.parse_args()
 
-    tracked = set(subprocess.run(["git", "--no-optional-locks", "ls-files"],
-                                 cwd=ROOT, capture_output=True, text=True).stdout.split())
+    # private/ is its own repository, so its files are never in the public
+    # ls-files. Asking only the public repo reported every link into private/
+    # as untracked -- ten of them on every run, all false, which is how a real
+    # untracked file stopped being noticed. Ask each repo about its own files.
+    # splitlines, not split: a path with a space must stay one path.
+    def _ls(repo, prefix=""):
+        out = subprocess.run(["git", "--no-optional-locks", "-C", str(repo),
+                              "ls-files"], capture_output=True, text=True).stdout
+        return {prefix + l for l in out.splitlines() if l}
+    tracked = _ls(ROOT)
+    if (ROOT / "private" / ".git").exists():
+        tracked |= _ls(ROOT / "private", "private/")
     broken, untracked = [], {}
 
     for md in sorted(ROOT.rglob("*.md")):
