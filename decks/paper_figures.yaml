@@ -1765,7 +1765,7 @@ zhang2023_fig4c:
   figure: "Fig. 4c"
   shows: "induced promoter activity (left) and fold-change (right) for the origin, substitution and DeepSEED groups at two, three and four lacO sites"
   used_in: ["s27"]
-  note: "Appendix only. The panel behind the hour's leak claim: 8.96-fold on induced activity at 2 lacO against 0.61-fold on fold-change, p = 0.1, which the paper (p. 7) attributes to higher uninduced expression. The leak measurement itself is Supplementary Fig. 16a and is not in the PDF."
+  note: "Shown in the hour, on the leak slide (promoted from the appendix 29 Nov 2026 after Adam's review: the hour asserted the leak and showed nothing). The panel behind the hour's leak claim: 8.96-fold on induced activity at 2 lacO against 0.61-fold on fold-change, p = 0.1, which the paper (p. 7) attributes to higher uninduced expression. The leak measurement itself is Supplementary Fig. 16a and is not in the PDF."
 
 zhang2023_fig5d:
   figure: "Fig. 5d"

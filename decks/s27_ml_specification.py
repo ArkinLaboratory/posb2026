@@ -108,7 +108,10 @@ def build():
     _zhang_setup(d)
     _promoter(d)
     _architecture(d)
-    _predictor_decides(d)
+    _training_data(d)
+    _the_predictor(d)
+    _the_specification(d)
+    _generate_and_filter(d)
     _why_not_model_alone(d)
     _mammalian_task(d)
     _release_1(d)
@@ -159,7 +162,6 @@ def build():
     _appendix_divider(d)
     _appendix_contents(d)
     _appendix_deepseed_whole(d)
-    _appendix_deepseed_leak(d)
     _appendix_lagoon_mutations(d)
     _appendix_mutation_matrix(d)
     return d
@@ -181,11 +183,12 @@ def _opening(d):
            "Two routes to a part that does what you want. Write the sequence, "
            "or grow it. Today is what each costs and what each gives you that "
            "you did not ask for.\n "
-           "The three numbers in the subtitle are one experiment, read under "
-           "three different specifications. Nine of twelve, six of twelve, "
-           "four of twelve. Same model, same twelve sequences.\n "
-           "Four of twelve is the one I say out loud, because better on both "
-           "is the specification an engineer actually wants.")
+           "The three numbers in the subtitle are one experiment read three "
+           "ways: nine of twelve beat the template on induced activity, six "
+           "on fold-change, four on both. Same model, same twelve "
+           "sequences.\n "
+           "Four of twelve is the full specification — a promoter that is "
+           "brighter but leakier is not a better part.")
 
 
 def _retrieval(d):
@@ -193,32 +196,35 @@ def _retrieval(d):
     d.header(s, "open", "retrieval — notes closed, then vote")
     d.title(s, "Three to start")
     d.rows(s, [
-        ("1", "A classifier reads five markers and kills the cell when all "
-              "five agree. You test it on six negative cell lines and it "
-              "kills none of them. What is the smallest false-positive rate "
-              "you are entitled to claim?"),
-        ("2", "Xie's five markers came from prior biology, not from a "
-              "search. Name one thing a search over marker sets could have "
-              "told them that reading the literature could not."),
+        ("1", "A classifier kills a cell when all five markers agree. You "
+              "test it on six cell lines it should spare and it spares all "
+              "six. A collaborator writes that its false-positive rate is "
+              "under 1%. What do the six lines let you say?"),
+        ("2", "Xie's five markers were taken from the literature, not found "
+              "by a search. What would you have to measure to find out "
+              "whether some other five separate the two cell types better?"),
         ("3", "A circuit costs its host 5% growth per generation and breaks "
               "at 10⁻⁶ per cell per generation. You can halve the cost or "
               "divide the breakage rate by a hundred. Which buys more time, "
               "and what decides it?"),
     ], top=2.00, label_w=0.7)
     d.notes(s,
-           "One: nothing below about 0.39. Six lines, no failures, and the "
-           "95% upper bound on a rate given zero events in six trials is "
-           "1 - 0.05^(1/6) = 0.393. The resolution floor, not the circuit.\n "
-           "Two: a search gives you the ALTERNATIVES and their margins — "
-           "whether a different five, or a smaller set, separates better on "
-           "the same panel. Literature gives you one set with no denominator.\n "
+           "One: not that. Six spared lines with no failures put the upper "
+           "bound at 1 − 0.05^(1/6) = 0.393, so the data are consistent with "
+           "a false-positive rate anywhere up to 39%. Under 1% is a claim the "
+           "experiment cannot reach. That is the resolution floor we derived "
+           "last class, not a statement about the circuit.\n "
+           "Two: the same markers measured across a panel of lines that "
+           "should be killed and lines that should be spared. Then you can "
+           "compare one set of five against another and see which separates "
+           "further. The literature hands you one set with nothing to "
+           "compare it to.\n "
            "Three: s over mu decides it, and the boundary is 413 — session "
-           "23's exact figure; the ln(s/mu)/s approximation puts it at 400. "
-           "Here "
+           "23's figure; the ln(s/mu)/s approximation puts it at 400. Here "
            "s/mu = 0.05/10^-6 = 5 x 10^4, far above 413, so halving the cost "
            "buys more than dividing the mutation rate by a hundred. Below "
-           "413 the ranking reverses. That is session 23's result and it is "
-           "the arithmetic we amend at the end of today.")
+           "413 the ranking reverses. That is the arithmetic we amend at the "
+           "end of today.")
 
 
 def _frame(d):
@@ -228,26 +234,34 @@ def _frame(d):
     d.rows(s, [
         ("you want a part that does something specific",
          "A promoter at a given strength. A polymerase that reads a "
-         "different 17-base sequence. There are two ways to get one."),
-        ("write it", "Train a model on sequences you have measured, have it "
-                     "propose new ones, build those and measure them."),
-        ("grow it", "Couple the activity you want to survival, raise the "
-                    "mutation rate, and the sequences that replicate are "
-                    "the ones that carry it."),
+         "different 17-base sequence. Two ways to get one."),
+        ("write it, then screen",
+         "Train a model on sequences you have measured, have it propose new "
+         "ones, build a handful and measure each. You learn a HIT RATE."),
+        ("grow it, by selection",
+         "Couple the activity to the host's survival and every candidate is "
+         "measured at once. The coupling must be tuned: a selection returns "
+         "the strength it was set for and nothing finer."),
         ("three questions", "How many must you build to get one that works? "
-                            "What can a selection measure that a plate reader "
-                            "cannot? And why can you not simply raise the "
-                            "mutation rate?"),
-    ], top=2.00, label_w=3.6)
+                            "What can a selection measure that a plate "
+                            "reader cannot? And why can you not simply raise "
+                            "the mutation rate?"),
+    ], top=1.95, label_w=3.6, bottom=6.40)
+    d.foot(s, "A hit rate belongs to screening. Selection has no hit rate — "
+              "nothing is built one at a time.")
     d.notes(s,
-           "The three questions are the hour and we answer all three with "
-           "numbers from papers.\n "
-           "Question one is counting: twelve designs, how many worked. "
-           "Question two is the gap between what a plate reader measures and "
-           "what survival measures. Question three has an inequality behind "
-           "it and we derive it.")
-
-
+           "The split that runs through the hour is screening against "
+           "selection, and the two give different kinds of number.\n "
+           "Zhang screens. Twelve designs, synthesized one by one, each "
+           "measured on a flow cytometer, so the number is a fraction out of "
+           "twelve. Esvelt selects. The activity is wired to whether the "
+           "phage can infect, so everything in the lagoon is measured "
+           "together and nothing is built individually.\n "
+           "The tuning point in the third row is the whole difficulty of "
+           "selection and we come back to it: set the stringency too low and "
+           "anything survives, too high and nothing does.\n "
+           "The three questions are the hour and all three get answered with "
+           "numbers from papers.")
 def _where_this_sits(d):
     s = d.light()
     d.header(s, "open", "the same pipeline, three times")
@@ -293,11 +307,13 @@ def _the_table(d):
          "Empty for now. One row at the end of each part of the hour, and by "
          "the end this column is the session."),
     ], top=2.10, label_w=4.2, bottom=5.30)
-    d.foot(s, "Three rows: write it, grow it, grow it ninety times.")
+    d.foot(s, "This table comes back three times — once at the end of each "
+              "part — and gains a row each time: write it, grow it, grow it "
+              "ninety times.")
     d.notes(s,
            "This table is on screen three more times and it gains a row each "
-           "time. The third column is the point of the hour and they fill "
-           "it in rather than being told it.\n "
+           "time. The third column is the point of the hour and they fill it "
+           "in rather than being told it.\n "
            "Rows also differ in what the METHOD teaches you: a hit rate from "
            "twelve scored designs, a single trajectory from two lagoons, a "
            "distribution from ninety.")
@@ -309,28 +325,35 @@ def _zhang_setup(d):
     d.header(s, "segment 1  ·  the paper", "write it  ·  DeepSEED")
     d.title(s, "The paper you read for today")
     d.rows(s, [
+        ("a real and growing class of method",
+         "Computational part design works today. Thermodynamic calculators "
+         "give you an RBS at a chosen rate; learned models now do the same "
+         "for sequences nobody can write a rule for."),
         ("the paper", f"{ZHANG}. “Deep flanking sequence engineering for "
                       "efficient promoter design using DeepSEED.”"),
-        ("main finding", "Fix the motifs you already know and let a model "
-                         "write the sequence AROUND them, and the designs "
-                         "beat the template they started from — in E. coli "
-                         "and in human cells."),
-        ("why this paper", "RFdiffusion is the famous one and its subject is "
-                           "protein structure, which this course has not "
-                           "taught. This paper designs, synthesizes and "
-                           "measures promoters, so the hit rate is in the "
-                           "reading and you can check it."),
-        ("what we teach from it", "The design–filter–validate hit rate, "
-                                  "and what happens to it when the "
-                                  "specification gets stricter."),
-    ], top=2.00, label_w=3.1)
+        ("main finding", "Fix the motifs you know and let a model write the "
+                         "sequence AROUND them: the designs beat the "
+                         "template they started from, in E. coli and in "
+                         "human cells."),
+        ("what we teach from it", "How expert knowledge and a learned model "
+                                  "combine, how such a model is trained and "
+                                  "scored, and the hit rate when you build "
+                                  "the designs."),
+    ], top=1.90, label_w=3.4, bottom=6.40)
+    d.foot(s, "They synthesized and measured every promoter and published "
+              "all of them, so today's numbers are ones you can check.")
     d.notes(s,
-           "Four things before we use any of their numbers: what the paper "
-           "is, what it found, why this one, and what we take from it.\n "
-           "They published the designed-and-measured set, so the hit rate is "
-           "a number you can recompute rather than one you take from me.")
-
-
+           "Four things before we use any of their numbers: what kind of "
+           "method this is, what the paper is, what it found, and what we "
+           "take from it.\n "
+           "The first row is the part I want them to hold. This is not a "
+           "curiosity. Designing parts computationally already works for "
+           "some problems — the RBS calculator is thermodynamic and has been "
+           "in use for years — and learned models extend it to sequence "
+           "effects nobody has a closed form for. DeepSEED is one instance, "
+           "and the pieces it uses are the pieces all of them use.\n "
+           "They synthesized and measured every design and published the "
+           "set, so the counts we work with come out of their own figures.")
 def _promoter(d):
     s = d.light()
     d.header(s, "segment 1  ·  the object", "the promoter, from session 6")
@@ -367,151 +390,285 @@ def _promoter(d):
 
 def _architecture(d):
     s = d.light()
-    d.header(s, "segment 1  ·  the paper", "what the model is")
+    d.header(s, "segment 1  ·  the method", "what the model is")
     d.title(s, "Four pieces")
     d.paper_figure(s, "zhang2023_fig1a", 0.55, 1.85, 6.60, 3.35,
                    f"{ZHANG}, Fig. 1a",
-                   "Stage I is you; stage II is the model. Nothing here is "
-                   "measured.",
+                   "Stage I is you; stage II is the model.",
                    show_caption=True)
     d.rows(s, [
-        ("the seed", "The binding sites you already know, and where they "
-                     "sit. Yours."),
-        ("the generator", "Writes flanking sequence around the seed, "
-                          "trained on measured promoters."),
-        ("the predictor", "Scores a whole sequence for that measured "
+        ("the seed", "The binding sites you know, and where they sit. "
+                     "Yours."),
+        ("the generator", "A conditional GAN. Writes flanks around the "
+                          "seed."),
+        ("the predictor", "A DenseNet-LSTM. Scores a sequence for one "
                           "property."),
-        ("the search", "Proposes, scores, keeps the best, repeats."),
-    ], top=1.88, label_w=2.6, bottom=6.40, left=7.45, right=12.90,
+        ("the search", "A genetic algorithm. Proposes, scores, keeps the "
+                       "best."),
+    ], top=1.84, label_w=2.6, bottom=6.42, left=7.45, right=12.90,
        side=False, pad=0.04)
+    d.foot(s, "Everything here runs on a computer. Not one base "
+              "has been synthesized yet.")
     d.notes(s,
            "Stage I is you. You name the binding sites you already know and "
-           "where they sit; that is the seed.\n "
-           "Stage II is the model. The generator is a conditional GAN that "
-           "fills in the flanking sequence around the seed. The predictor is "
-           "a DenseNet-LSTM that scores a whole sequence for the property "
-           "you want. The genetic algorithm drives the generator toward "
+           "where they sit; that is the seed. Everything the model does "
+           "happens around it.\n "
+           "Three learned or searched pieces. The generator is a conditional "
+           "GAN — conditional because the motifs are held fixed as the "
+           "condition and only the flanks are generated. The predictor is a "
+           "separate network that takes a whole sequence and returns one "
+           "number. The genetic algorithm drives the generator toward "
            "sequences the predictor scores highly.\n "
-           "Everything on this slide is computational. Not one base has been "
-           "synthesized yet.")
-
-
-def _predictor_decides(d):
+           "The next two slides are what each network was trained on and how "
+           "well it works. The room has not seen a model like this before, "
+           "so we go through it.")
+def _training_data(d):
     s = d.light()
-    d.header(s, "segment 1  ·  the paper", "where the scoring happens")
-    d.title(s, "The predictor decides what gets built")
+    d.header(s, "segment 1  ·  the method", "what it learned from")
+    d.title(s, "Two networks, two training sets, and a masking trick")
     d.rows(s, [
-        ("the model can propose any number of sequences",
-         "Generation is free. Synthesis and measurement are not."),
-        ("so a score chooses the few you make",
-         "In their own words, for the human-cell set: “After examining the "
-         "predicted promoter performance from the predictor model and "
-         "filtering out all sequences with known motifs, we obtained 12 "
-         "optimized promoters to test in vivo.”"),
-        ("and for the bacterial inducible set",
-         "From 25 backbones, “for each backbone sequence, we selected "
-         "three sequences that were predicted to have high activity” — 75 "
-         "built, from a much larger scored pool."),
-        ("which is why a hit rate is the measurement",
-         "Not whether the model is accurate. How many things you build "
-         "before one works."),
-    ], top=2.00, label_w=4.2)
+        ("the generator's job", "Given the motifs, write flanks that look "
+                                "like real ones. Trained by MASKING: annotate "
+                                "every known motif in a real promoter against "
+                                "JASPAR, keep the motifs, hide the flanks, and "
+                                "train the model to put them back."),
+        ("the predictor's job", "Given a whole sequence, return the measured "
+                                "property. Trained on promoters whose "
+                                "activity somebody measured."),
+        ("E. coli", "Both networks from Johns et al.'s bacterial promoter "
+                    "library — 165 bp, −10 at 1–21 bp and −35 at 25–45 bp "
+                    "upstream of the start site, spacer 10–24 bp."),
+        ("human cells", "Different data, same shapes. Generator on the HACER "
+                        "set of active HEK293 enhancers; predictor on Ernst "
+                        "et al., GSE71279."),
+    ], top=1.90, label_w=3.2, bottom=6.05)
+    d.sources(s, [(ZHANG, "Methods; Data availability")])
+    d.notes(s,
+           "Two networks and they learn different things from different "
+           "data, so I keep them apart.\n "
+           "The masking is the part worth slowing down on, because it is how "
+           "you train a generator with no labels. Take a real promoter. Find "
+           "its known motifs with JASPAR. Keep those, delete the flanks, and "
+           "ask the network to reconstruct what you deleted. Do that across "
+           "the library and the network has learned what real flanking "
+           "sequence looks like next to a given motif. That is the whole "
+           "training signal and it needs no activity measurement.\n "
+           "The predictor is the opposite: it needs measured activities, and "
+           "that is the data that runs out. Hold on to that — it is why the "
+           "method can only specify expression level.\n "
+           "E. coli and human cells are separate models trained on separate "
+           "data. Nothing crosses over.")
+
+
+def _the_predictor(d):
+    s = d.light()
+    d.header(s, "segment 1  ·  the method", "the scoring network")
+    d.title(s, "What the predictor is, and how good it is")
+    d.rows(s, [
+        ("what it is", "1-D convolutions, 64 channels, reading local "
+                       "sequence. An LSTM, relating one region to another. A "
+                       "DenseNet, four blocks deep. One fully connected "
+                       "layer to a single number."),
+        ("why built that way", "The authors say it plainly: a deep model on "
+                               "this little data overfits, so the "
+                               "architecture holds that down."),
+        ("how good is it?", "No held-out accuracy for the predictor in the "
+                            "main text. Fig. 2's Pearson values are 4-mer "
+                            "frequency correlations, not prediction against "
+                            "measurement."),
+        ("the nearest test", "The HEK293-trained model run in HepG2: most "
+                             "designs behaved the same way."),
+    ], top=1.90, label_w=3.2, bottom=6.35)
+    d.sources(s, [(ZHANG, "Methods; Figs. 2, 5")])
+    d.notes(s,
+           "The architecture reads left to right as three questions about "
+           "sequence: what is here, how do the parts relate, and how deep do "
+           "those relations go. Convolution, recurrence, depth. Then one "
+           "number out.\n "
+           "The third row is a gap and I say so rather than filling it. I "
+           "went looking for predicted-against-measured on held-out "
+           "promoters and it is not in the paper's main text. Figure 2 looks "
+           "like it might be — it has Pearson values of 0.98, 0.73, 0.85 and "
+           "0.95 — but each dot there is one 4-mer and the axes are designed "
+           "against natural frequency. That is a statement about sequence "
+           "composition, not about prediction.\n "
+           "So the honest position: we cannot say how accurate the predictor "
+           "is. What we can say is how the pipeline performed when they built "
+           "the designs, and that is the hit rate. The HepG2 run is the one "
+           "genuinely out-of-sample result in the paper.")
+def _the_specification(d):
+    s = d.light()
+    d.header(s, "segment 1  ·  the method", "what you can ask for")
+    d.title(s, "Four properties you want. One has training data")
+    d.rows(s, [
+        ("induced activity", "Output with the inducer present. MEASURED AT "
+                             "SCALE — this is what the predictor was trained "
+                             "on."),
+        ("fold-change", "Induced over uninduced. Computable from two "
+                        "measurements, but nobody trained on it."),
+        ("the leak", "Output with no inducer. In the authors' words, there "
+                     "is “a lack of sufficient big data training sets for "
+                     "other functional properties.”"),
+        ("works somewhere else", "Another cell line, another genomic "
+                                 "context. No training data at all."),
+    ], top=1.95, label_w=3.2, bottom=5.85)
+    d.foot(s, "Keep this list. At the end of this part we check which of the "
+              "four moved, and in which direction.")
+    d.notes(s,
+           "Before any numbers, the list of what an engineer actually wants "
+           "from an inducible promoter. Four properties, and only the first "
+           "has measured data behind it at the scale a network needs.\n "
+           "I want them to predict the rest of the segment from this slide. "
+           "If you optimize the one property you have data for, what happens "
+           "to the other three? Nothing guarantees they move with it. By the "
+           "end of this part the leak has gone the wrong way, and that is "
+           "not a flaw we caught — it is what this list says will happen.\n "
+           "Fold-change is the interesting middle case: it is arithmetic on "
+           "two numbers they do measure, and still not what the model was "
+           "scored on.")
+
+
+def _generate_and_filter(d):
+    s = d.light()
+    d.header(s, "segment 1  ·  the method", "from a ranked list to a build")
+    d.title(s, "A score chooses the few you make")
+    d.rows(s, [
+        ("generation is free, synthesis is not",
+         "The generator can write any number of sequences. Each one you "
+         "build costs money and a week."),
+        ("so two filters run first",
+         "The predictor's score, keeping the top of the list. Then, for the "
+         "human-cell designs, out went every sequence carrying a binding "
+         "site for some OTHER transcription factor — to stop the uninduced "
+         "level rising."),
+        ("in E. coli", "From 25 backbones, “we selected three sequences that "
+                       "were predicted to have high activity” each — 75 "
+                       "built from a far larger scored pool."),
+        ("does the filter rig the result?",
+         "It CONDITIONS it. A hit rate measures the whole pipeline, filters "
+         "included — which is why it is the number and predictor accuracy is "
+         "not."),
+    ], top=1.90, label_w=4.0, bottom=6.40)
     d.sources(s, [(ZHANG, "pp. 5, 7")])
     d.notes(s,
            "The model does not hand you a promoter. It hands you a ranked "
            "list, and a score you also trained decides which few get "
            "synthesized.\n "
-           "So the thing being tested in the next few slides is the whole "
-           "pipeline, generator and predictor and threshold together, not "
-           "the accuracy of any one piece.\n "
-           "Twelve is a cost. Three per success, as we will see, is a cost.")
-
-
+           "Two filters, and the second is the one to notice. They removed "
+           "designs carrying other transcription-factor sites specifically "
+           "to keep the uninduced baseline down. That filter does by hand "
+           "what the model could not be asked to do, because there was no "
+           "leak training data. The filter carries part of the "
+           "specification.\n "
+           "The last row is the question I expect from the room. If you only "
+           "build the ones the model likes, of course a good fraction work. "
+           "True — and the hit rate was never a claim about the predictor. "
+           "It is a claim about the pipeline: generator, predictor, "
+           "threshold and filters together, which is the thing an engineer "
+           "buys.\n "
+           "One caveat on the E. coli numbers: those 25 backbones were drawn "
+           "from the training samples, so that experiment is not "
+           "out-of-sample.")
 def _why_not_model_alone(d):
     s = d.light()
-    d.header(s, "segment 1  ·  the paper", "expert alone, model alone, both")
-    d.title(s, "Why not just hand the whole sequence to the model")
+    d.header(s, "segment 1  ·  E. coli", "expert alone, model alone, both")
+    d.title(s, "Why keep a human in the loop")
     d.paper_figure(s, "zhang2023_fig3cd", 0.62, 1.95, 4.30, 3.15,
                    f"{ZHANG}, Fig. 3c,d",
-                   "E. coli, sfGFP fluorescence. Each dot is a mean of "
-                   "three replicates.",
+                   "E. coli, sfGFP, normalised to J23100.",
                    show_caption=True)
     d.rows(s, [
-        ("Control-1", "The intact 35 bp promoter, random flanks."),
-        ("Control-2", "The two motifs only, the rest random. The "
-                      "stricter baseline."),
-        ("DeepSEED", "Motifs kept, flanks designed. BOTH."),
-        ("panel c", "Over Control-2 by 1.42×, 4.11×, 33.43×."),
-        ("panel d", "Against Wang et al. 2020: 6.73×."),
-    ], top=1.88, label_w=2.1, bottom=6.40, left=6.55, right=12.90,
+        ("Control-1", "Intact 35 bp J23 promoter, flanks randomized. "
+                      "Orange stars: that promoter alone."),
+        ("Control-2", "Motifs kept, rest randomized. EXPERT ALONE."),
+        ("Wang 2020", "Whole sequence written by a model. MODEL ALONE."),
+        ("DeepSEED", "Motifs kept, flanks designed. BOTH. Over Control-2 "
+                     "by 1.42×, 4.11×, 33.43× (c); over Wang 6.73× (d)."),
+    ], top=1.84, label_w=2.1, bottom=6.42, left=6.55, right=12.90,
        side=False, pad=0.04)
+    d.foot(s, "16 promoters per group; one dot is one promoter, already "
+              "averaged over three biological replicates. c is against "
+              "randomized controls, d against another method.")
     d.notes(s,
-           "Why keep a human in this at all — the answer has two halves.\n "
-           "Expert alone is Control-2: the right motifs, random everything "
-           "else. Model alone is Wang 2020, which generates the whole "
-           "sequence. Both lose to the combination.\n "
+           "Why keep a human in this at all, and the figure answers it from "
+           "both sides. Expert alone is Control-2: the right motifs, random "
+           "everything else. Model alone is Wang 2020, which generates the "
+           "whole sequence with no seed. Both lose to the combination.\n "
+           "Read the boxes properly, because this is the first one like it "
+           "today. Each group holds sixteen different promoters. One dot is "
+           "one promoter, and that dot is already an average over three "
+           "biological replicates, so the spread inside a box is "
+           "promoter-to-promoter variation and not measurement noise. Box is "
+           "median with quartiles, whiskers to the extremes. Panel d pools "
+           "forty-eight DeepSEED designs against sixteen of Wang's.\n "
            "The 33.43-fold is on the weakest backbone, J23114, so the gain "
            "is largest where the starting promoter had the most room.\n "
-           "The two panels are not the same comparison and I say so: c is "
-           "against a randomized control, d is against a different published "
-           "method.")
-
-
+           "The two panels are different comparisons and I say so out loud.")
 def _mammalian_task(d):
     s = d.light()
-    d.header(s, "segment 1  ·  the paper", "what they built and measured")
-    d.title(s, "The same method in human cells")
-    d.paper_figure(s, "zhang2023_fig5ab", 2.55, 1.82, 8.20, 3.30,
+    d.header(s, "segment 1  ·  human cells", "what they built and measured")
+    d.title(s, "The same four pieces, retrained for HEK293")
+    d.paper_figure(s, "zhang2023_fig5ab", 2.80, 1.76, 7.70, 3.10,
                    f"{ZHANG}, Fig. 5a,b",
-                   "a: the pipeline.  b: three-site template, flanks "
-                   "recombined into seven-site promoters.",
+                   "a: the pipeline.  b: the three-site template.",
                    show_caption=True)
-    d.text(s, "Two numbers per promoter: INDUCED ACTIVITY with doxycycline, "
-              "and FOLD-CHANGE, induced over uninduced. The TEMPLATE is the "
-              "three-site promoter they started from.",
-           0.75, 6.20, 11.85, 0.50, role="body", color=INK, spacing=1.00)
+    d.text(s, "SEED: miniCMV plus the tetO sites.   RETRAINED: generator "
+              "on HACER HEK293 enhancers, predictor on Ernst et al.   "
+              "MEASURED: flow cytometry, plus and minus doxycycline, so "
+              "every promoter returns TWO numbers — induced activity, and "
+              "fold-change over uninduced.",
+           0.75, 5.62, 11.85, 0.72, role="body", color=INK, spacing=1.00)
     d.notes(s,
-           "Same architecture, new task. The seed is the Tet-On system: the "
-           "tetO sites and the transactivator that binds them when "
-           "doxycycline is present.\n "
-           "The measurement is flow cytometry in HEK293, plus and minus Dox, "
-           "so each promoter gives two numbers: induced activity, and the "
-           "ratio of induced to uninduced, which is the fold-change.\n "
+           "Same four pieces, new organism, and both networks retrained from "
+           "scratch on human data. Nothing about the E. coli model carries "
+           "over.\n "
+           "The seed is the Tet-On system: the miniCMV core, the tetO sites, "
+           "and a transactivator that binds them when doxycycline is "
+           "present.\n "
+           "One thing changes about the measurement and it matters for the "
+           "rest of the segment. In E. coli they reported one number per "
+           "promoter. Here flow cytometry runs plus and minus Dox, so every "
+           "promoter has two — the induced level, and the ratio of induced to "
+           "uninduced. Two numbers means a design can win on one and lose on "
+           "the other, and that is what the next slide turns on.\n "
            "Panel b is the construction. They truncate the seven-site TRE "
            "promoter to three sites, design flanks for that, and later "
-           "recombine the good flanks back into seven-site promoters. Hold "
-           "on to that — the check set comes after the release.")
+           "recombine the good flanks back into seven-site promoters.")
 
 
 def _release_1(d):
     s = d.dark()
     d.header(s, "segment 1 · pose", "three minutes on your own paper, then vote")
-    d.title(s, "Twelve were built. How many worked?", size=34)
+    d.title(s, "You can afford twelve builds. What do you ask for?", size=32)
     d.paper_figure(s, "zhang2023_fig5c", 0.62, 1.95, 5.05, 3.15,
                    f"{ZHANG}, Fig. 5c",
                    "Twelve designs in HEK293.",
                    show_caption=True)
-    d.text(s, "Dashed through the blue diamond: the 3-tetO template. The "
-              "right-hand vertical is the 7-tetO promoter, not the "
-              "comparison.\n\n"
-              "The paper's counts, from the same twelve:\n\n"
-              "•  nine beat the template on INDUCED ACTIVITY\n"
-              "•  six beat it on FOLD-CHANGE\n"
-              "•  four beat it on BOTH\n\n"
-              "Write the hit rate under each, and how many designs "
-              "you would build to expect one success.",
-           6.65, 1.88, 6.05, 4.20, role="body", color=WHITE, spacing=1.02)
+    d.text(s, "Dashed through the blue diamond: the 3-tetO template. Up and "
+              "right of that crossing beats it on both axes. The right-hand "
+              "vertical is the 7-tetO promoter, not the comparison.\n\n"
+              "From these same twelve: 9 beat the template on INDUCED "
+              "ACTIVITY, 6 on FOLD-CHANGE, 4 on BOTH.\n\n"
+              "a.  Which of the three would you write into a datasheet, and "
+              "why?\n"
+              "b.  Under that specification, how many must you build to "
+              "expect three working promoters?",
+           6.65, 1.88, 6.05, 4.30, role="body", color=WHITE, spacing=1.02)
     d.notes(s,
-           "Three minutes on paper, then a vote on the third one.\n "
-           "The counts are the paper's own, from its text; the "
-           "dashed lines through the blue diamond are the template's two "
-           "values, so points up and right of THAT crossing beat it on "
-           "both. The second vertical further right is the full-length "
-           "seven-site promoter, not the comparison.\n "
-           "The answers, so I have them: 9/12 = 75%, 6/12 = 50%, 4/12 = 33%, "
-           "and 1.3, 2 and 3 builds per success.\n "
-           "What I want them to notice is that the three numbers come from "
-           "one experiment. Nothing changed but the question.")
+           "Three minutes on paper, then a vote on part a.\n "
+           "The counts are the paper's own, from its text. The dashed lines "
+           "through the blue diamond are the template's two values, so points "
+           "up and right of that crossing beat it on both. The second "
+           "vertical further right is the full-length seven-site promoter and "
+           "is not what the designs are being compared against.\n "
+           "The answers, so I have them. Part a: better on BOTH, four of "
+           "twelve, a 33% hit rate — a promoter that is brighter but leakier "
+           "is not a better part, and a datasheet that quotes 75% is quoting "
+           "the loosest of the three specifications. Part b: three over 0.33 "
+           "is nine builds.\n "
+           "What I want out of the vote is that the number they quote is a "
+           "choice about the specification, not a property of the model. "
+           "Same model, same twelve sequences, three different numbers.")
 
 
 def _debrief_1(d):
@@ -519,30 +676,34 @@ def _debrief_1(d):
     d.header(s, "segment 1", "the answer")
     d.title(s, "75%, 50%, 33% from one experiment")
     d.rows(s, [
-        ("higher induced activity", "9 / 12 = 75%.  Build 1.3 to expect one. "
-                                    "Best design: 2.46× the template."),
-        ("higher fold-change", "6 / 12 = 50%.  Build 2 to expect one. "
-                               "Best design: 1.41×."),
-        ("better on both", "4 / 12 = 33%.  Build 3 to expect one. This is "
-                           "the specification an engineer writes."),
-        ("so", "The number moved because the specification got stricter. "
-               "The model did not change and neither did the sequences."),
+        ("higher induced activity", "9 / 12 = 75%.  Build 1.3 to expect one, "
+                                    "4 for three. Best design: 2.46× the "
+                                    "template."),
+        ("higher fold-change", "6 / 12 = 50%.  Build 2 to expect one, 6 for "
+                               "three. Best design: 1.41×."),
+        ("better on both", "4 / 12 = 33%.  Build 3 to expect one, 9 for "
+                           "three. This is the specification an engineer "
+                           "writes."),
+        ("so", "The number moved because the specification got stricter. The "
+               "model did not change and neither did the sequences."),
     ], top=2.05, label_w=3.8, bottom=5.40)
     d.foot(s, "Three builds per success in THIS experiment — not a property "
               "of the method.")
     d.notes(s,
            "Nine over twelve, six over twelve, four over twelve. Seventy-five, "
            "fifty, thirty-three percent, and the reciprocals are 1.3, 2 and 3 "
-           "builds per success.\n "
-           "Four of twelve is the honest engineering number, because a "
-           "promoter that is brighter but leakier is not a better part.\n "
+           "builds per success. For three working promoters: four, six, "
+           "nine.\n "
+           "Four of twelve is the engineering number, because brighter and "
+           "leakier is not better.\n "
            "The foot line matters. Twelve designs is a small experiment and "
-           "the paper reports no interval on these fractions.")
+           "the paper reports no interval on these fractions. We do that "
+           "arithmetic shortly.")
 
 
 def _check_set(d):
     s = d.light()
-    d.header(s, "segment 1", "the check set")
+    d.header(s, "segment 1  ·  human cells", "the check set")
     d.title(s, "Eighteen more, built from the flanks that worked")
     d.paper_figure(s, "zhang2023_fig5d", 0.62, 1.95, 5.50, 3.15,
                    f"{ZHANG}, Fig. 5d",
@@ -550,112 +711,137 @@ def _check_set(d):
                    "flanks. HEK293.",
                    show_caption=True)
     d.rows(s, [
-        ("18 built", "8 double, 10 triple, against 7-tetO."),
-        ("77.8%", "higher induced activity  (14 / 18)"),
-        ("83.3%", "higher fold-change  (15 / 18)"),
-        ("72.2%", "better on both  (13 / 18)"),
-        ("the gains", "Activity 1.13× average, 1.23× best, against 2.46×. "
-                      "Fold-change 1.41× then, 1.61× now."),
-
-    ], top=1.88, label_w=2.6, bottom=6.40, left=6.55, right=12.90,
+        ("what changed", "Same two properties. New parts: flanks taken from "
+                         "3-tetO designs that WORKED, recombined. New "
+                         "baseline: the stronger 7-tetO promoter."),
+        ("18 built", "8 double, 10 triple combinations."),
+        ("the counts", "77.8% higher activity (14/18), 83.3% higher "
+                       "fold-change (15/18), 72.2% on both (13/18)."),
+        ("the gains", "Activity 1.23× best, against 2.46× before. "
+                      "Fold-change 1.41× before, 1.61× now."),
+    ], top=1.88, label_w=2.4, bottom=6.40, left=6.55, right=12.90,
        side=False, pad=0.04)
+    d.foot(s, "A different question, not a second attempt: how often does a "
+              "design built from parts that already worked work?")
     d.notes(s,
-           "The second set is not a repeat of the first. They took the "
-           "flanking sequences from the 3-tetO designs that worked and "
-           "recombined them into seven-site promoters.\n "
-           "So it is a different question: not how often does a design work, "
-           "but how often does a design built from parts that already worked "
-           "work. Seventy-two percent on both, against thirty-three.\n "
-           "The ACTIVITY gains shrink — 1.23-fold at best against 2.46 — "
-           "because they start from a much stronger template. The "
-           "fold-change gains do not: 1.41 there, 1.61 here.")
+           "What changed, because it is not a repeat. The properties are the "
+           "same two. What is new is where the parts came from — flanking "
+           "sequences taken from the 3-tetO designs that worked and "
+           "recombined in pairs and triples — and what they are measured "
+           "against, which is now the stronger seven-site promoter.\n "
+           "So it answers a different question. Not how often does a design "
+           "work, but how often does a design built from parts that already "
+           "worked work. Seventy-two percent on both, against thirty-three.\n "
+           "The activity gains shrink, 1.23-fold at best against 2.46, "
+           "because the baseline is much stronger. The fold-change gains do "
+           "not: 1.41 there, 1.61 here.\n "
+           "If anyone asks whether the model predicted the ranking of the "
+           "eighteen: that is not in this figure and I have not found it in "
+           "the paper.")
 
 
 def _small_n(d):
     s = d.light()
-    d.header(s, "segment 1", "what twelve and eighteen can support")
-    d.title(s, "Twelve designs cannot measure a rate to a factor of three")
+    d.header(s, "segment 1", "what twelve designs can support")
+    d.title(s, "How well is a rate known from twelve tries?")
     d.rows(s, [
-        ("the counts", "12 designs and 18 designs, each the mean of three "
-                       "biological replicates by flow cytometry. The 18 were "
-                       "also run in a second cell line."),
-        ("what is missing", "No confidence interval on any of the six "
-                            "fractions, in the paper or the supplement."),
-        ("what 4 / 12 supports", "A 95% interval on 4 of 12 runs from about "
-                                 "10% to 65% — consistent with one in ten and "
-                                 "with two in three."),
-        ("so the claim", "Three builds per success in this experiment, on "
-                         "this template, in this cell line. Not a property "
-                         "of the method."),
-    ], top=2.00, label_w=3.4, bottom=5.60)
+        ("the question", "Four of twelve worked. Is the true hit rate "
+                         "one in ten? Two in three? Use the binomial from "
+                         "session 25 and ask what each would have given."),
+        ("if the rate were 0.10", "P(4 or more successes in 12) = 2.6%. "
+                                  "Rare, but not ruled out."),
+        ("if the rate were 0.65", "P(4 or fewer in 12) = 2.6%. Also rare, "
+                                  "also not ruled out."),
+        ("so the interval", "Everything from about 10% to 65% is consistent "
+                            "with 4 of 12. Three builds per success in THIS "
+                            "experiment, on this template, in this cell "
+                            "line."),
+    ], top=1.90, label_w=3.4, bottom=5.95)
+    d.foot(s, "The paper gives no interval on any of its six fractions. This "
+              "arithmetic is ours.")
     d.notes(s,
-           "This is the same resolution problem as last class, arriving from "
-           "the other direction. Six negative cell lines could not measure a "
-           "false-positive rate below 0.39; twelve designs cannot measure a "
-           "hit rate to better than a factor of three.\n "
-           "The interval is mine, not theirs — Clopper-Pearson on 4 of 12, "
-           "about 0.10 to 0.65. I say that it is my calculation.\n "
+           "Same resolution problem as last class, arriving from the other "
+           "direction. Six spared cell lines could not measure a "
+           "false-positive rate below 0.39; twelve designs cannot pin a hit "
+           "rate better than a factor of six.\n "
+           "The arithmetic is the plain binomial from session 25 and I run it "
+           "both ways rather than quoting an interval. At p = 0.1, the chance "
+           "of four or more successes in twelve is 0.026. At p = 0.65, the "
+           "chance of four or fewer is also 0.026. Push either number further "
+           "from 4/12 and the data start to look unlikely; between them they "
+           "do not. That is where 10% and 65% come from — there is no formula "
+           "to take on trust.\n "
            "The number is still worth having. It is the first published hit "
-           "rate for promoter design we can check.")
+           "rate for promoter design that we can check.")
 
 
 def _what_it_could_not_specify(d):
     s = d.light()
     d.header(s, "segment 1  ·  close", "what the specification left out")
     d.title(s, "The property with no training data got worse")
+    d.paper_figure(s, "zhang2023_fig4c", 0.62, 2.05, 5.05, 2.10,
+                   f"{ZHANG}, Fig. 4c",
+                   "IPTG-inducible lacO series, E. coli. Left: induced "
+                   "activity. Right: fold-change.",
+                   show_caption=True)
     d.rows(s, [
-        ("what they optimized", "Expression level, because DeepSEED “is "
-                                "specifically designed to optimize the "
-                                "expression level of promoters, as there is "
-                                "a lack of sufficient big data training sets "
-                                "for other functional properties.”"),
-        ("what happened to the leak",
-         "The leak is output with no inducer. On the IPTG series the "
-         "designs showed “higher levels of leaky expression compared to "
-         "the corresponding substitution sequences on average” — a "
-         "property with no training data behind it."),
-        ("their own fix", "More measured data — massively parallel "
-                          "reporter assays."),
-        ("the binding constraint", "Not the model — the supply of measured "
-                                  "data."),
-    ], top=1.95, label_w=3.3, bottom=5.80)
-    d.foot(s, "They did address it: more lacO sites cut the leak, and on the "
-              "Dox set they filtered out sequences carrying other "
-              "transcription-factor sites.")
+        ("at two lacO sites", "Induced activity beat the substitution "
+                              "control 8.96×. Fold-change fell BELOW it: "
+                              "0.61×, p = 0.1."),
+        ("the reason they give", "Higher uninduced expression. The leak "
+                                 "itself is Supplementary Fig. 16a, not a "
+                                 "main figure."),
+        ("why it happened", "“A lack of leaky expression training "
+                            "datasets.”"),
+        ("their fix", "More lacO sites: 2.20× and 2.94× at three and four."),
+    ], top=1.88, label_w=2.6, bottom=6.30, left=6.00, right=12.90,
+       side=False, pad=0.04)
+    d.foot(s, "Neither axis here is an uninduced level, so this is the "
+              "consequence of the leak, not the leak.")
     d.notes(s,
-           "The first of the hour's findings. They specified expression "
-           "level, because that is where the data were, and the property "
-           "nobody trained on moved the wrong way.\n "
-           "Be precise about which experiment: the leak result is on the "
-           "IPTG lacO series in E. coli, not on the twelve Dox designs we "
-           "just counted.\n "
-           "And they fixed it, two ways — adding lacO sites, and screening "
-           "designs for stray transcription-factor sites. The lesson is not "
-           "that the method is careless; it is that "
-           "what you can specify is bounded by what somebody has measured at "
-           "scale.")
-
-
+           "The first of the hour's three findings, and the list of four "
+           "properties predicted it. They specified expression level because "
+           "that is where the data were, and the property nobody trained on "
+           "moved the wrong way.\n "
+           "Read the panel carefully. At two lacO sites the induced level "
+           "went up nine-fold and the fold-change did not follow, and the "
+           "authors say why: the uninduced level rose with it. The leak "
+           "measurement is in the supplement.\n "
+           "Be precise about which experiment. This is the IPTG lacO series "
+           "in E. coli, not the twelve Dox designs we just counted.\n "
+           "Two honest qualifications. The p-value on that fold-change "
+           "shortfall is 0.1, so it is not significant on its own. And the "
+           "control is damaged: substitution alone had already cut induced "
+           "activity by 52.8% at two lacO sites and 97.1% at four, so "
+           "8.96-fold is a gain over something broken.\n "
+           "They did fix it, two ways — more lacO sites, and the "
+           "transcription-factor-site filter on the Dox designs. The lesson "
+           "is not that the method is careless. It is that what you can "
+           "specify is bounded by what somebody has measured at scale.")
 def _row_1(d):
     s = d.light()
     d.header(s, "segment 1  ·  close", "the table, row one")
     d.title(s, "Write it")
     d.rows(s, [
-        ("what you specify", "Expression level — the one property with "
-                             "training data behind it."),
+        ("what you specify", "Induced activity — one of the four properties, "
+                             "and the only one with training data behind it."),
         ("what you build and measure", "12 designs, each synthesized and "
                                        "measured. A hit rate: 4 of 12 on the "
-                                       "full specification."),
+                                       "full specification, somewhere between "
+                                       "10% and 65%."),
         ("what you got that you did not ask for",
-         "On the inducible series, the leak rose."),
+         "Fold-change was not scored, and on the inducible series the leak "
+         "rose."),
     ], top=2.20, label_w=4.4, bottom=5.20)
     d.foot(s, "What this method teaches you: a HIT RATE, from twelve designs "
               "scored one by one.")
     d.notes(s,
-           "Row one. The third column is one clause and it is the honest "
-           "summary of a careful paper.\n "
+           "Row one. Four properties wanted, one specified, and the third "
+           "column is what the other three did.\n "
            "Twelve scored designs give you a rate. The next method gives "
-           "something else.")
+           "something else — and it is a method for the case where there is "
+           "no training data at all.")
+
 
 
 # --------------------------------------------------- stop 2 · grow it ---
@@ -1644,11 +1830,6 @@ def _appendix_contents(d):
                                       "training procedure and the three "
                                       "design tasks. The hour showed panel a "
                                       "only."),
-        ("the IPTG lacO series", "Fig. 4c, the nearest main-figure panel "
-                                 "to the hour's leak claim. The leak itself "
-                                 "is measured in a supplementary figure, so "
-                                 "the hour quotes the paper's sentence "
-                                 "instead."),
         ("the two lagoons' mutations", "Already shown in the hour; kept here "
                                        "at full size for anyone reading the "
                                        "posted deck."),
@@ -1671,33 +1852,6 @@ def _appendix_deepseed_whole(d):
     d.notes(s, "Not shown in the room. Panel b is the training procedure and "
                "panel d is the three tasks — constitutive, IPTG-inducible "
                "and Dox-inducible.")
-
-
-def _appendix_deepseed_leak(d):
-    s = d.light()
-    d.title(s, "Activity went up, dynamic range did not")
-    d.paper_figure(s, "zhang2023_fig4c", 3.27, 1.55, 6.80, 2.45,
-                   f"{ZHANG}, Fig. 4c",
-                   "The IPTG-inducible lacO series in E. coli.",
-                   show_caption=True)
-    d.text(s, "At two lacO the designs beat the substitution control "
-              "8.96-fold on induced activity but fell below it on dynamic "
-              "range: 0.61-fold, p = 0.1, not significant. At three and "
-              "four they lead on both, 2.20- and 2.94-fold. Neither axis "
-              "here is an uninduced level — the leak is Supplementary "
-              "Fig. 16a, which the authors blame for the two-lacO "
-              "shortfall (p. 7).",
-           M, 4.88, 11.9, 1.95, size=20, color=INK, spacing=1.15)
-    d.notes(s, "Not shown in the room. The nearest main-figure panel to the "
-               "hour's leak claim, and worth knowing it is not the "
-               "measurement: the leak itself is Supplementary Fig. 16a. "
-               "What this panel shows is the consequence — at two lacO the "
-               "induced level went up nine-fold and the dynamic range did "
-               "not follow, and the authors say why.\n "
-               "If anyone asks how impressive 8.96-fold is: direct "
-               "substitution had itself cut induced activity by 52.8% at "
-               "two lacO sites and 97.1% at four (p. 6), so these are gains "
-               "over a damaged control.")
 
 
 def _appendix_lagoon_mutations(d):
