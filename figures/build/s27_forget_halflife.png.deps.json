@@ -1,0 +1,11 @@
+{
+  "artifact": "s27_forget_halflife.png",
+  "artifact_sha256": "5aaa3d15d1c53472f0471d4773e00d5739a60864e7bb0784c59dc5b0356d3f6e",
+  "artifact_content": "d9628b0acd04195bd38ea22120080c300aa82bbe7c1f28339a625604c3b8096d",
+  "artifact_bytes": 178417,
+  "deps": {
+    "figures/s27_ml_specification.py": "03512cd7d4b594ff956416067c4250833b41bbdb7e9a0ebfbd4bcb6a6b9f40ae",
+    "figures/style.py": "15402f3871795dbb67af1ef0d87e229426415a0bdf055aac99293d7a1c2ea651"
+  },
+  "generator": "figures.s27_ml_specification.fig_forget_halflife"
+}

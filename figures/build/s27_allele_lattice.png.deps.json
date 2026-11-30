@@ -1,0 +1,11 @@
+{
+  "artifact": "s27_allele_lattice.png",
+  "artifact_sha256": "ad646b4aa63bacf68c026531d243a8b5488e88f0545414db8153687168ed566f",
+  "artifact_content": "8f1155b54f73bec051e113aba3a3e6713f3e1c3cc431205e7001d0f6672e8b5d",
+  "artifact_bytes": 90246,
+  "deps": {
+    "figures/s27_ml_specification.py": "03512cd7d4b594ff956416067c4250833b41bbdb7e9a0ebfbd4bcb6a6b9f40ae",
+    "figures/style.py": "15402f3871795dbb67af1ef0d87e229426415a0bdf055aac99293d7a1c2ea651"
+  },
+  "generator": "figures.s27_ml_specification.fig_allele_lattice"
+}

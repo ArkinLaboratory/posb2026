@@ -14,6 +14,13 @@ PDF_PANELS = {
  's28tutorial_gaut_reporter': ('Session 28 - gaut-2026-chemically-defined-synthetic-cell-OPTIONAL.pdf',17,(0.660,0.782,0.774,0.895)),
  's28tutorial_gaut_legend': ('Session 28 - gaut-2026-chemically-defined-synthetic-cell-OPTIONAL.pdf',17,(0.792,0.153,0.945,0.343)),
  's28tutorial_gaut_newdna': ('Session 28 - gaut-2026-chemically-defined-synthetic-cell-OPTIONAL.pdf',17,(0.123,0.647,0.219,0.781)),
+ 's28tutorial_wittmann_workflow': ('Session 28 - wittmann-2025-biosecurity-screening-generative-protein-design.pdf',2,(0.055,0.038,0.945,0.322)),
+ 's28tutorial_wittmann_metrics': ('Session 28 - wittmann-2025-biosecurity-screening-generative-protein-design.pdf',2,(0.500,0.530,0.925,0.865)),
+ 's28tutorial_mandell_design': ('Session 28 - mandell-2015-biocontainment-synthetic-protein-design-INSTRUCTOR.pdf',2,(0.055,0.058,0.500,0.265)),
+ 's28tutorial_mandell_structure': ('Session 28 - mandell-2015-biocontainment-synthetic-protein-design-INSTRUCTOR.pdf',2,(0.055,0.265,0.500,0.340)),
+ 's28tutorial_hutchison_classes': ('Session 28 - hutchison-2016-minimal-genome.pdf',5,(0.055,0.050,0.650,0.245)),
+ 's28tutorial_gibson_assembly': ('science.1190719.pdf',3,(0.360,0.552,0.945,0.800)),
+ 's28tutorial_gaut_cycle': ('Session 28 - gaut-2026-chemically-defined-synthetic-cell-OPTIONAL.pdf',13,(0.113,0.292,0.865,0.885)),
 }
 def extract(keys=None):
  """Render only selected rectangles, keeping temporary storage small."""

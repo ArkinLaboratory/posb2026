@@ -1848,6 +1848,18 @@ zhang2023_fig1a:
   used_in: ["s27"]
   note: "The architecture frame. Nothing on this panel is measured; say so on the slide."
 
+zhang2023_fig1b:
+  figure: "Fig. 1b"
+  shows: "how both networks are trained -- left, a real promoter is masked outside its motifs, the generator fills the blanks and a discriminator decides whether the result is real; right, the predictor is trained against measured activity"
+  used_in: ["s27"]
+  note: "Added 29 Nov 2026. The deck had been explaining adversarial training in prose while the authors had drawn it. This is the slide that teaches what the generator learns and from what."
+
+zhang2023_fig1c:
+  figure: "Fig. 1c"
+  shows: "the search -- a starting sequence from the generator, scored on the predictor's landscape, stepping S1 to S3 toward higher predicted activity"
+  used_in: ["s27"]
+  note: "Appendix. Carries 'generator space' and an embedding, which the hour does not define, so it sits behind the divider with the architecture names."
+
 zhang2023_fig3a_seed:
   figure: "Fig. 3a (detail, the expert-knowledge step)"
   shows: "RNA polymerase with sigma factor, the -35 and -10 elements, and the 'seed' assembled from them"
@@ -1901,6 +1913,12 @@ ravikumar2018_fig3b:
   shows: "every mutation found in 78 adapted populations; orange marks synonymous changes"
   used_in: ["s27"]
   note: "APPENDIX ONLY. Shows that synonymous changes appear singly -- none of the seven pervasive changes is one."
+
+ravikumar2018_fig4a:
+  figure: "Figure 4A"
+  shows: "the five-mutation PfDHFR landscape -- all 32 alleles built, pyrimethamine MIC measured for each, every single-mutation step drawn, with the common S108N-dependent path in green and the rare S108N-independent path dashed yellow"
+  used_in: ["s27"]
+  note: "The evidence behind the hour's order-dependence claim. 10000 = C50R, 01000 = D54N, 00100 = Y57H, 00010 = C59R, 00001 = S108N; the legend row is inside the crop and must stay, or the binary labels are unreadable."
 
 ravikumar2018_fig5b:
   figure: "Figure 5B"
@@ -1995,3 +2013,41 @@ s28tutorial_andersen_decay:
   shows: "Original relative GFP fluorescence decay in E. coli, with all panel A curves retained"
   used_in: ["s28"]
   note: "Andersen et al. 1998. AAV square and ASV cross are the taught comparison. Initial fluorescence 100%; logarithmic y axis. Reported apparent half-lives about 60/110 min from the 10–80 min interval; no new fit. Panel B omitted. No biosecurity screen was tested on these reporters."
+
+# Added 29 November 2026 after the gauntlet: the deck argued about designs and
+# showed only results. These are the architecture and design panels.
+s28tutorial_wittmann_workflow:
+  figure: "Fig. 1, Summary of AIPD red-teaming workflow (PDF page 2, journal page 83)"
+  shows: "Original end-to-end workflow: generate homologs from wild types, reverse-translate, screen, score in silico, evaluate, patch, repeat"
+  used_in: ["s28"]
+  note: "Schematic, not a measurement. The Evaluation inset reproduces the Tool 1 unpatched scatter with its N = 17597 / N = 57370 counts, which are the same counts the deck's count table uses. Full panel retained, including the Repeat Process and Patch return arrows."
+s28tutorial_wittmann_metrics:
+  figure: "Fig. 2B and 2C (PDF page 2, journal page 83)"
+  shows: "Original distributions of TM-Score and of delta-pLDDT across the 76,080 synthetic homologs, by generator"
+  used_in: ["s28"]
+  note: "Kernel density estimates over predicted structures, not measurements of function. Four traces: ProteinMPNN, EvoDiff-MSA, EvoDiff-Seq and All; the legend sits on panel A, which is cropped out, so the deck must restate it. Panel A omitted."
+s28tutorial_mandell_design:
+  figure: "Fig. 1a (published PDF page 2)"
+  shows: "Original schematic of the computational second-site suppressor strategy: buried target positions, cores redesigned around the non-standard amino acid, and the two failure modes for alternatives"
+  used_in: ["s28"]
+  note: "A design schematic, not data. Panels b-d carry the structural evidence and are cropped separately."
+s28tutorial_mandell_structure:
+  figure: "Fig. 1b, 1c and 1d (published PDF page 2)"
+  shows: "Original structural evidence: redesigned synthetase overlaid on wild type, electron density for substituted residues, and the crystal structure superimposed on the computational model"
+  used_in: ["s28"]
+  note: "X-ray crystallography at 2.65 Angstrom, PDB 4OUD. Panel d is the deck's point: the thing that was built matches the thing that was designed. Residue labels are the paper's own and are small at slide scale."
+s28tutorial_hutchison_classes:
+  figure: "Fig. 3A and 3B (PDF page 5)"
+  shows: "Original transposon-insert patterns defining the three gene classes, and the counts of syn1.0 genes in each classification group"
+  used_in: ["s28"]
+  note: "Tn5 mutagenesis data. The insert patterns are what produce the quasi-essential category; a single-knockout screen cannot see it. Panel B counts: n 432, e 240, i 126, ie 48, in 55."
+s28tutorial_gibson_assembly:
+  figure: "Fig. 3A, 3B and 3C (PDF page 3, journal page 54)"
+  shows: "Original multiplex-PCR screen of the 11 assembly junctions, the expected restriction-fragment table, and the CHEF gel separating natural from synthetic genomes"
+  used_in: ["s28"]
+  note: "Panel C is the discriminating evidence: natural (WT) and synthetic (235) genomes give different Asc I and BssH II fragment patterns, and the host-alone lanes (H) are the control. Panel D omitted."
+s28tutorial_gaut_cycle:
+  figure: "Fig. 1b (preprint PDF page 13)"
+  shows: "Original labelled cell cycle A-J: multipartite genome, Phi29 replication, T7 expression, membrane channel, nutrient uptake, waste removal, feeding by liposome fusion, selection, division, generation counter"
+  used_in: ["s28"]
+  note: "2026 preprint. Replaces an instructor-drawn four-box cycle that was mis-sourced to Fig. 3 and that omitted the feeding mechanism. The alpha-HL / Ni-NTA interaction in the G inset is what makes feeding work. Panel a and the microscopy strip at the right edge are included in the crop."

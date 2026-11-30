@@ -1,0 +1,11 @@
+{
+  "artifact": "s27_t7_t3_align.png",
+  "artifact_sha256": "9670cc865daa72916161fba3514e5eafe30bfe1b398ec3881e883d0e38f091fe",
+  "artifact_content": "a9a77ffd394f92afee99623a99f91767a9792aab685cd458a80b0ed737fa216e",
+  "artifact_bytes": 117582,
+  "deps": {
+    "figures/s27_ml_specification.py": "03512cd7d4b594ff956416067c4250833b41bbdb7e9a0ebfbd4bcb6a6b9f40ae",
+    "figures/style.py": "15402f3871795dbb67af1ef0d87e229426415a0bdf055aac99293d7a1c2ea651"
+  },
+  "generator": "figures.s27_ml_specification.fig_t7_t3_align"
+}

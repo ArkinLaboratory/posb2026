@@ -48,7 +48,7 @@ def diagram_nodes(d, s, kind):
         txt("one segment replaced", 4.45, 2.95, 3.25, bold=True)
         txt("colonies?", 8.75, 2.95, 2.9, bold=True)
     elif kind == "pair":
-        labels = [("A + B", "viable"), ("B only", "viable"),
+        labels = [("A and B present", "viable"), ("B only", "viable"),
                   ("A only", "viable"), ("neither", "not viable")]
         for i, (inside, outcome) in enumerate(labels):
             x = .9 + 3.0*i

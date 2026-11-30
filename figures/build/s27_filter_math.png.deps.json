@@ -1,0 +1,11 @@
+{
+  "artifact": "s27_filter_math.png",
+  "artifact_sha256": "44150ce232ed8377edc1b6800c27c477dd18c02202927189b9128aba511e1799",
+  "artifact_content": "ce0c6bd3e25bdf24c0acaf7776d0452f34c65cc798e08225b738f63a3e3f8da1",
+  "artifact_bytes": 116801,
+  "deps": {
+    "figures/s27_ml_specification.py": "03512cd7d4b594ff956416067c4250833b41bbdb7e9a0ebfbd4bcb6a6b9f40ae",
+    "figures/style.py": "15402f3871795dbb67af1ef0d87e229426415a0bdf055aac99293d7a1c2ea651"
+  },
+  "generator": "figures.s27_ml_specification.fig_filter_math"
+}

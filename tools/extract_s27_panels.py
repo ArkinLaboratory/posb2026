@@ -40,11 +40,17 @@ PDFS = {
 BOX = {
  "zhang2023_fig1":   ("zhang", 3, (0.075,0.055,0.965,0.490)),
  "zhang2023_fig1a":  ("zhang", 3, (0.082,0.057,0.665,0.262)),
+ # Fig. 1b and 1c, added 29 Nov 2026: the deck was explaining how the model is
+ # trained and how the search works in prose, while the authors had drawn both.
+ "zhang2023_fig1b":  ("zhang", 3, (0.085,0.254,0.500,0.488)),
+ "zhang2023_fig1b_gen": ("zhang", 3, (0.085,0.254,0.330,0.488)),
+ "zhang2023_fig1b_pred": ("zhang", 3, (0.310,0.256,0.500,0.435)),
+ "zhang2023_fig1c":  ("zhang", 3, (0.668,0.055,0.968,0.258)),
  "zhang2023_fig3a_seed": ("zhang", 5, (0.082,0.055,0.330,0.195)),
  "zhang2023_fig3a":  ("zhang", 5, (0.082,0.055,0.985,0.195)),
  "zhang2023_fig5ab": ("zhang", 8, (0.082,0.055,0.900,0.320)),
- "zhang2023_fig3c":  ("zhang", 5, (0.357,0.188,0.985,0.345)),
- "zhang2023_fig3d":  ("zhang", 5, (0.070,0.345,0.295,0.525)),
+ "zhang2023_fig3c":  ("zhang", 5, (0.344,0.188,0.985,0.345)),
+ "zhang2023_fig3d":  ("zhang", 5, (0.070,0.345,0.277,0.525)),
  "zhang2023_fig4c":  ("zhang", 6, (0.315,0.193,0.930,0.360)),
  "zhang2023_fig5c":  ("zhang", 8, (0.075,0.325,0.502,0.525)),
  "zhang2023_fig5d":  ("zhang", 8, (0.502,0.325,0.955,0.525)),
@@ -59,6 +65,10 @@ BOX = {
  "ravikumar2018_fig2b": ("ravikumar", 6, (0.160,0.465,0.640,0.760)),
  "ravikumar2018_fig3a": ("ravikumar", 7, (0.080,0.122,0.405,0.345)),
  "ravikumar2018_fig3b": ("ravikumar", 7, (0.415,0.122,0.925,0.745)),
+ # Fig. 4A, added 29 Nov 2026: the hour was asserting that the ORDER of
+ # mutations mattered while showing nothing of the landscape that makes it so.
+ # All 32 alleles were built and their MIC measured, which is the evidence.
+ "ravikumar2018_fig4a": ("ravikumar", 8, (0.093,0.120,0.932,0.403)),
  "ravikumar2018_fig5b": ("ravikumar", 9, (0.262,0.122,0.492,0.292)),
 }
 

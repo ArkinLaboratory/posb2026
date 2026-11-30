@@ -64,7 +64,7 @@ MODULES = ["figures.s01_specification", "figures.s02_substrate",
            "figures.s20_metabolic", "figures.s21_retroactivity",
            "figures.s22_control", "figures.s23_evolution",
            "figures.s24_communities", "figures.s25_populations",
-           "figures.s26_therapeutics"]
+           "figures.s26_therapeutics", "figures.s27_ml_specification"]
 
 # Slow to render (video encoding), so not built unless asked for by name.
 SLOW = ["figures.s02_movie", "figures.s14_movie", "figures.s18_movie"]

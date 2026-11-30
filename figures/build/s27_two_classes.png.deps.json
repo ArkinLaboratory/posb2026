@@ -1,0 +1,11 @@
+{
+  "artifact": "s27_two_classes.png",
+  "artifact_sha256": "8373d89a0b30110d9172b3cfa116af6bc8289badfa252b3ab9345e06f3c8317a",
+  "artifact_content": "191aa120f867fe17be8832d99481b64d8999a47d4dfa2e948b577e11cab11a1e",
+  "artifact_bytes": 116132,
+  "deps": {
+    "figures/s27_ml_specification.py": "03512cd7d4b594ff956416067c4250833b41bbdb7e9a0ebfbd4bcb6a6b9f40ae",
+    "figures/style.py": "15402f3871795dbb67af1ef0d87e229426415a0bdf055aac99293d7a1c2ea651"
+  },
+  "generator": "figures.s27_ml_specification.fig_two_classes"
+}

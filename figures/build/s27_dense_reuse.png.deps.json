@@ -1,0 +1,11 @@
+{
+  "artifact": "s27_dense_reuse.png",
+  "artifact_sha256": "9a45e27c05252015a896804f54f1911c6680a83985570eb282bf8665ab40e2af",
+  "artifact_content": "680bac309edaf3624a490c373e3f7a7114af0c5d6cdcf1cc4a7ff3026a13b6eb",
+  "artifact_bytes": 151137,
+  "deps": {
+    "figures/s27_ml_specification.py": "03512cd7d4b594ff956416067c4250833b41bbdb7e9a0ebfbd4bcb6a6b9f40ae",
+    "figures/style.py": "15402f3871795dbb67af1ef0d87e229426415a0bdf055aac99293d7a1c2ea651"
+  },
+  "generator": "figures.s27_ml_specification.fig_dense_reuse"
+}
