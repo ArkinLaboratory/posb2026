@@ -28,10 +28,18 @@ from figures.style import use, TEAL, CYAN, AMBER, MUTED, INK, RED, GREEN, RULE, 
 plt = use()
 OUT = "figures/build"
 BODY, CAP = TYPE["body"], TYPE["caption"]
-# style.py reserves micro (12) for "nothing that is read". On an exam every
-# annotation is read -- these are the words a student navigates the construct
-# by -- so the smallest type here is the caption size, which prints near 11pt
-# once the figure is placed at column width.
+# style.py reserves micro (12) for "nothing that is read", and its floor of 20
+# is a floor for PROJECTED type, not for paper. On an exam every annotation is
+# read -- these are the words a student navigates the construct by -- so the
+# smallest type here sits between micro and caption.
+#
+# What that actually prints at: the text column is 7.0in (Letter less 0.75in
+# margins), so a figsize-12.0 figure is scaled by 7.0/12.0 and MICRO lands at
+# 8.2pt; the figsize-10.6 one at 9.4pt. Against 11.5pt body text. Legible in
+# the hand, but do not believe a comment that says 11pt -- an earlier draft of
+# this one did. Printing nearer the body size means MICRO near 19, which moves
+# every label in all four figures and needs them re-checked by eye for
+# collisions, so it is not a one-line change.
 MICRO = 14   # between micro and caption: readable, and still fits the drawings
 
 

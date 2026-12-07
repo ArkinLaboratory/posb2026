@@ -130,6 +130,7 @@ h2 + .ans, h2 + .draw { margin-top: 0.10in; }
 .idline span { display: inline-block; border-bottom: 1px solid #6E8B87;
                width: 2.6in; margin: 0 0.34in 0 0.08in; }
 .idline span.sid { width: 1.5in; margin-right: 0; }
+.idline + .idline { margin: 0.10in 0 0.26in; }
 table.score { width: 100%; border-collapse: collapse; margin: 0.10in 0; }
 table.score th, table.score td { border: 1px solid #A8C8D8; text-align: center;
                font: 10pt Calibri, sans-serif; padding: 0.055in 0.02in; }
@@ -164,16 +165,25 @@ def _space(kind, pts, xl, yl):
         h = LINES.get(pts, max(2, 2 * pts)) * LINE
         return f'<div class="ans" style="height:{h:.2f}in"></div>'
     h = DRAW_H.get(pts, 2.6)
+    # A pair of boxes gives up the height its ruled line takes, so the part
+    # occupies what it occupied before the line existed. Without this, 5.2's
+    # line spills problem 8 onto a seventeenth page carrying nothing but
+    # "End of examination."
+    if kind == "DRAW2":
+        h -= LINE
     axes = (f'<div class="ax"></div><div class="xl">{xl}</div>'
             f'<div class="yl">{yl}</div>') if (xl or yl) else ""
     box = f'<div class="draw" style="height:{h:.2f}in">{axes}</div>'
-    if kind == "DRAW2":
-        return f'<div class="drawpair">{box}{box}</div>'
     # Four of the six drawing parts also ask for sentences -- what each species
     # is, where a threshold sits, how you can tell. A bare box sends those up
     # the margins and makes the grader hunt for them, so every drawing box gets
-    # two ruled lines under it.
-    lines = f'<div class="ans" style="height:{2*LINE:.2f}in"></div>'
+    # ruled lines under it. A pair of boxes gets one line, not two: 5.2's
+    # sentence is short, and a second line there spills problem 8 onto a
+    # seventeenth page carrying nothing but "End of examination."
+    n = 1 if kind == "DRAW2" else 2
+    if kind == "DRAW2":
+        box = f'<div class="drawpair">{box}{box}</div>'
+    lines = f'<div class="ans" style="height:{n*LINE:.2f}in"></div>'
     return box + lines
 
 
