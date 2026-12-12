@@ -148,10 +148,10 @@ table.score td { height: 0.34in; }
 # keep the space its old marks bought.
 LINE   = 0.32                      # inches between writing lines
 LINES  = {1: 2, 2: 3, 3: 5, 4: 7, 5: 8, 6: 10}
-DRAW_H = {2: 2.0, 3: 2.3, 4: 2.6, 6: 2.9}   # 6 is 8.1 alone. It was cut to
-# 2.55 on 12 December to save a page, which left a six-mark network with less
-# room than 7.2's four-mark one. The page it saved is no longer the binding
-# constraint, so it is back above 7.2's.
+DRAW_H = {2: 2.0, 3: 2.3, 4: 2.6, 5: 2.75, 6: 2.9}   # 6 is 8.2's network,
+# the only six-mark drawing part; 5 is 7.2's, added when 7.2 took a mark from
+# 7.1 on 12 December. Without that entry a five-mark part silently fell to the
+# default and got a four-mark box.
 
 SP_RE   = re.compile(r'<!--\s*(SP|DRAW2?)\s+\d+\s*(?:\|([^|]*)\|([^|]*))?\s*-->')
 PTS_RE  = re.compile(r'\((\d+)\s*points?\)')

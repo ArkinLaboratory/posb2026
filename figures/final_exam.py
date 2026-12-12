@@ -168,23 +168,32 @@ def fig_two_routes():
     ax.text(9.1, 5.60, "Route two — extra operator\nsites on the DNA",
             ha="center", va="top", color=INK, fontsize=CAP, fontweight="bold",
             linespacing=1.25)
-    ax.plot([6.72, 10.35], [2.62, 2.62], color=INK, lw=3.0,
+    # the array sits at its own site: a visible break keeps it from reading as
+    # an array controlling the promoter it is drawn beside
+    ax.plot([6.72, 9.58], [2.62, 2.62], color=INK, lw=3.0,
             solid_capstyle="round", zorder=1)
+    ax.plot([10.05, 10.90], [2.62, 2.62], color=INK, lw=3.0,
+            solid_capstyle="round", zorder=1)
+    for dx, dy in ((9.74, -0.10), (9.90, -0.10)):
+        ax.plot([dx + dy, dx - dy], [2.44, 2.80], color=MUTED, lw=1.4,
+                solid_capstyle="round", zorder=1)
     ax.text(6.30, 2.34, "DNA", ha="left", color=MUTED, fontsize=MICRO)
     for k in range(5):
-        x = 7.15 + 0.60 * k
-        ax.add_patch(plt.Rectangle((x - 0.21, 2.40), 0.42, 0.44,
+        x = 7.05 + 0.55 * k
+        ax.add_patch(plt.Rectangle((x - 0.19, 2.40), 0.38, 0.44,
                                    facecolor=CYAN, edgecolor="none", zorder=2))
-    ax.text(8.45, 3.30, "decoy operator sites,\ncontrolling nothing",
+    ax.text(8.15, 3.34, "decoy operator sites,\ncontrolling nothing",
             ha="center", color=MUTED, fontsize=MICRO)
-    _promoter(ax, 10.45, 2.40, w=1.55, h=0.46, label="promoter")
-    ax.text(11.22, 2.02, "the real one", ha="center", color=MUTED,
-            fontsize=MICRO)
+    ax.add_patch(plt.Rectangle((10.28, 2.40), 0.38, 0.44,
+                               facecolor=CYAN, edgecolor="none", zorder=2))
+    ax.text(10.47, 3.34, "the real\noperator", ha="center", color=INK,
+            fontsize=MICRO, linespacing=1.2)
+    _promoter(ax, 10.90, 2.40, w=1.32, h=0.46, label="promoter")
     for k in range(4):
-        x = 7.15 + 0.60 * k
+        x = 7.05 + 0.55 * k
         _disc(ax, x, 1.30, 0.21, "", TEAL)
         _arrow(ax, (x, 1.62), (x, 2.28), col=MUTED, lw=1.6)
-    ax.text(8.30, 0.76, "active repressor",
+    ax.text(7.88, 0.76, "active repressor",
             ha="center", color=INK, fontsize=MICRO)
     _save(fig, "final_two_routes")
 
@@ -200,7 +209,7 @@ def fig_populations():
         ax.plot([lo, hi], [y, y], color=col, lw=16, solid_capstyle="butt")
         ax.text(lo * 0.82, y, name, ha="right", va="center", color=INK,
                 fontsize=CAP)
-        ax.text(np.sqrt(lo * hi), y + 0.30, f"{lo:,}–{hi:,}", ha="center",
+        ax.text(np.sqrt(lo * hi), y + 0.30, f"{lo:,}\u2013{hi:,}".replace(",", "\u2009"), ha="center",
                 color=MUTED, fontsize=MICRO)
     ax.set_xscale("log")
     ax.set_xlim(18, 60000); ax.set_ylim(0.3, 2.65)
@@ -213,7 +222,45 @@ def fig_populations():
     _save(fig, "final_populations")
 
 
-ALL = [fig_two_designs, fig_loop, fig_two_routes, fig_populations]
+def fig_two_markers():
+    """problem 8: the same three populations on each marker, one axis per marker.
+
+    Two axes, not a plane. 8.2 asks what the pair does that neither does
+    alone; drawing the plane would answer it. Each row shows the overlap that
+    makes its own marker insufficient.
+    """
+    fig, axes = plt.subplots(2, 1, figsize=(11.0, 5.4))
+    rows = [
+        ("first marker", [("healthy tissue", 50, 200, MUTED),
+                          ("tumor", 600, 1800, RED),
+                          ("liver", 1500, 20000, TEAL)]),
+        ("second marker", [("healthy tissue", 300, 900, MUTED),
+                           ("tumor", 400, 1200, RED),
+                           ("liver", 10, 60, TEAL)]),
+    ]
+    for ax, (label, bands) in zip(axes, rows):
+        for i, (name, lo, hi, col) in enumerate(bands):
+            y = 2 - i * 0.70
+            ax.plot([lo, hi], [y, y], color=col, lw=16, solid_capstyle="butt")
+            ax.text(lo * 0.82, y, name, ha="right", va="center", color=INK,
+                    fontsize=CAP)
+            ax.text(np.sqrt(lo * hi), y + 0.30, f"{lo:,}\u2013{hi:,}".replace(",", "\u2009"),
+                    ha="center", color=MUTED, fontsize=MICRO)
+        ax.set_xscale("log")
+        ax.set_xlim(4, 60000); ax.set_ylim(0.15, 2.72)
+        ax.set_yticks([])
+        ax.set_xlabel(f"molecules of the {label} per cell", fontsize=CAP,
+                      color=INK)
+        ax.tick_params(axis="x", labelsize=MICRO, colors=INK)
+        for s in ("top", "right", "left"):
+            ax.spines[s].set_visible(False)
+        ax.spines["bottom"].set_color(RULE)
+    fig.subplots_adjust(hspace=0.75)
+    _save(fig, "final_two_markers")
+
+
+ALL = [fig_two_designs, fig_loop, fig_two_routes, fig_populations,
+       fig_two_markers]
 
 if __name__ == "__main__":
     for f in ALL:
